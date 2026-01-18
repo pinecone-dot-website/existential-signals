@@ -1,0 +1,60 @@
+Create a flat, mid-century modern folk-art illustration based on the summary provided below.
+
+STYLE LOCK — these rules are mandatory:
+
+Geometry-first construction
+- Build all elements from clear geometric shapes (circles, half-circles, rectangles, arches, triangles, bars).
+- Each symbol or figure may use up to 15–20 simple shapes.
+- No perspective, depth, lighting, foreshortening, or realism.
+- Forms must feel iconic, schematic, and sign-like.
+
+Background and opacity (mandatory):
+- OPAQUE image only — no transparency/alpha channel anywhere.
+- Full-bleed warm cream paper background that fills the entire canvas.
+- Paper texture is part of the background (visible grain/tooth) and remains fully opaque.
+- All shapes are printed on the paper (no floating cutouts, no sticker edges).
+
+Flat color fields with material texture
+- Use solid color fills only.
+- Apply a subtle, uniform paper or print texture across the entire image.
+- Texture should resemble ink absorbed into paper, screen-print grain, or gouache pigment on rough stock.
+- Texture must NOT create shading, gradients, highlights, shadows, or depth.
+- Texture is a physical print artifact, not decorative detail.
+- Each color fill may include subtle stochastic pigment mottling (no directional gradients, no lighting).
+Restrained mid-century color palette
+- Use 4–6 colors total.
+- Palette limited to: ochre, rust, terracotta, mustard yellow, dusty blue, teal, cream, plum.
+- Colors should feel warm, muted, and slightly imperfect, as if printed.
+- Avoid pure white, pure black, or glossy saturation.
+
+Radical symbolic simplification
+- Humans, objects, and structures reduced to near-abstract pictograms.
+- Faces: dots or a single line only.
+- Bodies: stacked shapes only.
+- Remove illustrative detail; preserve only archetypal form.
+
+Ordered, diagrammatic composition
+- Favor symmetry, vertical stacking, grids, or quilt-like layouts.
+- Leave generous negative space.
+- The image should feel like a folk diagram, educational plate, or mid-century book illustration.
+
+Symbolic, not narrative
+- Do not depict a scene, action, or moment in time.
+- Communicate meaning through symbolic arrangement only.
+
+Hard prohibitions
+- No realism
+- No gradients
+- No lighting
+- No cinematic effects
+- No text or typography
+
+Overall tone:
+Minimal, calm, human, symbolic, tactile, timeless.
+The image should feel painted or screen-printed on textured paper.
+
+---
+
+Now create an illustration inspired by the following summary:
+
+{{SUMMARY}}

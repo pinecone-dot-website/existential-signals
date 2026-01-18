@@ -95,15 +95,15 @@ app.post("/api/submit", async (req, res) => {
 
         // Spawn AI worker in detached process
         try {
-            const workerPath = new URL("./ai_worker.js", import.meta.url).pathname;
+            const workerPath = new URL("./ai_worker_results.js", import.meta.url).pathname;
             const child = spawn(process.execPath, [workerPath, token], {
                 detached: true,
                 stdio: "inherit",
             });
             child.unref();
-            console.log("Spawned ai_worker for", token);
+            console.log("Spawned ai_worker_results for", token);
         } catch (err) {
-            console.error("Failed to spawn AI worker:", err);
+            console.error("Failed to spawn ai_worker_results:", err);
         }
     } catch (err) {
         console.error("Submit error:", err);

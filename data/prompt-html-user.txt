@@ -1,0 +1,4 @@
+Here are the user's existential results in JSON format:
+{{RESULTS}}
+
+Generate the HTML snippet as per the guidelines.

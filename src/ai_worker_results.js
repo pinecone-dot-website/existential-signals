@@ -1,15 +1,16 @@
-import { generateResultsOpenAI, generateHTMLOpenAI, generateImageOpenAI } from "./ai.js";
+import { generateResultsOpenAI } from "./ai.js";
 import { getDbConnection, extractAnswers } from "./utils.js";
+import { spawn } from "child_process";
 
 async function main() {
     try {
         const token = process.argv[2];
         if (!token) {
-            console.error("ai_worker: missing token arg");
+            console.error("ai_worker_results: missing token arg");
             process.exit(1);
         }
 
-        console.log("ai_worker: starting AI work for", token);
+        console.log("ai_worker_results: starting AI work for", token);
 
         const conn = await getDbConnection();
         let rows;
@@ -19,7 +20,7 @@ async function main() {
             const res = await conn.query(sql, [token]);
             rows = Array.isArray(res) && Array.isArray(res[0]) ? res[0] : res;
         } catch (err) {
-            console.warn("ai_worker: JSON_EXTRACT query failed, falling back to LIKE search -", err?.message);
+            console.warn("ai_worker_results: JSON_EXTRACT query failed, falling back to LIKE search -", err?.message);
             const likeSql = "SELECT result_raw FROM incoming WHERE result_raw LIKE ? ORDER BY received_at DESC LIMIT 1";
             const pattern = `%\"token\":\"${token}\"%`;
             const res2 = await conn.query(likeSql, [pattern]);
@@ -37,32 +38,29 @@ async function main() {
         const payload = JSON.parse(raw);
 
         const { qaPairs } = extractAnswers(payload);
-        const results = await generateResultsOpenAI(qaPairs);
+        const raw_results = await generateResultsOpenAI(qaPairs);
 
-        // Write HTML to results table
-        const html = await generateHTMLOpenAI(results);
+        // Write raw results to results table
         await conn.query(
-            "INSERT INTO results (token, html) VALUES (?, ?)",
-            [token, html]
+            "INSERT INTO results (token, raw_results) VALUES (?, ?)",
+            [token, raw_results]
         );
         await conn.end?.();
 
-        // create image 
-        const image = await generateImageOpenAI(html);
-
-         // Reopen the database connection
-        const newConn = await getDbConnection();
-
-        // Update results table with image
-        await newConn.query(
-            "UPDATE results SET image = ? WHERE token = ?",
-            [image, token]
-        );
-
-        await newConn.end?.();
-        console.log("ai_worker: wrote results to DB for", token);
+        // Spawn AI worker in detached process to create html
+        try {
+            const workerPath = new URL("./ai_worker_html.js", import.meta.url).pathname;
+            const child = spawn(process.execPath, [workerPath, token], {
+                detached: true,
+                stdio: "inherit",
+            });
+            child.unref();
+            console.log("Spawned ai_worker_html for", token);
+        } catch (err) {
+            console.error("Failed to spawn ai_worker_html:", err);
+        }
     } catch (err) {
-        console.error("ai_worker error:", err);
+        console.error("ai_worker_results error:", err);
         process.exit(1);
     }
 }

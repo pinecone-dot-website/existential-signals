@@ -1,0 +1,10 @@
+Here are the user's responses as question/answer pairs.
+
+Important:
+- Treat these as the ONLY facts.
+- If a statement is not directly supported, rephrase as "may/might/can".
+
+QA pairs in JSON format:
+{{QA_PAIRS}}
+
+Write results as JSON matching the provided schema. Do not include the phrase "Based on your answers:" anywhere.
