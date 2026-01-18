@@ -8,11 +8,22 @@ html, body, #root {
   height: 100%;
 }
 
+/*
+ * Color palette (matching image generation):
+ * --bg-dark: #2a2520 (warm charcoal)
+ * --accent-primary: #c96b4f (terracotta/coral)
+ * --accent-secondary: #c9a857 (ochre/mustard)
+ * --accent-tertiary: #5d8a8a (muted teal)
+ * --text-light: #f5f0e8 (cream)
+ * --text-medium: #d4cdc3 (warm gray)
+ * --text-muted: #9a9189 (warm gray)
+ */
+
 body {
   font-family: 'MgOpenModerna', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   line-height: 1.6;
   color: #333;
-  background-color: #1a1a2e;
+  background-color: #2a2520;
 }
 
 .app {
@@ -30,29 +41,29 @@ body {
   justify-content: center;
   padding: 2rem;
   text-align: center;
-  color: #eee;
+  color: #f5f0e8;
 }
 
 .welcome h1 {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
-  color: #fff;
+  color: #f5f0e8;
 }
 
 .welcome p {
   font-size: 1.2rem;
   max-width: 600px;
   margin-bottom: 2rem;
-  color: #ccc;
+  color: #d4cdc3;
 }
 
 .welcome button {
   padding: 1rem 3rem;
   font-size: 1.2rem;
   font-family: 'MgOpenModernaBold', sans-serif;
-  background: #4a4a8a;
-  color: #fff;
+  background: #c96b4f;
+  color: #f5f0e8;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -60,7 +71,7 @@ body {
 }
 
 .welcome button:hover {
-  background: #5a5a9a;
+  background: #d4785c;
   transform: translateY(-2px);
 }
 
@@ -71,13 +82,13 @@ body {
   left: 0;
   right: 0;
   height: 4px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(245, 240, 232, 0.1);
   z-index: 100;
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6a6aaa, #8a8aca);
+  background: linear-gradient(90deg, #c96b4f, #c9a857);
   transition: width 0.3s ease-out;
 }
 
@@ -113,7 +124,7 @@ body {
 .question-title {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 1.8rem;
-  color: #fff;
+  color: #f5f0e8;
   margin-bottom: 2rem;
   line-height: 1.4;
 }
@@ -121,7 +132,7 @@ body {
 .question-number {
   display: block;
   font-size: 0.9rem;
-  color: #888;
+  color: #9a9189;
   margin-bottom: 0.5rem;
   font-family: 'MgOpenModerna', sans-serif;
 }
@@ -139,24 +150,24 @@ body {
   font-size: 1.1rem;
   font-family: 'MgOpenModerna', sans-serif;
   text-align: left;
-  background: rgba(255, 255, 255, 0.05);
-  color: #ddd;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(245, 240, 232, 0.05);
+  color: #d4cdc3;
+  border: 1px solid rgba(245, 240, 232, 0.1);
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .choice-button:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(201, 107, 79, 0.15);
+  border-color: rgba(201, 107, 79, 0.4);
   transform: translateX(4px);
 }
 
 .choice-button:focus {
   outline: none;
-  border-color: #6a6aaa;
-  box-shadow: 0 0 0 2px rgba(106, 106, 170, 0.3);
+  border-color: #c96b4f;
+  box-shadow: 0 0 0 2px rgba(201, 107, 79, 0.3);
 }
 
 .choice-key {
@@ -166,11 +177,11 @@ body {
   line-height: 26px;
   text-align: center;
   margin-right: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(245, 240, 232, 0.1);
+  border: 1px solid rgba(245, 240, 232, 0.15);
   border-radius: 4px;
   font-size: 0.9rem;
-  color: #aaa;
+  color: #9a9189;
 }
 
 /* Submitted Page */
@@ -182,19 +193,19 @@ body {
   justify-content: center;
   padding: 2rem;
   text-align: center;
-  color: #eee;
+  color: #f5f0e8;
 }
 
 .submitted h2 {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: #fff;
+  color: #f5f0e8;
 }
 
 .submitted p {
   font-size: 1.1rem;
-  color: #aaa;
+  color: #9a9189;
   margin-bottom: 2rem;
   max-width: 500px;
 }
@@ -202,8 +213,8 @@ body {
 .submitted .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid rgba(255, 255, 255, 0.1);
-  border-top-color: #6a6aaa;
+  border: 3px solid rgba(245, 240, 232, 0.1);
+  border-top-color: #c9a857;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1.5rem;
@@ -219,8 +230,8 @@ body {
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-family: 'MgOpenModernaBold', sans-serif;
-  background: #4a4a8a;
-  color: #fff;
+  background: #c96b4f;
+  color: #f5f0e8;
   border: none;
   border-radius: 8px;
   cursor: pointer;
@@ -229,7 +240,7 @@ body {
 }
 
 .submitted .view-results:hover {
-  background: #5a5a9a;
+  background: #d4785c;
   transform: translateY(-2px);
 }
 
@@ -237,7 +248,7 @@ body {
 .results-page {
   flex: 1;
   min-height: 100vh;
-  background: #f9f9f9;
+  background: #f5f0e8;
 }
 
 .results-loading,
@@ -249,15 +260,15 @@ body {
   min-height: 100vh;
   padding: 2rem;
   text-align: center;
-  background: #1a1a2e;
-  color: #eee;
+  background: #2a2520;
+  color: #f5f0e8;
 }
 
 .results-loading .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid rgba(255, 255, 255, 0.1);
-  border-top-color: #6a6aaa;
+  border: 3px solid rgba(245, 240, 232, 0.1);
+  border-top-color: #c9a857;
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1.5rem;
@@ -267,11 +278,11 @@ body {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: #fff;
+  color: #f5f0e8;
 }
 
 .results-error p {
-  color: #aaa;
+  color: #9a9189;
   margin-bottom: 2rem;
 }
 
@@ -279,8 +290,8 @@ body {
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-family: 'MgOpenModernaBold', sans-serif;
-  background: #4a4a8a;
-  color: #fff;
+  background: #c96b4f;
+  color: #f5f0e8;
   border: none;
   border-radius: 8px;
   text-decoration: none;
@@ -288,7 +299,7 @@ body {
 }
 
 .results-error .back-home:hover {
-  background: #5a5a9a;
+  background: #d4785c;
   transform: translateY(-2px);
 }
 
@@ -296,7 +307,7 @@ body {
   max-width: 800px;
   margin: 0 auto;
   padding: 2rem 1rem;
-  background: #fff;
+  background: #f5f0e8;
   min-height: 100vh;
 }
 
@@ -309,7 +320,7 @@ body {
 
 /* Results content - styles for AI-generated HTML */
 .results-content {
-  color: #333;
+  color: #3d3632;
   line-height: 1.7;
 }
 
@@ -318,7 +329,7 @@ body {
   font-size: 2.5rem;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  color: #222;
+  color: #2a2520;
 }
 
 .results-content h2 {
@@ -327,8 +338,8 @@ body {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #e0e0e0;
-  color: #222;
+  border-bottom: 2px solid #d4cdc3;
+  color: #2a2520;
 }
 
 .results-content h3 {
@@ -336,7 +347,7 @@ body {
   font-size: 1.4rem;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: #222;
+  color: #2a2520;
 }
 
 .results-content p {
@@ -354,15 +365,15 @@ body {
 }
 
 .results-content blockquote {
-  border-left: 4px solid #6a6aaa;
+  border-left: 4px solid #c96b4f;
   padding-left: 1rem;
   margin: 1rem 0;
-  color: #666;
+  color: #5d5550;
   font-style: italic;
 }
 
 .results-content a {
-  color: #4a4a8a;
+  color: #c96b4f;
   text-decoration: none;
 }
 

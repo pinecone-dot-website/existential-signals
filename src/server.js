@@ -4,7 +4,7 @@ import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { extractAnswers, handleRawSubmission, getDbConnection, uploadToSpaces } from "./utils.js";
+import { handleRawSubmission, getDbConnection, uploadToSpaces } from "./utils.js";
 import { generateImageOpenAI } from "./ai.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,9 +12,6 @@ const app = express();
 
 // JSON body parsing
 app.use(express.json({ limit: "2mb" }));
-
-// Serve static files from public directory (for results page styles)
-app.use(express.static("public"));
 
 // In production, serve the built React app from dist
 const distPath = path.join(__dirname, "..", "dist");
@@ -167,34 +164,6 @@ app.get("/api/results/:token/status", async (req, res) => {
     } catch (err) {
         console.error("Status check error:", err);
         res.status(500).json({ error: "Server error" });
-    }
-});
-
-// ==================== TYPEFORM WEBHOOK (legacy) ====================
-
-app.post("/typeform", async (req, res) => {
-    try {
-        const payload = await handleRawSubmission(req.body);
-        const { token, submitted_at, qaPairs } = extractAnswers(payload);
-        // Important: reply 2xx so Typeform knows it was received
-        res.status(200).json({ ok: true });
-
-        // Kick off AI processing in a detached child process so we don't block the response.
-        try {
-            const tokenSafe = token || String(Date.now());
-            const workerPath = new URL("./ai_worker.js", import.meta.url).pathname;
-            const child = spawn(process.execPath, [workerPath, tokenSafe], {
-                detached: true,
-                stdio: "inherit",
-            });
-            child.unref();
-            console.log("Spawned ai_worker for", tokenSafe);
-        } catch (err) {
-            console.error("Failed to spawn AI worker:", err);
-        }
-    } catch (err) {
-        console.error("Webhook error:", err);
-        res.status(500).json({ ok: false });
     }
 });
 

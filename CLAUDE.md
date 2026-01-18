@@ -10,10 +10,12 @@ A Node.js webhook service with React frontend that presents an existential quest
 
 **Development (two terminals):**
 ```bash
-node src/server.js   # Terminal 1: Express API on port 3000
-yarn dev             # Terminal 2: Vite dev server on port 5173
+export $(cat .env | xargs) && node src/server.js   # Terminal 1: Express API on port 3000
+yarn dev                                            # Terminal 2: Vite dev server on port 5173
 ```
 Open http://localhost:5173 for development.
+
+Local environment variables are stored in `.env` (not committed).
 
 **Production:**
 ```bash
@@ -59,9 +61,11 @@ No test commands are currently configured.
   - `extractAnswers()` - Parses Typeform payload into Map of question/answer pairs
   - `handleRawSubmission()` - Stores raw webhook payload in database
   - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
+  - `uploadToSpaces()` - Uploads files to DigitalOcean Spaces CDN
 - **src/ai_worker_results.js** - Step 1: Generates structured JSON results, spawns html worker
 - **src/ai_worker_html.js** - Step 2: Generates HTML from results, spawns image worker
-- **src/ai_worker_image.js** - Step 3: Generates folk-art illustration (final step)
+- **src/ai_worker_image.js** - Step 3: Generates folk-art illustration, uploads to Spaces CDN
+- **src/migrate-images.js** - Migration script for moving images from DB blobs to Spaces
 
 **Frontend (client/):**
 - **client/src/App.jsx** - Root component with page routing (Welcome → Questionnaire → Submitted → Results)
@@ -98,7 +102,15 @@ Tables:
 - `incoming` - Raw payloads (`result_raw`, `received_at`)
 - `results` - Processed results (`token`, `raw_results`, `html`, `image`)
 
-Environment variables: `MARIADB_HOST`, `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE`, `MARIADB_PORT` (or `MYSQL_*` equivalents)
+The `image` column stores URLs to DigitalOcean Spaces CDN (not blobs).
+
+### Environment Variables
+
+**Database:** `MARIADB_HOST`, `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE`, `MARIADB_PORT` (or `MYSQL_*` equivalents)
+
+**OpenAI:** `OPENAI_API_KEY`
+
+**DigitalOcean Spaces (S3-compatible):** `SPACES_ENDPOINT`, `SPACES_BUCKET`, `SPACES_KEY`, `SPACES_SECRET`
 
 ### AI Output Schema
 
@@ -132,3 +144,14 @@ The image prompt enforces a specific aesthetic:
 - 6-8 color palette: ochre, rust, terracotta, mustard, dusty blue, teal, cream, plum, sage green, coral, burnt sienna, slate gray, olive, warm peach
 - References: woodblock prints, risograph, linocut, hand-cut collage, gouache on rough paper
 - No realism, gradients, lighting, or text
+
+### UI Color Scheme
+
+The questionnaire UI uses a warm palette matching the image generation style:
+- **Background:** `#2a2520` (warm charcoal)
+- **Primary accent:** `#c96b4f` (terracotta/coral) - buttons, focus states, links
+- **Secondary accent:** `#c9a857` (ochre/mustard) - progress bar, spinners
+- **Text light:** `#f5f0e8` (cream)
+- **Text medium:** `#d4cdc3` (warm gray)
+- **Text muted:** `#9a9189` (warm gray)
+- **Results page:** `#f5f0e8` cream background to match generated image paper texture
