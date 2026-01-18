@@ -40,7 +40,7 @@ function buildQuestionFlow(fields, answers) {
   const q7 = getField(Q7_ID);
   if (q7) flow.push(q7);
 
-  // Q7 follow-up - based on Q7 answer
+  // Q8 variant - based on Q7 answer
   const q7Answer = answers[Q7_ID];
   if (q7Answer !== undefined) {
     const q7FollowupId = Q7_FOLLOWUPS[q7Answer];

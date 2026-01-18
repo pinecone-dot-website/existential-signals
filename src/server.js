@@ -111,6 +111,42 @@ app.post("/api/submit", async (req, res) => {
     }
 });
 
+// GET /api/results/:token - get results data as JSON
+app.get("/api/results/:token", async (req, res) => {
+    try {
+        const { token } = req.params;
+        const conn = await getDbConnection();
+
+        let rows;
+        try {
+            const sql = "SELECT html, image FROM results WHERE token = ? LIMIT 1";
+            const res_query = await conn.query(sql, [token]);
+            rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
+        } finally {
+            try { await conn.end?.(); } catch (_) { }
+        }
+
+        if (!rows || rows.length === 0) {
+            return res.status(404).json({ error: "Result not found", token });
+        }
+
+        // Strip markdown code fence if present
+        let html = rows[0].html;
+        if (html && html.startsWith("```html")) {
+            html = html.replace(/^```html\s*/, "").replace(/\s*```$/, "");
+        }
+
+        res.json({
+            token,
+            html,
+            image: rows[0].image ? `data:image/png;base64,${rows[0].image}` : null,
+        });
+    } catch (err) {
+        console.error("Results fetch error:", err);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
 // GET /api/results/:token/status - check if results are ready
 app.get("/api/results/:token/status", async (req, res) => {
     try {
@@ -198,54 +234,7 @@ app.get("/results/:token/image", async (req, res) => {
     res.json({ ok: true });
 });
 
-app.get("/results/:token", async (req, res) => {
-    try {
-        const { token } = req.params;
-        const conn = await getDbConnection();
-
-        let rows;
-        try {
-            const sql = "SELECT html, image FROM results WHERE token = ? LIMIT 1";
-            const res_query = await conn.query(sql, [token]);
-            rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
-        } finally {
-            try { await conn.end?.(); } catch (_) { }
-        }
-
-        if (!rows || rows.length === 0) {
-            return res.status(404).json({ error: "Result not found for token: " + token });
-        }
-
-        // Strip markdown code fence if present
-        let html = rows[0].html;
-        if (html.startsWith("```html")) {
-            html = html.replace(/^```html\s*/, "").replace(/\s*```$/, "");
-        }
-
-        const dynamicContent = rows[0].html;
-        const encodedImage = `data:image/png;base64,${rows[0].image}`;
-        const htmlDocument = `<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Existential Results</title>
-    <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-
-<img src="${encodedImage}"/>
-
-${dynamicContent}
-</body>
-</html>`;
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.send(htmlDocument);
-    } catch (err) {
-        console.error("Token endpoint error:", err);
-        res.status(500).json({ error: "Server error" });
-    }
-});
+// GET /results/:token is handled by React SPA (falls through to SPA fallback)
 
 // ==================== SPA FALLBACK ====================
 

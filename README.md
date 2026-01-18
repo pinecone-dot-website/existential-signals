@@ -39,12 +39,12 @@ The survey contains 12 core questions with branching logic:
 | Q5 | Emotional expression patterns |
 | Q6 | Alignment preferences |
 | Q7 | Sources of restlessness |
-| Q7x | Branching follow-up based on Q7 answer (Q7A-E) |
-| Q8 | Temporal orientation for meaning |
-| Q9 | Commitment triggers |
-| Q10 | Meaning erosion recovery |
-| Q11 | Relationship to rules/structure |
-| Q12 | Responsibility triggers |
+| Q8x | Branching follow-up based on Q7 answer (Q8A-E) |
+| Q9 | Temporal orientation for meaning |
+| Q10 | Commitment triggers |
+| Q11 | Meaning erosion recovery |
+| Q12 | Relationship to rules/structure |
+| Q13 | Responsibility triggers |
 
 ## Installation
 

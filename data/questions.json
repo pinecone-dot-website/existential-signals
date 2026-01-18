@@ -124,7 +124,7 @@
         },
         {
             "id": "rRNcemwRGuLh",
-            "title": "Q7A. What feels most unclear in those moments?",
+            "title": "Q8A. What feels most unclear in those moments?",
             "choices": [
                 "What's actually happening",
                 "Why it matters",
@@ -135,7 +135,7 @@
         },
         {
             "id": "1jrXqjjXomFt",
-            "title": "Q7B. What most often blocks action for you?",
+            "title": "Q8B. What most often blocks action for you?",
             "choices": [
                 "External constraints",
                 "Fear of choosing wrong",
@@ -146,7 +146,7 @@
         },
         {
             "id": "P81yRw7xP3Rh",
-            "title": "Q7C. That disconnection usually feels like…",
+            "title": "Q8C. That disconnection usually feels like…",
             "choices": [
                 "Not being understood",
                 "Not being needed",
@@ -168,7 +168,7 @@
         },
         {
             "id": "99ESQucrc0vQ",
-            "title": "Q7E. That overwhelm feels most like…",
+            "title": "Q8E. That overwhelm feels most like…",
             "choices": [
                 "Too many good options",
                 "Fear of missing out",
@@ -179,7 +179,7 @@
         },
         {
             "id": "nbfyyzLkcbLN",
-            "title": "Q8. Meaning becomes clearest for you when you look…",
+            "title": "Q9. Meaning becomes clearest for you when you look…",
             "choices": [
                 "In the moment",
                 "Backward, at patterns over time",
@@ -190,7 +190,7 @@
         },
         {
             "id": "Jy0nb7vu8E62",
-            "title": "Q9. You tend to commit once…",
+            "title": "Q10. You tend to commit once…",
             "choices": [
                 "Things feel emotionally right",
                 "The logic makes sense",
@@ -201,7 +201,7 @@
         },
         {
             "id": "TbUMhFUVNcFx",
-            "title": "Q10. When meaning starts to erode, what helps you most?",
+            "title": "Q11. When meaning starts to erode, what helps you most?",
             "choices": [
                 "Understanding what went wrong",
                 "Talking it through with someone",
@@ -212,7 +212,7 @@
         },
         {
             "id": "oNnpyqSKvSkF",
-            "title": "Q11. Rules and structures mostly feel like…",
+            "title": "Q12. Rules and structures mostly feel like…",
             "choices": [
                 "Helpful guides",
                 "Necessary constraints",
@@ -223,7 +223,7 @@
         },
         {
             "id": "7OEKnEVm15yz",
-            "title": "Q12. You feel most responsible when…",
+            "title": "Q13. You feel most responsible when…",
             "choices": [
                 "Someone depends on you",
                 "You see a problem clearly",
@@ -234,7 +234,7 @@
         },
         {
             "id": "Kx9mRt4wLp2Q",
-            "title": "Q13. If your inner life were a landscape, it would most resemble…",
+            "title": "Q14. If your inner life were a landscape, it would most resemble…",
             "choices": [
                 "A coastline (edges, tides, constant change)",
                 "A forest (layered, hidden paths, organic growth)",
@@ -245,7 +245,7 @@
         },
         {
             "id": "Yw3nHj8vBc5F",
-            "title": "Q14. When you imagine your future self looking back, what matters most?",
+            "title": "Q15. When you imagine your future self looking back, what matters most?",
             "choices": [
                 "That I understood something deeply",
                 "That I helped someone who needed it",
@@ -256,7 +256,7 @@
         },
         {
             "id": "Qm7pZk2xNs9D",
-            "title": "Q15. When facing a decision with no clear right answer, you tend to…",
+            "title": "Q16. When facing a decision with no clear right answer, you tend to…",
             "choices": [
                 "Wait for more information",
                 "Trust your gut and move",
@@ -267,7 +267,7 @@
         },
         {
             "id": "Vt6rWe1yMa4G",
-            "title": "Q16. You're most drawn to art or stories that…",
+            "title": "Q17. You're most drawn to art or stories that…",
             "choices": [
                 "Reveal hidden patterns",
                 "Evoke emotions you can't name",
@@ -278,7 +278,7 @@
         },
         {
             "id": "Uf5sXd0zLb3H",
-            "title": "Q17. The version of yourself you hide from others is usually…",
+            "title": "Q18. The version of yourself you hide from others is usually…",
             "choices": [
                 "More uncertain than you appear",
                 "More ambitious than you let on",
@@ -289,7 +289,7 @@
         },
         {
             "id": "Jn4qYc9wKe2I",
-            "title": "Q18. Knowing that time is limited makes you want to…",
+            "title": "Q19. Knowing that time is limited makes you want to…",
             "choices": [
                 "Focus on fewer things more deeply",
                 "Try more things while you can",
@@ -300,7 +300,7 @@
         },
         {
             "id": "Rh8tVb7uPf1J",
-            "title": "Q19. Your body usually knows something is wrong before your mind does.",
+            "title": "Q20. Your body usually knows something is wrong before your mind does.",
             "choices": [
                 "Strongly agree",
                 "Somewhat agree",
@@ -311,7 +311,7 @@
         },
         {
             "id": "Og2wAm6nSd0K",
-            "title": "Q20. Play and spontaneity feel most like…",
+            "title": "Q21. Play and spontaneity feel most like…",
             "choices": [
                 "A necessary escape",
                 "A source of insight",
@@ -322,9 +322,9 @@
         }
     ],
     "branching": {
-        "Q1 -> Q2": "Q1 answer determines which Q2 variant (A-E) is shown",
-        "Q7 -> Q7x": "Q7 answer determines which Q7 follow-up (A-E) is shown",
+        "Q1 -> Q2x": "Q1 answer determines which Q2 variant (A-E) is shown",
+        "Q7 -> Q8x": "Q7 answer determines which Q8 variant (A-E) is shown",
         "Q2x -> Q3": "All Q2 variants continue to Q3",
-        "Q7x -> Q8": "All Q7 follow-ups continue to Q8"
+        "Q8x -> Q9": "All Q8 variants continue to Q9"
     }
 }
