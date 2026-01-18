@@ -136,23 +136,10 @@ app.get("/api/results/:token", async (req, res) => {
             html = html.replace(/^```html\s*/, "").replace(/\s*```$/, "");
         }
 
-        // Handle both URL (new) and base64 blob (legacy) image formats
-        let image = rows[0].image;
-        if (image) {
-            // Convert Buffer to string if needed (LONGBLOB returns Buffer)
-            if (Buffer.isBuffer(image)) {
-                image = image.toString("utf8");
-            }
-            // Legacy base64 blob - convert to data URL
-            if (!image.startsWith("http")) {
-                image = `data:image/png;base64,${image}`;
-            }
-        }
-
         res.json({
             token,
             html,
-            image,
+            image: rows[0].image,
         });
     } catch (err) {
         console.error("Results fetch error:", err);
