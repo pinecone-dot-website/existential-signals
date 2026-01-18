@@ -98,13 +98,12 @@ function extractAnswers(payload) {
     };
 }
 
-async function handleRawSubmission(request_body) {
-    console.log("\n--- Typeform submission ---");
-    // console.log("request_body",request_body");
+async function handleRawSubmission(request_body, token = null) {
+    console.log("\n--- Submission ---", token);
     const connection = await getDbConnection();
     await connection.query(
-        "INSERT INTO incoming (result_raw, received_at) VALUES (?, NOW())",
-        [JSON.stringify(request_body)]
+        "INSERT INTO incoming (token, result_raw, received_at) VALUES (?, ?, NOW())",
+        [token, JSON.stringify(request_body)]
     );
     await connection.end();
 

@@ -550,7 +550,7 @@
                 },
                 {
                     "id": "Eo3vSu9pYd4O",
-                    "title": "Q33C. My impatience is usually triggered by…",
+                    "title": "Q32C. My impatience is usually triggered by…",
                     "choices": [
                         "Things moving too slowly",
                         "Incompetence or carelessness",
@@ -561,7 +561,7 @@
                 },
                 {
                     "id": "Fp5wTv1qZe6P",
-                    "title": "Q33D. The courage that feels most out of reach is…",
+                    "title": "Q32D. The courage that feels most out of reach is…",
                     "choices": [
                         "Speaking up when it's risky",
                         "Making a major change",
@@ -572,7 +572,7 @@
                 },
                 {
                     "id": "Gq7xUw3rAf8Q",
-                    "title": "Q33E. What pulls me away from the moment is usually…",
+                    "title": "Q32E. What pulls me away from the moment is usually…",
                     "choices": [
                         "Thinking about what's next",
                         "Worrying about what's past",
@@ -585,7 +585,7 @@
         },
         {
             "id": "Ku3bYa9vEj4U",
-            "title": "Q34. When my actions don't match my values, it's usually because…",
+            "title": "Q33. When my actions don't match my values, it's usually because…",
             "choices": [
                 "I'm tired or depleted",
                 "I'm afraid of consequences",
@@ -596,7 +596,7 @@
         },
         {
             "id": "Lv5cZb2wFk6V",
-            "title": "Q35. A quality I admire in others but struggle to embody is…",
+            "title": "Q34. A quality I admire in others but struggle to embody is…",
             "choices": [
                 "Calmness under pressure",
                 "Directness",
@@ -607,7 +607,7 @@
         },
         {
             "id": "Mw7dAc4xGl8W",
-            "title": "Q36. If I acted fully on my values for a week, the biggest change would be…",
+            "title": "Q35. If I acted fully on my values for a week, the biggest change would be…",
             "choices": [
                 "How I spend my time",
                 "How I treat people close to me",
@@ -618,7 +618,7 @@
         },
         {
             "id": "Nx9eBd6yHm0X",
-            "title": "Q37. When something falls apart unexpectedly, my first instinct is to…",
+            "title": "Q36. When something falls apart unexpectedly, my first instinct is to…",
             "choices": [
                 "Understand what happened",
                 "Take immediate action",
@@ -629,7 +629,7 @@
             "variants": [
                 {
                     "id": "Xh9oLn5iRw0H",
-                    "title": "Q38A. The understanding I seek first is usually…",
+                    "title": "Q37A. The understanding I seek first is usually…",
                     "choices": [
                         "What actually happened",
                         "Why it happened",
@@ -640,7 +640,7 @@
                 },
                 {
                     "id": "Yi1pMo7jSx2I",
-                    "title": "Q38B. Taking action in those moments helps me…",
+                    "title": "Q37B. Taking action in those moments helps me…",
                     "choices": [
                         "Feel less helpless",
                         "Regain a sense of control",
@@ -651,7 +651,7 @@
                 },
                 {
                     "id": "Zj3qNp9kTy4J",
-                    "title": "Q38C. I reach out because I need…",
+                    "title": "Q37C. I reach out because I need…",
                     "choices": [
                         "Someone to listen",
                         "Another perspective",
@@ -662,7 +662,7 @@
                 },
                 {
                     "id": "Ak5rOq1lUz6K",
-                    "title": "Q38D. I'm usually waiting for…",
+                    "title": "Q37D. I'm usually waiting for…",
                     "choices": [
                         "More information",
                         "The dust to settle",
@@ -673,7 +673,7 @@
                 },
                 {
                     "id": "Bl7sPr3mVa8L",
-                    "title": "Q38E. Feeling it fully usually looks like…",
+                    "title": "Q37E. Feeling it fully usually looks like…",
                     "choices": [
                         "Letting myself cry or grieve",
                         "Sitting in stillness",
@@ -686,7 +686,7 @@
         },
         {
             "id": "Oy1fCe8zIn2Y",
-            "title": "Q39. After a significant setback, what usually helps most is…",
+            "title": "Q38. After a significant setback, what usually helps most is…",
             "choices": [
                 "Time alone to process",
                 "Talking it through",
@@ -697,7 +697,7 @@
         },
         {
             "id": "Pz3gDf0aJo4Z",
-            "title": "Q40. I tend to interpret major setbacks as…",
+            "title": "Q39. I tend to interpret major setbacks as…",
             "choices": [
                 "Signals to change direction",
                 "Random events with no deeper meaning",
@@ -708,7 +708,7 @@
             "variants": [
                 {
                     "id": "Sc9jGi5dMr0C",
-                    "title": "Q41A. When I read setbacks as signals, I'm listening for…",
+                    "title": "Q40A. When I read setbacks as signals, I'm listening for…",
                     "choices": [
                         "Whether I'm on the wrong path",
                         "What I've been ignoring",
@@ -719,7 +719,7 @@
                 },
                 {
                     "id": "Td1kHj7eNs2D",
-                    "title": "Q41B. When there's no meaning to find, I cope by…",
+                    "title": "Q40B. When there's no meaning to find, I cope by…",
                     "choices": [
                         "Accepting what is",
                         "Focusing on what I can control",
@@ -730,7 +730,7 @@
                 },
                 {
                     "id": "Ue3lIk9fOt4E",
-                    "title": "Q41C. What feels like it's being tested is usually…",
+                    "title": "Q40C. What feels like it's being tested is usually…",
                     "choices": [
                         "My resilience",
                         "My commitment to what matters",
@@ -741,7 +741,7 @@
                 },
                 {
                     "id": "Vf5mJl1gPu6F",
-                    "title": "Q41D. With opportunities I didn't choose, I tend to…",
+                    "title": "Q40D. With opportunities I didn't choose, I tend to…",
                     "choices": [
                         "Look for the hidden gift",
                         "Feel resentful at first, then adapt",
@@ -752,7 +752,7 @@
                 },
                 {
                     "id": "Wg7nKm3hQv8G",
-                    "title": "Q41E. Facing my limitations, I usually…",
+                    "title": "Q40E. Facing my limitations, I usually…",
                     "choices": [
                         "Try to work around them",
                         "Feel frustrated or defeated",
@@ -765,7 +765,7 @@
         },
         {
             "id": "Qa5hEg2bKp6A",
-            "title": "Q42. When life doesn't go as planned, I'm more likely to…",
+            "title": "Q41. When life doesn't go as planned, I'm more likely to…",
             "choices": [
                 "Adjust my expectations",
                 "Double down on the original plan",
@@ -776,7 +776,7 @@
         },
         {
             "id": "Rb7iFh4cLq8B",
-            "title": "Q43. The hardest part of setbacks for me is usually…",
+            "title": "Q42. The hardest part of setbacks for me is usually…",
             "choices": [
                 "The loss of control",
                 "Not knowing what comes next",

@@ -9,7 +9,7 @@
  */
 
 import { generateResultsOpenAI } from "./ai.js";
-import { getDbConnection, extractAnswers } from "./utils.js";
+import { getDbConnection } from "./utils.js";
 import { spawn } from "child_process";
 
 async function main() {
@@ -24,24 +24,10 @@ async function main() {
 
         const conn = await getDbConnection();
 
-        // Fetch the raw submission payload from the incoming table
-        // Try JSON_EXTRACT first (more efficient), fall back to LIKE search if unsupported
-        let rows;
-        try {
-            const sql = `
-                SELECT result_raw FROM incoming
-                WHERE JSON_UNQUOTE(JSON_EXTRACT(result_raw, '$.form_response.token')) = ?
-                ORDER BY received_at DESC LIMIT 1
-            `;
-            const res = await conn.query(sql, [token]);
-            rows = Array.isArray(res) && Array.isArray(res[0]) ? res[0] : res;
-        } catch (err) {
-            console.warn("ai_worker_results: JSON_EXTRACT query failed, falling back to LIKE search -", err?.message);
-            const likeSql = "SELECT result_raw FROM incoming WHERE result_raw LIKE ? ORDER BY received_at DESC LIMIT 1";
-            const pattern = `%"token":"${token}"%`;
-            const res2 = await conn.query(likeSql, [pattern]);
-            rows = Array.isArray(res2) && Array.isArray(res2[0]) ? res2[0] : res2;
-        }
+        // Fetch the raw submission payload from the incoming table by token
+        const sql = "SELECT result_raw FROM incoming WHERE token = ? ORDER BY received_at DESC LIMIT 1";
+        const res = await conn.query(sql, [token]);
+        const rows = Array.isArray(res) && Array.isArray(res[0]) ? res[0] : res;
 
         if (!rows || rows.length === 0) {
             await conn.end?.();
@@ -53,8 +39,8 @@ async function main() {
         const raw = typeof row.result_raw === "string" ? row.result_raw : JSON.stringify(row.result_raw);
         const payload = JSON.parse(raw);
 
-        // Extract Q&A pairs and generate structured results via OpenAI
-        const { qaPairs } = extractAnswers(payload);
+        // Convert answers object to Map and generate structured results via OpenAI
+        const qaPairs = new Map(Object.entries(payload.answers));
         const raw_results = await generateResultsOpenAI(qaPairs);
 
         // Store the raw results in the results table for the next worker

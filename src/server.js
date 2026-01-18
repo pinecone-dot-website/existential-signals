@@ -40,52 +40,43 @@ app.post("/api/submit", async (req, res) => {
             return res.status(400).json({ error: "Invalid answers format" });
         }
 
-        // Load questions to build Typeform-compatible payload
+        // Load questions and build a flat map of all question IDs (including nested variants)
         const questionsPath = path.join(__dirname, "..", "data", "questions.json");
         const questionsData = JSON.parse(await fs.readFile(questionsPath, "utf8"));
-        const fieldsById = new Map(questionsData.fields.map(f => [f.id, f]));
+
+        const fieldsById = new Map();
+        for (const field of questionsData.fields) {
+            fieldsById.set(field.id, field);
+            if (field.variants) {
+                for (const variant of field.variants) {
+                    fieldsById.set(variant.id, variant);
+                }
+            }
+        }
 
         // Generate a unique token
         const token = `react_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
         const submitted_at = new Date().toISOString();
 
-        // Build Typeform-compatible payload structure
-        const formattedAnswers = [];
-        const definitionFields = [];
+        // Build simple payload: { submitted_at, answers: { questionTitle: answerText } }
+        const formattedAnswers = {};
 
         for (const [questionId, choiceIndex] of Object.entries(answers)) {
             const field = fieldsById.get(questionId);
             if (!field) continue;
 
-            definitionFields.push({
-                id: questionId,
-                title: field.title,
-                type: "multiple_choice",
-            });
-
-            const choiceLabel = field.choices[choiceIndex];
-            formattedAnswers.push({
-                type: "choice",
-                field: { id: questionId },
-                choice: { label: choiceLabel },
-            });
+            const questionTitle = field.title;
+            const answerText = field.choices[choiceIndex];
+            formattedAnswers[questionTitle] = answerText;
         }
 
-        const typeformPayload = {
-            form_response: {
-                token,
-                submitted_at,
-                definition: {
-                    id: questionsData.form_id,
-                    title: "Existential Questionnaire",
-                    fields: definitionFields,
-                },
-                answers: formattedAnswers,
-            },
+        const payload = {
+            submitted_at,
+            answers: formattedAnswers,
         };
 
-        // Store raw payload
-        await handleRawSubmission(typeformPayload);
+        // Store payload with token in its own column
+        await handleRawSubmission(payload, token);
 
         // Return token immediately
         res.status(200).json({ ok: true, token });
