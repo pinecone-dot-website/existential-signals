@@ -1,8 +1,8 @@
 function Welcome({ onStart }) {
   return (
     <div className="welcome">
-      <img src="/header.webp" alt="Existential Questionnaire" className="welcome-header" />
-      <h1>Existential Questionnaire</h1>
+      <img src="/header.webp" alt="The Shape of Meaning" className="welcome-header" />
+      <h1>The Shape of Meaning</h1>
       <p>
         This questionnaire explores how you make meaning, navigate uncertainty,
         and relate to the big questions in life. Your answers will help generate
