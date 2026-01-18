@@ -92,6 +92,8 @@ async function generateImageOpenAI(html) {
             type: "image_generation",
             size: "1024x1536",
             output_format: "webp",
+            quality: "medium",
+            background: "opaque"
         }],
     });
 
