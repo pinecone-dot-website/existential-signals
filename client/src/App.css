@@ -49,6 +49,14 @@ body {
   margin-bottom: 1.5rem;
 }
 
+.welcome-header {
+  max-width: 100%;
+  width: 500px;
+  height: auto;
+  margin-bottom: 2rem;
+  border-radius: 12px;
+}
+
 .welcome p {
   font-size: 1.2rem;
   max-width: 600px;
@@ -372,6 +380,11 @@ body {
 
 /* Responsive */
 @media (max-width: 768px) {
+  .welcome-header {
+    width: 100%;
+    max-width: 350px;
+  }
+
   .welcome h1 {
     font-size: 2rem;
   }

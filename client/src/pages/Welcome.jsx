@@ -1,6 +1,7 @@
 function Welcome({ onStart }) {
   return (
     <div className="welcome">
+      <img src="/header.webp" alt="Existential Questionnaire" className="welcome-header" />
       <h1>Existential Questionnaire</h1>
       <p>
         This questionnaire explores how you make meaning, navigate uncertainty,
