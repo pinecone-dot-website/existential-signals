@@ -10,7 +10,7 @@ A Node.js webhook service with React frontend that presents an existential quest
 
 **Development (two terminals):**
 ```bash
-export $(cat .env | xargs) && node src/server.js   # Terminal 1: Express API on port 3000
+export $(cat .env | xargs) && nodemon src/server.js   # Terminal 1: Express API on port 3000
 yarn dev                                            # Terminal 2: Vite dev server on port 5173
 ```
 Open http://localhost:5173 for development.

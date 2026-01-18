@@ -24,6 +24,7 @@ body {
   line-height: 1.6;
   color: #333;
   background-color: #2a2520;
+  color: #f5f0e8;
 }
 
 .app {
@@ -41,14 +42,12 @@ body {
   justify-content: center;
   padding: 2rem;
   text-align: center;
-  color: #f5f0e8;
 }
 
 .welcome h1 {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 2.5rem;
   margin-bottom: 1.5rem;
-  color: #f5f0e8;
 }
 
 .welcome p {
@@ -200,7 +199,6 @@ body {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: #f5f0e8;
 }
 
 .submitted p {
@@ -248,7 +246,6 @@ body {
 .results-page {
   flex: 1;
   min-height: 100vh;
-  background: #f5f0e8;
 }
 
 .results-loading,
@@ -261,7 +258,6 @@ body {
   padding: 2rem;
   text-align: center;
   background: #2a2520;
-  color: #f5f0e8;
 }
 
 .results-loading .spinner {
@@ -278,7 +274,6 @@ body {
   font-family: 'MgOpenModernaBold', sans-serif;
   font-size: 2rem;
   margin-bottom: 1rem;
-  color: #f5f0e8;
 }
 
 .results-error p {
@@ -291,7 +286,6 @@ body {
   font-size: 1.1rem;
   font-family: 'MgOpenModernaBold', sans-serif;
   background: #c96b4f;
-  color: #f5f0e8;
   border: none;
   border-radius: 8px;
   text-decoration: none;
@@ -307,7 +301,6 @@ body {
   max-width: 800px;
   margin: 0 auto;
   padding: 2rem 1rem;
-  background: #f5f0e8;
   min-height: 100vh;
 }
 
@@ -320,7 +313,6 @@ body {
 
 /* Results content - styles for AI-generated HTML */
 .results-content {
-  color: #3d3632;
   line-height: 1.7;
 }
 
@@ -329,7 +321,6 @@ body {
   font-size: 2.5rem;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  color: #2a2520;
 }
 
 .results-content h2 {
@@ -338,8 +329,7 @@ body {
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #d4cdc3;
-  color: #2a2520;
+  border-bottom: 2px solid rgba(245, 240, 232, 0.15);
 }
 
 .results-content h3 {
@@ -347,7 +337,6 @@ body {
   font-size: 1.4rem;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: #2a2520;
 }
 
 .results-content p {
@@ -368,17 +357,18 @@ body {
   border-left: 4px solid #c96b4f;
   padding-left: 1rem;
   margin: 1rem 0;
-  color: #5d5550;
+  color: #9a9189;
   font-style: italic;
 }
 
 .results-content a {
-  color: #c96b4f;
+  color: #c9a857;
   text-decoration: none;
 }
 
 .results-content a:hover {
   text-decoration: underline;
+  color: #d4b86a;
 }
 
 /* Responsive */
