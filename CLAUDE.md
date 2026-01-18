@@ -147,11 +147,10 @@ The image prompt enforces a specific aesthetic:
 
 ### UI Color Scheme
 
-The questionnaire UI uses a warm palette matching the image generation style:
-- **Background:** `#2a2520` (warm charcoal)
-- **Primary accent:** `#c96b4f` (terracotta/coral) - buttons, focus states, links
-- **Secondary accent:** `#c9a857` (ochre/mustard) - progress bar, spinners
-- **Text light:** `#f5f0e8` (cream)
-- **Text medium:** `#d4cdc3` (warm gray)
-- **Text muted:** `#9a9189` (warm gray)
-- **Results page:** `#f5f0e8` cream background to match generated image paper texture
+The questionnaire UI uses a dark blue palette:
+- **Background:** `#1a1f2e` (deep navy)
+- **Primary accent:** `#5b8def` (bright blue) - buttons, focus states, blockquotes
+- **Secondary accent:** `#a78bfa` (soft violet) - progress bar, spinners, links
+- **Text light:** `#e8ecf4` (cool white)
+- **Text medium:** `#b4bfd0` (cool gray)
+- **Text muted:** `#6b7a8f` (slate)
