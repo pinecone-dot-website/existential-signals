@@ -40,11 +40,11 @@ No test commands are currently configured.
 ### Request Flow
 1. User completes React questionnaire at `/`
 2. React app POSTs to `/api/submit` with `{ answers: { questionId: choiceIndex } }`
-3. Server builds Typeform-compatible payload, stores via `handleRawSubmission()`
+3. Server converts to simple format `{ submitted_at, answers: { questionTitle: answerText } }`, stores with token
 4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.js` as detached process
 5. React app polls `/api/results/:token/status` until ready
 6. **Worker chain** (each spawns the next as a detached process):
-   - `ai_worker_results.js` → retrieves submission, generates structured JSON via OpenAI, stores in `raw_results`
+   - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via OpenAI, stores in `raw_results`
    - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
    - `ai_worker_image.js` → reads `html`, generates folk-art illustration with human figure, stores in `image`
 7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
@@ -52,36 +52,53 @@ No test commands are currently configured.
 ### Key Files
 
 **Backend (src/):**
-- **src/server.js** - Express server with API routes, legacy Typeform webhook, and SPA fallback
+- **src/server.js** - Express server with API routes and SPA fallback
 - **src/ai.js** - OpenAI integration with three functions:
   - `generateResultsOpenAI()` - Structured JSON output with strict schema
   - `generateHTMLOpenAI()` - Converts JSON results to semantic HTML
   - `generateImageOpenAI()` - Generates folk-art style illustration with human figure
 - **src/utils.js** - Shared utilities:
-  - `extractAnswers()` - Parses Typeform payload into Map of question/answer pairs
-  - `handleRawSubmission()` - Stores raw webhook payload in database
+  - `handleRawSubmission(payload, token)` - Stores submission payload with token in database
   - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
   - `uploadToSpaces()` - Uploads files to DigitalOcean Spaces CDN
-- **src/ai_worker_results.js** - Step 1: Generates structured JSON results, spawns html worker
+- **src/ai_worker_results.js** - Step 1: Retrieves submission by token, generates structured JSON results, spawns html worker
 - **src/ai_worker_html.js** - Step 2: Generates HTML from results, spawns image worker
 - **src/ai_worker_image.js** - Step 3: Generates folk-art illustration, uploads to Spaces CDN
-- **src/migrate-images.js** - Migration script for moving images from DB blobs to Spaces
 
 **Frontend (client/):**
 - **client/src/App.jsx** - Root component with page routing (Welcome → Questionnaire → Submitted → Results)
-- **client/src/hooks/useQuestionnaire.js** - State management with branching logic:
-  - Q1 answer (index 0-4) determines which Q2 variant (A-E) shows
-  - Q7 answer (index 0-4) determines which Q8 variant (A-E) shows
+- **client/src/hooks/useQuestionnaire.js** - Data-driven state management:
+  - Branching is automatic: if a question has a `variants` array, shows `variants[answerIndex]` after answering
+  - No hardcoded question IDs—adding branching only requires adding `variants` to questions.json
 - **client/src/components/** - Question, ChoiceButton, ProgressBar
 - **client/src/pages/** - Welcome, Questionnaire, Submitted, Results
 
 **Data:**
-- **data/questions.json** - Question definitions with IDs, titles, and choices
+- **data/questions.json** - Question definitions with IDs, titles, choices, and optional `variants` array for branching
 - **data/prompt-results-system.txt** - System prompt for structured results generation
 - **data/prompt-results-user.txt** - User prompt template for results (includes `{{QA_PAIRS}}` placeholder)
 - **data/prompt-html-system.txt** - System prompt for HTML generation
 - **data/prompt-html-user.txt** - User prompt template for HTML (includes `{{RESULTS}}` placeholder)
 - **data/prompt-image.txt** - Image generation prompt with style rules (includes `{{SUMMARY}}` placeholder)
+
+### Questions Structure
+
+Questions are defined in `data/questions.json`. Branching is built into the data structure:
+
+```json
+{
+  "id": "Kx9mRt4wLp2Q",
+  "title": "Q14. If your inner life were a landscape...",
+  "choices": ["A coastline...", "A forest...", "A city...", "A desert...", "A mountain range..."],
+  "variants": [
+    { "id": "Q14A", "title": "Q15A. Living at the edges...", "choices": [...] },
+    { "id": "Q14B", "title": "Q15B. What stays hidden...", "choices": [...] },
+    ...
+  ]
+}
+```
+
+When a question has a `variants` array, the user sees `variants[answerIndex]` as a follow-up before continuing to the next main question. Questions without `variants` proceed linearly.
 
 ### API Endpoints
 
@@ -99,8 +116,20 @@ No test commands are currently configured.
 Uses MariaDB/MySQL with fallback to file-based storage (`data/incoming.jsonl`).
 
 Tables:
-- `incoming` - Raw payloads (`result_raw`, `received_at`)
+- `incoming` - Submissions (`token`, `result_raw`, `received_at`)
 - `results` - Processed results (`token`, `raw_results`, `html`, `image`)
+
+The `result_raw` column stores a simple JSON format:
+```json
+{
+  "submitted_at": "2024-01-18T...",
+  "answers": {
+    "Q1. When something feels important...": "An idea or insight",
+    "Q2A. Understanding what's happening...": "More steady",
+    ...
+  }
+}
+```
 
 The `image` column stores URLs to DigitalOcean Spaces CDN (not blobs).
 
