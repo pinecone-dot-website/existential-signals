@@ -143,15 +143,27 @@ app.get("/api/results/:token/status", async (req, res) => {
 
         let rows;
         try {
-            const sql = "SELECT token FROM results WHERE token = ? LIMIT 1";
+            const sql = "SELECT raw_results, html, image FROM results WHERE token = ? LIMIT 1";
             const res_query = await conn.query(sql, [token]);
             rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
         } finally {
             try { await conn.end?.(); } catch (_) { }
         }
 
-        const ready = rows && rows.length > 0;
-        res.json({ ready, token });
+        if (!rows || rows.length === 0) {
+            return res.json({ ready: false, token, steps: { analysis: false, html: false, image: false }, completed: 0 });
+        }
+
+        const row = rows[0];
+        const steps = {
+            analysis: row.raw_results != null,
+            html: row.html != null,
+            image: row.image != null,
+        };
+        const completed = Object.values(steps).filter(Boolean).length;
+        const ready = completed === 3;
+
+        res.json({ ready, token, steps, completed });
     } catch (err) {
         console.error("Status check error:", err);
         res.status(500).json({ error: "Server error" });

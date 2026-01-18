@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 function Submitted({ token }) {
   const [ready, setReady] = useState(false);
   const [checking, setChecking] = useState(true);
+  const [steps, setSteps] = useState({ analysis: false, html: false, image: false });
+  const [completed, setCompleted] = useState(0);
 
   useEffect(() => {
     if (!token) return;
@@ -18,6 +20,9 @@ function Submitted({ token }) {
         const data = await res.json();
 
         if (!cancelled) {
+          setSteps(data.steps || { analysis: false, html: false, image: false });
+          setCompleted(data.completed || 0);
+
           if (data.ready) {
             setReady(true);
             setChecking(false);
@@ -51,16 +56,31 @@ function Submitted({ token }) {
 
   const resultsUrl = `/results/${token}`;
 
+  const stepLabels = [
+    { key: 'analysis', label: 'Analyzing responses' },
+    { key: 'html', label: 'Crafting reflection' },
+    { key: 'image', label: 'Generating illustration' },
+  ];
+
   return (
     <div className="submitted">
       <h2>Thank You</h2>
       {checking && !ready && (
         <>
-          <div className="spinner" />
           <p>
             Your responses are being analyzed. This typically takes a minute or two.
-            We're generating a personalized reflection and illustration just for you.
           </p>
+          <div className="progress-steps">
+            {stepLabels.map(({ key, label }) => (
+              <div key={key} className={`progress-step ${steps[key] ? 'complete' : ''}`}>
+                <span className="step-indicator">
+                  {steps[key] ? '✓' : <span className="step-spinner" />}
+                </span>
+                <span className="step-label">{label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="progress-count">{completed} of 3 steps complete</p>
         </>
       )}
       {ready && (
@@ -74,7 +94,7 @@ function Submitted({ token }) {
       {!checking && !ready && (
         <p>
           Results are taking longer than expected. Please check back at{' '}
-          <a href={resultsUrl} style={{ color: '#6a6aaa' }}>
+          <a href={resultsUrl} style={{ color: '#a78bfa' }}>
             this link
           </a>{' '}
           later.

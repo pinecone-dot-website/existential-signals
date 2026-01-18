@@ -215,20 +215,58 @@ body {
   max-width: 500px;
 }
 
-.submitted .spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid rgba(232, 236, 244, 0.1);
-  border-top-color: #a78bfa;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 1.5rem;
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
+}
+
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #6b7a8f;
+  transition: color 0.3s;
+}
+
+.progress-step.complete {
+  color: #4ecdc4;
+}
+
+.step-indicator {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.step-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(232, 236, 244, 0.1);
+  border-top-color: #a78bfa;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.step-label {
+  font-size: 1rem;
+}
+
+.progress-count {
+  font-size: 0.9rem;
+  color: #6b7a8f;
+  margin-top: 0.5rem;
 }
 
 .submitted .view-results {
