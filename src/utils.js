@@ -1,54 +1,53 @@
-import {
-    S3, PutObjectCommand,
-    S3Client,
-    S3ServiceException,
-} from "@aws-sdk/client-s3";
+import { S3, PutObjectCommand, S3ServiceException } from "@aws-sdk/client-s3";
 import fs from "fs/promises";
 import path from "path";
 
-function s3Client() {
-    const s3Client = new S3({
-        forcePathStyle: false, // Configures to use subdomain/virtual calling format.
-        endpoint: "https://nyc3.digitaloceanspaces.com",
-        region: "us-east-1",
+/**
+ * Creates an S3 client configured for DigitalOcean Spaces.
+ * Requires SPACES_KEY and SPACES_SECRET environment variables.
+ */
+function createS3Client() {
+    return new S3({
+        forcePathStyle: false,
+        endpoint: process.env.SPACES_ENDPOINT || "https://sfo3.digitaloceanspaces.com",
+        region: "us-east-1", // Required by AWS SDK, but DO ignores it
         credentials: {
             accessKeyId: process.env.SPACES_KEY,
             secretAccessKey: process.env.SPACES_SECRET
         }
     });
-
-    return s3Client
 }
 
-async function uploadToS3(bucket, key, body, contentType) {
-    const s3Client = s3Client();
+/**
+ * Uploads a file to DigitalOcean Spaces and returns the public URL.
+ * @param {string} key - The object key (path/filename in bucket)
+ * @param {Buffer|string} body - The file contents
+ * @param {string} contentType - MIME type (e.g., "image/png")
+ * @returns {string} The public URL of the uploaded file
+ */
+async function uploadToSpaces(key, body, contentType) {
+    const client = createS3Client();
+    const bucket = process.env.SPACES_BUCKET || "pinecone-spaces";
 
     const command = new PutObjectCommand({
         Bucket: bucket,
         Key: key,
-        Body: body, //await readFile(filePath),
+        Body: body,
+        ContentType: contentType,
+        ACL: "public-read"
     });
 
     try {
-        const response = await s3Client.send(command);
-        console.log("s3Client upload response:", response);
-    } catch (caught) {
-        if (
-            caught instanceof S3ServiceException &&
-            caught.name === "EntityTooLarge"
-        ) {
-            console.error(
-                `Error from S3 while uploading object to ${bucketName}. \
-The object was too large. To upload objects larger than 5GB, use the S3 console (160GB max) \
-or the multipart upload API (5TB max).`,
-            );
-        } else if (caught instanceof S3ServiceException) {
-            console.error(
-                `Error from S3 while uploading object to ${bucketName}.  ${caught.name}: ${caught.message}`,
-            );
-        } else {
-            throw caught;
+        await client.send(command);
+        const endpoint = process.env.SPACES_ENDPOINT || "https://sfo3.digitaloceanspaces.com";
+        const url = `${endpoint.replace("https://", `https://${bucket}.`)}/${key}`;
+        console.log("uploadToSpaces: uploaded to", url);
+        return url;
+    } catch (err) {
+        if (err instanceof S3ServiceException) {
+            console.error(`uploadToSpaces error: ${err.name}: ${err.message}`);
         }
+        throw err;
     }
 }
 
@@ -162,4 +161,4 @@ async function getDbConnection() {
     };
 }
 
-export { extractAnswers, handleRawSubmission, getDbConnection };
+export { extractAnswers, handleRawSubmission, getDbConnection, uploadToSpaces };

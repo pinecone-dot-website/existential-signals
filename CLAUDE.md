@@ -89,7 +89,6 @@ No test commands are currently configured.
 | GET | `/api/results/:token/status` | Poll for result readiness `{ ready }` |
 | GET | `/results/:token` | React SPA results page |
 | GET | `/results/:token/image` | Regenerate result image |
-| POST | `/typeform` | Legacy Typeform webhook |
 
 ### Database
 

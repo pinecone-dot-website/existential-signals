@@ -4,7 +4,7 @@ import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import { extractAnswers, handleRawSubmission, getDbConnection } from "./utils.js";
+import { extractAnswers, handleRawSubmission, getDbConnection, uploadToSpaces } from "./utils.js";
 import { generateImageOpenAI } from "./ai.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -136,10 +136,23 @@ app.get("/api/results/:token", async (req, res) => {
             html = html.replace(/^```html\s*/, "").replace(/\s*```$/, "");
         }
 
+        // Handle both URL (new) and base64 blob (legacy) image formats
+        let image = rows[0].image;
+        if (image) {
+            // Convert Buffer to string if needed (LONGBLOB returns Buffer)
+            if (Buffer.isBuffer(image)) {
+                image = image.toString("utf8");
+            }
+            // Legacy base64 blob - convert to data URL
+            if (!image.startsWith("http")) {
+                image = `data:image/png;base64,${image}`;
+            }
+        }
+
         res.json({
             token,
             html,
-            image: rows[0].image ? `data:image/png;base64,${rows[0].image}` : null,
+            image,
         });
     } catch (err) {
         console.error("Results fetch error:", err);
@@ -221,17 +234,26 @@ app.get("/results/:token/image", async (req, res) => {
 
     await conn.end?.();
 
-    const image = await generateImageOpenAI(rows[0].html);
+    const base64Image = await generateImageOpenAI(rows[0].html);
+
+    if (!base64Image) {
+        return res.status(500).json({ error: "Image generation failed" });
+    }
+
+    // Upload to DigitalOcean Spaces
+    const imageBuffer = Buffer.from(base64Image, "base64");
+    const key = `existential/${token}.png`;
+    const imageUrl = await uploadToSpaces(key, imageBuffer, "image/png");
 
     const newConn = await getDbConnection();
     await newConn.query(
         "UPDATE results SET image = ? WHERE token = ?",
-        [image, token]
+        [imageUrl, token]
     );
 
     await newConn.end?.();
     console.log("image regen complete:", token);
-    res.json({ ok: true });
+    res.json({ ok: true, image: imageUrl });
 });
 
 // GET /results/:token is handled by React SPA (falls through to SPA fallback)

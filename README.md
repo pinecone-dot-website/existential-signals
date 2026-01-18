@@ -81,12 +81,6 @@ node server.js
 
 Server listens on `http://localhost:3000/typeform`
 
-### Configure Typeform Webhook
-
-1. Go to your Typeform form's Connect panel
-2. Add a webhook pointing to your server's `/typeform` endpoint
-3. Ensure the form ID matches `EWLk35k0` (or update field IDs accordingly)
-
 ### Test with Mock Data
 
 Use the mock responses in `./mock_responses/` for local testing:

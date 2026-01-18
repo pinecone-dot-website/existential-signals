@@ -3,14 +3,14 @@
  *
  * This worker is spawned by ai_worker_html.js after HTML is stored.
  * It retrieves the HTML from the database, generates a mid-century folk-art
- * style illustration via OpenAI's image generation, and stores the base64
- * image data in the results table. This is the final step in the pipeline.
+ * style illustration via OpenAI's image generation, uploads it to DigitalOcean
+ * Spaces, and stores the public URL in the results table.
  *
  * Usage: node ai_worker_image.js <token>
  */
 
 import { generateImageOpenAI } from "./ai.js";
-import { getDbConnection } from "./utils.js";
+import { getDbConnection, uploadToSpaces } from "./utils.js";
 
 async function main() {
     try {
@@ -34,18 +34,28 @@ async function main() {
             throw new Error("No matching results found in DB for token: " + token);
         }
 
-        // Generate the illustration via OpenAI image generation
+        // Generate the illustration via OpenAI image generation (returns base64)
         const row = rows[0];
-        const image = await generateImageOpenAI(row.html);
+        const base64Image = await generateImageOpenAI(row.html);
 
-        // Update the results table with the base64 image data
+        if (!base64Image) {
+            await conn.end?.();
+            throw new Error("Image generation returned null for token: " + token);
+        }
+
+        // Convert base64 to Buffer and upload to DigitalOcean Spaces
+        const imageBuffer = Buffer.from(base64Image, "base64");
+        const key = `existential/${token}.png`;
+        const imageUrl = await uploadToSpaces(key, imageBuffer, "image/png");
+
+        // Update the results table with the image URL
         await conn.query(
             "UPDATE results SET image = ? WHERE token = ?",
-            [image, token]
+            [imageUrl, token]
         );
         await conn.end?.();
 
-        console.log("ai_worker_image: wrote image to DB for", token);
+        console.log("ai_worker_image: uploaded image and saved URL for", token);
 
     } catch (err) {
         console.error("ai_worker_image error:", err);
