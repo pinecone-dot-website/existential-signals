@@ -88,7 +88,11 @@ async function generateImageOpenAI(html) {
     const response = await openai.responses.create({
         model: "gpt-5",
         input: prompt,
-        tools: [{ type: "image_generation" }],
+        tools: [{
+            type: "image_generation",
+            size: "1024x1536",
+            output_format: "webp",
+        }],
     });
 
     const imageData = response.output
