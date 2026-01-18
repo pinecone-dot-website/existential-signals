@@ -7,9 +7,9 @@
             "choices": [
                 "An idea or insight",
                 "A feeling or emotional shift",
-                "An image, metaphor, or story",
+                "A sense of something larger than myself",
                 "An urge to act or do something",
-                "A concern for another person"
+                "A pull toward others or my community"
             ]
         },
         {
@@ -106,9 +106,9 @@
             "choices": [
                 "Understanding something deeply",
                 "Creating or building something",
-                "Supporting or caring for others",
-                "Exploring possibilities",
-                "Maintaining stability"
+                "Contributing to others or my community",
+                "Achieving or excelling at something",
+                "Honoring what I value or believe"
             ]
         },
         {
@@ -215,7 +215,7 @@
             "title": "Q12. Rules and structures mostly feel like…",
             "choices": [
                 "Helpful guides",
-                "Necessary constraints",
+                "Inherited wisdom worth respecting",
                 "Neutral tools",
                 "Obstacles to work around",
                 "Something to question or redesign"
@@ -248,10 +248,10 @@
             "title": "Q15. When you imagine your future self looking back, what matters most?",
             "choices": [
                 "That I understood something deeply",
-                "That I helped someone who needed it",
+                "That I served others or my community",
                 "That I made something that outlasts me",
-                "That I stayed true to myself",
-                "That I took risks I was afraid of"
+                "That I lived according to my values",
+                "That I achieved something meaningful"
             ]
         },
         {
@@ -272,7 +272,7 @@
                 "Reveal hidden patterns",
                 "Evoke emotions you can't name",
                 "Challenge what you thought was true",
-                "Feel deeply human and relatable",
+                "Affirm what matters or bring joy",
                 "Leave something unresolved"
             ]
         },
@@ -314,10 +314,10 @@
             "title": "Q21. Play and spontaneity feel most like…",
             "choices": [
                 "A necessary escape",
-                "A source of insight",
+                "Just fun—no deeper meaning needed",
                 "Something I struggle to access",
                 "My natural state when unguarded",
-                "A risk I take carefully"
+                "A way to connect with others"
             ]
         }
     ],
