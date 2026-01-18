@@ -39,13 +39,13 @@ No test commands are currently configured.
 1. User completes React questionnaire at `/`
 2. React app POSTs to `/api/submit` with `{ answers: { questionId: choiceIndex } }`
 3. Server builds Typeform-compatible payload, stores via `handleRawSubmission()`
-4. Server responds with `{ ok: true, token }`, spawns `ai_worker.js` as detached process
+4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.js` as detached process
 5. React app polls `/api/results/:token/status` until ready
-6. Worker retrieves submission from DB, calls `generateResultsOpenAI()` for structured analysis
-7. Worker calls `generateHTMLOpenAI()` to render results as HTML
-8. Worker calls `generateImageOpenAI()` to create mid-century folk-art illustration
-9. Worker stores HTML and image in `results` table
-10. React Results page fetches `/api/results/:token` and renders at `/results/:token`
+6. **Worker chain** (each spawns the next as a detached process):
+   - `ai_worker_results.js` → retrieves submission, generates structured JSON via OpenAI, stores in `raw_results`
+   - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
+   - `ai_worker_image.js` → reads `html`, generates folk-art illustration with human figure, stores in `image`
+7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
 
 ### Key Files
 
@@ -54,12 +54,14 @@ No test commands are currently configured.
 - **src/ai.js** - OpenAI integration with three functions:
   - `generateResultsOpenAI()` - Structured JSON output with strict schema
   - `generateHTMLOpenAI()` - Converts JSON results to semantic HTML
-  - `generateImageOpenAI()` - Generates folk-art style illustration
+  - `generateImageOpenAI()` - Generates folk-art style illustration with human figure
 - **src/utils.js** - Shared utilities:
   - `extractAnswers()` - Parses Typeform payload into Map of question/answer pairs
   - `handleRawSubmission()` - Stores raw webhook payload in database
   - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
-- **src/ai_worker.js** - Background worker spawned per submission to handle async AI processing
+- **src/ai_worker_results.js** - Step 1: Generates structured JSON results, spawns html worker
+- **src/ai_worker_html.js** - Step 2: Generates HTML from results, spawns image worker
+- **src/ai_worker_image.js** - Step 3: Generates folk-art illustration (final step)
 
 **Frontend (client/):**
 - **client/src/App.jsx** - Root component with page routing (Welcome → Questionnaire → Submitted → Results)
@@ -71,6 +73,11 @@ No test commands are currently configured.
 
 **Data:**
 - **data/questions.json** - Question definitions with IDs, titles, and choices
+- **data/prompt-results-system.txt** - System prompt for structured results generation
+- **data/prompt-results-user.txt** - User prompt template for results (includes `{{QA_PAIRS}}` placeholder)
+- **data/prompt-html-system.txt** - System prompt for HTML generation
+- **data/prompt-html-user.txt** - User prompt template for HTML (includes `{{RESULTS}}` placeholder)
+- **data/prompt-image.txt** - Image generation prompt with style rules (includes `{{SUMMARY}}` placeholder)
 
 ### API Endpoints
 
@@ -90,14 +97,14 @@ Uses MariaDB/MySQL with fallback to file-based storage (`data/incoming.jsonl`).
 
 Tables:
 - `incoming` - Raw payloads (`result_raw`, `received_at`)
-- `results` - Processed results (`token`, `html`, `image`)
+- `results` - Processed results (`token`, `raw_results`, `html`, `image`)
 
 Environment variables: `MARIADB_HOST`, `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE`, `MARIADB_PORT` (or `MYSQL_*` equivalents)
 
 ### AI Output Schema
 
 The OpenAI response is strictly validated to include:
-- `archetype_name` and `archetype_description` (metaphorical, not clinical)
+- `archetype_name` and `archetype_description` (metaphorical, not clinical; names should feel like tarot/folklore figures, not "[Place] [Occupation]" compounds)
 - `summary`, `reflection` (exactly 2 paragraphs, 6-8 sentences, includes disclaimer)
 - `alignment_signals` (3-5 signs of existing alignment)
 - `misalignment_signals` (3-5 potential warning signs)
@@ -116,3 +123,13 @@ The AI system prompt explicitly prohibits:
 - Naming traits unless directly supported by answers
 
 Archetypes are framed as exploratory lenses, not identity labels. Speculation must be labeled as hypothesis ("you may notice…", "it might feel like…").
+
+### Image Generation Style
+
+The image prompt enforces a specific aesthetic:
+- Mid-century modern folk-art, flat and geometric
+- Central human figure as focal point (simplified/pictogram style)
+- Handmade imperfection: wobbly lines, misregistration, ink bleed, visible artifacts
+- 6-8 color palette: ochre, rust, terracotta, mustard, dusty blue, teal, cream, plum, sage green, coral, burnt sienna, slate gray, olive, warm peach
+- References: woodblock prints, risograph, linocut, hand-cut collage, gouache on rough paper
+- No realism, gradients, lighting, or text

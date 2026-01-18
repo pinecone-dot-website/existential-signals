@@ -2,7 +2,7 @@ Create a flat, mid-century modern folk-art illustration based on the summary pro
 
 STYLE LOCK — these rules are mandatory:
 
-Geometry-first construction
+Geometry-first construction:
 - Build all elements from clear geometric shapes (circles, half-circles, rectangles, arches, triangles, bars).
 - Each symbol or figure may use up to 15–20 simple shapes.
 - No perspective, depth, lighting, foreshortening, or realism.
@@ -14,35 +14,51 @@ Background and opacity (mandatory):
 - Paper texture is part of the background (visible grain/tooth) and remains fully opaque.
 - All shapes are printed on the paper (no floating cutouts, no sticker edges).
 
-Flat color fields with material texture
+Flat color fields with material texture:
 - Use solid color fills only.
 - Apply a subtle, uniform paper or print texture across the entire image.
 - Texture should resemble ink absorbed into paper, screen-print grain, or gouache pigment on rough stock.
 - Texture must NOT create shading, gradients, highlights, shadows, or depth.
 - Texture is a physical print artifact, not decorative detail.
 - Each color fill may include subtle stochastic pigment mottling (no directional gradients, no lighting).
-Restrained mid-century color palette
-- Use 4–6 colors total.
-- Palette limited to: ochre, rust, terracotta, mustard yellow, dusty blue, teal, cream, plum.
+
+Restrained mid-century color palette:
+- Use 6–8 colors total.
+- Palette limited to: ochre, rust, terracotta, mustard yellow, dusty blue, teal, cream, plum, sage green, coral, burnt sienna, slate gray, olive, warm peach.
 - Colors should feel warm, muted, and slightly imperfect, as if printed.
 - Avoid pure white, pure black, or glossy saturation.
 
-Radical symbolic simplification
+Handmade imperfection (critical):
+- This is essential: the image must look handmade, not digitally generated.
+- Edges should be visibly irregular and organic—clearly hand-drawn, not vector-perfect.
+- Lines should wobble and vary in thickness, as if painted with a brush or carved into linoleum.
+- Color layers should show obvious misregistration—shapes slightly offset from each other like hand-pulled prints.
+- Include visible artifacts: ink bleed at edges, uneven color density, paper showing through in spots.
+- The overall effect should feel like a one-of-a-kind print from a small artist's studio.
+- Reference: woodblock prints, risograph zines, hand-cut paper collage, linocut, gouache on rough paper.
+
+Radical symbolic simplification:
 - Humans, objects, and structures reduced to near-abstract pictograms.
 - Faces: dots or a single line only.
 - Bodies: stacked shapes only.
 - Remove illustrative detail; preserve only archetypal form.
 
-Ordered, diagrammatic composition
+Central human figure (required):
+- Include a simplified human figure as the focal point of the composition.
+- The figure should be constructed from stacked geometric shapes (circles, rectangles, triangles).
+- Face: dots for eyes or a single line only. No detailed features.
+- Surround the figure with symbolic background elements (landscape forms, abstract shapes, icons) that reflect the themes in the summary.
+
+Ordered, diagrammatic composition:
 - Favor symmetry, vertical stacking, grids, or quilt-like layouts.
 - Leave generous negative space.
 - The image should feel like a folk diagram, educational plate, or mid-century book illustration.
 
-Symbolic, not narrative
+Symbolic, not narrative:
 - Do not depict a scene, action, or moment in time.
 - Communicate meaning through symbolic arrangement only.
 
-Hard prohibitions
+Hard prohibitions:
 - No realism
 - No gradients
 - No lighting
