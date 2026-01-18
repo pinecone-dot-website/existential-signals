@@ -16,9 +16,9 @@
             "id": "aAu6Fu6IgauY",
             "title": "Q2A. Understanding what's happening usually helps you feel…",
             "choices": [
-                "More grounded",
+                "More steady",
                 "More motivated to act",
-                "More emotionally settled",
+                "Calmer",
                 "More curious but not resolved",
                 "More aware of complexity"
             ]
@@ -41,8 +41,8 @@
                 "Patterns over time",
                 "Symbols or metaphors",
                 "Narratives or stories",
-                "Aesthetic or emotional resonance",
-                "Contradictions that slowly cohere"
+                "What moves me or feels beautiful",
+                "Opposites that eventually fit together"
             ]
         },
         {
@@ -51,9 +51,9 @@
             "choices": [
                 "Clarify what matters",
                 "Reduce uncertainty",
-                "Feel emotionally regulated",
+                "Feel calmer and steadier",
                 "Test ideas in the real world",
-                "Feel aligned with yourself"
+                "Feel like myself"
             ]
         },
         {
@@ -73,7 +73,7 @@
             "choices": [
                 "Push toward clarity",
                 "Sit with it and see what emerges",
-                "Reframe it conceptually",
+                "Think about it differently",
                 "Act and adjust later",
                 "Focus on how it affects people"
             ]
@@ -94,7 +94,7 @@
             "title": "Q5. If I don't express an emotion outwardly, it usually means…",
             "choices": [
                 "I'm not feeling it",
-                "I'm processing it internally",
+                "I'm working through it on my own",
                 "I'm waiting for clarity",
                 "I don't trust it yet",
                 "It doesn't feel relevant"
@@ -102,7 +102,7 @@
         },
         {
             "id": "zMMfIymHL9Ef",
-            "title": "Q6. I feel most aligned when I am…",
+            "title": "Q6. I feel most like myself when I am…",
             "choices": [
                 "Understanding something deeply",
                 "Creating or building something",
@@ -118,7 +118,7 @@
                 "I'm acting without understanding",
                 "I understand, but can't act",
                 "I'm disconnected from people",
-                "Things feel stagnant or closed",
+                "Things feel stuck or closed off",
                 "I'm overwhelmed by too many possibilities"
             ]
         },
@@ -139,7 +139,7 @@
             "choices": [
                 "External constraints",
                 "Fear of choosing wrong",
-                "Waiting for alignment or clarity",
+                "Waiting until it feels right",
                 "Needing others involved",
                 "Lack of energy or momentum"
             ]
@@ -157,7 +157,7 @@
         },
         {
             "id": "9jgrinGqq3Z2",
-            "title": "Q7D. Stagnation tends to show up as…",
+            "title": "Q7D. Feeling stuck tends to show up as…",
             "choices": [
                 "Repetition without progress",
                 "Lack of challenge",
@@ -173,7 +173,7 @@
                 "Too many good options",
                 "Fear of missing out",
                 "Difficulty prioritizing",
-                "Endless ideation",
+                "Too many ideas spinning",
                 "Pressure to choose correctly"
             ]
         },
@@ -201,12 +201,12 @@
         },
         {
             "id": "TbUMhFUVNcFx",
-            "title": "Q11. When meaning starts to erode, what helps you most?",
+            "title": "Q11. When things stop making sense, what helps you most?",
             "choices": [
                 "Understanding what went wrong",
                 "Talking it through with someone",
                 "Taking concrete action",
-                "Creating or reframing a story",
+                "Making sense of it in a new way",
                 "Letting things settle on their own"
             ]
         },
@@ -261,7 +261,7 @@
                 "Wait for more information",
                 "Trust your gut and move",
                 "Consult someone you respect",
-                "Reframe the question entirely",
+                "Look at it from a different angle",
                 "Accept that you might be wrong"
             ]
         },

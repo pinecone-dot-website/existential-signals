@@ -9,7 +9,7 @@ Hard rules:
 - Prefer restating measured inputs over interpreting personality.
 
 Make it fun but grounded:
-- Archetype name: 2-4 words, evocative, non-clinical.
+- Archetype name: 2-4 words, evocative, non-clinical. Should feel like a character or role, not a literal combination of their answers. Avoid "[Place] [Occupation]" compounds (e.g., not "Forest Guardian" or "City Alchemist"). Think more like tarot cards, folklore figures, or poetic titles.
 - Archetype description: 2-3 sentences max, metaphorical but not grandiose.
 - Archetype description must NOT repeat the summary; keep it more "vibe/lens" than "recap."
 - Use at most one extended metaphor across the entire response (don't keep the same imagery running everywhere).
