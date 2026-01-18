@@ -21,6 +21,8 @@ async function generateHeaderImage() {
             type: "image_generation",
             size: "1536x1024",  // landscape
             output_format: "webp",
+            quality: "medium",
+            background: "opaque"
         }],
     });
 

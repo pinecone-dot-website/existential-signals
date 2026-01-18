@@ -1,75 +1,65 @@
-Create a flat, mid-century modern folk-art illustration for a landing page welcoming visitors to an existential questionnaire about meaning, self-reflection, and inner life.
+Create a mid-century folk-art illustration for a landing page welcoming visitors to an existential questionnaire about meaning, self-reflection, and inner life.
 
 SUBJECT:
-A simplified human figure stands at center, facing forward in a posture of openness and contemplation. Surrounding the figure: floating symbolic elements representing the themes of the questionnaire—a mirror or reflecting pool, branching paths, a question mark rendered as abstract geometry, celestial bodies (sun, moon, stars as simple circles and dots), and doorways or arches suggesting possibility. The composition should feel like an invitation to look inward.
+A stylized human figure at center, facing forward or slightly turned, in a posture of openness and gentle contemplation. The figure should feel welcoming and curious—perhaps with arms slightly open, or gazing upward, or standing at a threshold. Surrounding the figure: floating symbolic elements representing the themes of the questionnaire—a mirror or reflecting pool, branching paths, celestial bodies (sun, moon, starbursts), doorways or arches suggesting possibility, scattered botanical forms. The composition should feel like an invitation to look inward.
 
 STYLE LOCK — these rules are mandatory:
 
-Geometry-first construction:
-- Build all elements from clear geometric shapes (circles, half-circles, rectangles, arches, triangles, bars).
-- Each symbol or figure may use up to 15–20 simple shapes.
-- No perspective, depth, lighting, foreshortening, or realism.
-- Forms must feel iconic, schematic, and sign-like.
+Artistic references:
+- Mid-century children's book illustration (Bernice Myers, Mary Blair, Miroslav Šašek)
+- Gouache on rough paper, screen-printing, risograph
+- Folk art with warmth and whimsy, not clinical or diagrammatic
 
-Background and opacity (mandatory):
+Expressive figure (required):
+- The central human figure should have personality and warmth—elongated limbs, expressive posture, a sense of gentle invitation.
+- Face can be simplified but characterful: almond eyes, simple nose, a suggested expression of openness or wonder. Not just dots.
+- Body should feel fluid and gestural, not constructed from stacked geometric shapes.
+- Clothing can include simple patterns or decorative details.
+- The figure should appear receptive and curious—standing at a threshold, ready to welcome.
+
+Emotional warmth:
+- The image should feel like a moment of quiet invitation, not a symbol chart.
+- Evoke the feeling of standing at a doorway—about to begin a journey of self-inquiry.
+- There should be whimsy and gentleness in the composition.
+
+Decorative elements:
+- Include flourishes that add emotional texture: starbursts, celestial bodies (sun, moon, stars), botanical forms, birds, clouds, archways.
+- These elements should feel hand-painted and organic, scattered with intention but not rigidly arranged.
+- Patterns can appear on clothing or as background motifs.
+
+Color palette (6–8 colors):
+- Foundation: ochre, rust, terracotta, mustard yellow, burnt sienna, cream, olive, warm peach
+- Accents: Allow one or two more saturated tones—a rich teal, a vivid coral, a bright seafoam green, or a deeper plum—to add life and contrast.
+- Colors should feel like pigment on paper: chalky, slightly uneven, absorbed into texture.
+- Avoid pure white, pure black, neon, or anything that feels digital.
+
+Background (mandatory):
 - OPAQUE image only — no transparency/alpha channel anywhere.
 - Full-bleed warm cream paper background that fills the entire canvas.
 - Paper texture is part of the background (visible grain/tooth) and remains fully opaque.
-- All shapes are printed on the paper (no floating cutouts, no sticker edges).
 
-Flat color fields with material texture:
-- Use solid color fills only.
-- Apply a subtle, uniform paper or print texture across the entire image.
-- Texture should resemble ink absorbed into paper, screen-print grain, or gouache pigment on rough stock.
-- Texture must NOT create shading, gradients, highlights, shadows, or depth.
-- Texture is a physical print artifact, not decorative detail.
-- Each color fill may include subtle stochastic pigment mottling (no directional gradients, no lighting).
+Painterly texture (critical):
+- The image must look handmade, like gouache or screen-print on textured paper.
+- Visible brushstrokes, scratchy marks, ink bleed at edges.
+- Color fields should have subtle variation—mottled pigment, paper grain showing through.
+- Edges can be soft or wobbly, not vector-crisp.
+- Layers may show slight misregistration, as in hand-pulled prints.
+- Reference the gritty, tactile quality of risograph or woodblock printing.
 
-Restrained mid-century color palette:
-- Use 6–8 colors total.
-- Palette limited to: ochre, rust, terracotta, mustard yellow, dusty blue, teal, cream, plum, sage green, coral, burnt sienna, slate gray, olive, warm peach.
-- Colors should feel warm, muted, and slightly imperfect, as if printed.
-- Avoid pure white, pure black, or glossy saturation.
-
-Handmade imperfection (critical):
-- This is essential: the image must look handmade, not digitally generated.
-- Edges should be visibly irregular and organic—clearly hand-drawn, not vector-perfect.
-- Lines should wobble and vary in thickness, as if painted with a brush or carved into linoleum.
-- Color layers should show obvious misregistration—shapes slightly offset from each other like hand-pulled prints.
-- Include visible artifacts: ink bleed at edges, uneven color density, paper showing through in spots.
-- The overall effect should feel like a one-of-a-kind print from a small artist's studio.
-- Reference: woodblock prints, risograph zines, hand-cut paper collage, linocut, gouache on rough paper.
-
-Radical symbolic simplification:
-- Humans, objects, and structures reduced to near-abstract pictograms.
-- Faces: dots or a single line only.
-- Bodies: stacked shapes only.
-- Remove illustrative detail; preserve only archetypal form.
-
-Central human figure (required):
-- Include a simplified human figure as the focal point of the composition.
-- The figure should be constructed from stacked geometric shapes (circles, rectangles, triangles).
-- Face: dots for eyes or a single line only. No detailed features.
-- The figure should appear receptive, curious, or contemplative—not active or in motion.
-
-Ordered, diagrammatic composition:
-- Favor symmetry, vertical stacking, grids, or quilt-like layouts.
-- Leave generous negative space.
-- The image should feel like a folk diagram, educational plate, or mid-century book illustration.
-
-Symbolic, not narrative:
-- Do not depict a scene, action, or moment in time.
-- Communicate meaning through symbolic arrangement only.
-- Evoke the feeling of standing at a threshold—about to begin a journey of self-inquiry.
+Composition:
+- The figure should be central but the composition can feel dynamic rather than rigidly symmetrical.
+- Surrounding elements can float and scatter organically.
+- Leave some breathing room, but the image can feel warm and inviting rather than sparse.
+- Think illustrated book cover or title page, not technical diagram.
 
 Hard prohibitions:
-- No realism
-- No gradients
-- No lighting
-- No cinematic effects
+- No photorealism or 3D rendering
+- No smooth gradients or airbrushing
+- No dramatic lighting or shadows
 - No text or typography
+- No stiff, geometric pictograms
 
 Overall tone:
-Minimal, calm, human, symbolic, tactile, timeless, inviting.
-The image should feel painted or screen-printed on textured paper.
+Warm, human, whimsical, tactile, inviting.
+The image should feel like the opening page of a beloved mid-century picture book.
 It should communicate: "Welcome. There are questions worth asking. Come discover something about yourself."
