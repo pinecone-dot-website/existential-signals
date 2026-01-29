@@ -167,12 +167,14 @@ Archetypes are framed as exploratory lenses, not identity labels. Speculation mu
 ### Image Generation Style
 
 The image prompt enforces a specific aesthetic:
-- Mid-century modern folk-art, flat and geometric
-- Central human figure as focal point (simplified/pictogram style)
-- Handmade imperfection: wobbly lines, misregistration, ink bleed, visible artifacts
-- 6-8 color palette: ochre, rust, terracotta, mustard, dusty blue, teal, cream, plum, sage green, coral, burnt sienna, slate gray, olive, warm peach
-- References: woodblock prints, risograph, linocut, hand-cut collage, gouache on rough paper
-- No realism, gradients, lighting, or text
+- Mid-century children's book illustration style (Bernice Myers, Mary Blair, Miroslav Šašek)
+- Expressive, characterful human figures with personality, gesture, and emotion—not geometric pictograms
+- Elongated limbs, fluid bodies, simplified but expressive faces (almond eyes, suggested expressions)
+- Narrative warmth and whimsy—images should feel like moments, not symbol charts
+- Decorative flourishes: starbursts, celestial bodies, botanicals, patterns
+- Handmade texture: visible brushstrokes, ink bleed, misregistration, gouache/risograph quality
+- 6-8 color palette: ochre, rust, terracotta, mustard, burnt sienna, cream, olive, warm peach as foundation, with 1-2 saturated accents (rich teal, vivid coral, seafoam green, deeper plum)
+- No realism, gradients, dramatic lighting, or text
 
 ### UI Color Scheme
 

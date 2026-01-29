@@ -68,7 +68,7 @@ function Submitted({ token }) {
       {checking && !ready && (
         <>
           <p>
-            Your responses are being analyzed. This typically takes a minute or two.
+            Your responses are being analyzed. This typically takes a few minutes.
           </p>
           <div className="progress-steps">
             {stepLabels.map(({ key, label }) => (

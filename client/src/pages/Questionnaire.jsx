@@ -56,7 +56,6 @@ function Questionnaire({ onComplete }) {
         })
         .catch((err) => {
           setError(err.message);
-          setSubmitting(false);
         });
     }
   }, [isComplete, submitting, answers, onComplete]);

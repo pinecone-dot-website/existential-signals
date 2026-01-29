@@ -24,8 +24,8 @@ async function main() {
 
         const conn = await getDbConnection();
 
-        // Fetch the HTML from the results table to use as context for image generation
-        const sql = "SELECT html FROM results WHERE token = ? LIMIT 1";
+        // Fetch the raw_results from the results table to extract summary for image generation
+        const sql = "SELECT raw_results FROM results WHERE token = ? LIMIT 1";
         const res = await conn.query(sql, [token]);
         const rows = Array.isArray(res) && Array.isArray(res[0]) ? res[0] : res;
 
@@ -34,9 +34,11 @@ async function main() {
             throw new Error("No matching results found in DB for token: " + token);
         }
 
-        // Generate the illustration via OpenAI image generation (returns base64)
+        // Generate the illustration using the summary from raw_results
         const row = rows[0];
-        const base64Image = await generateImageOpenAI(row.html);
+        const rawResults = JSON.parse(row.raw_results);
+        const summary = `${rawResults.archetype_name}: ${rawResults.archetype_description}`;
+        const base64Image = await generateImageOpenAI(summary);
 
         if (!base64Image) {
             await conn.end?.();
