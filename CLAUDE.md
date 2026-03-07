@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and Pollinations.ai (image generation). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
+A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
 
 ## Commands
 
@@ -51,8 +51,8 @@ No test commands are currently configured.
 4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.js` as detached process
 5. React app navigates to `/results/:token` and polls `/api/results/:token/status` until ready (bookmarkable)
 6. **Worker chain** (each spawns the next as a detached process):
-    - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via Anthropic, stores in `raw_results`
-    - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
+    - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via Pollinations, stores in `raw_results`
+    - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML via Pollinations, stores in `html`
     - `ai_worker_image.js` → reads `raw_results`, generates folk-art illustration via Pollinations.ai, stores in `image`
 7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
 
@@ -62,9 +62,9 @@ No test commands are currently configured.
 
 - **src/server.js** - Express server with API routes and SPA fallback
 - **src/ai.js** - AI integration with three functions:
-    - `generateResults()` - Structured JSON output via Anthropic (tool use for schema enforcement)
-    - `generateHTML()` - Converts JSON results to semantic HTML via Anthropic
-    - `generateImage()` - Generates folk-art style illustration via Pollinations.ai (z-image-turbo model)
+    - `generateResults()` - Structured JSON output via Pollinations (Claude Sonnet 4.6, tool use for schema enforcement)
+    - `generateHTML()` - Converts JSON results to semantic HTML via Pollinations (Claude Sonnet 4.6)
+    - `generateImage()` - Generates folk-art style illustration via Pollinations (z-image-turbo model)
 - **src/utils.js** - Shared utilities:
     - `handleRawSubmission(payload, token)` - Stores submission payload with token in database
     - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
@@ -149,15 +149,13 @@ The `image` column stores URLs to DigitalOcean Spaces CDN (not blobs).
 
 **Database:** `MARIADB_HOST`, `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE`, `MARIADB_PORT` (or `MYSQL_*` equivalents)
 
-**Anthropic:** `ANTHROPIC_API_KEY`
-
-**Pollinations.ai (image generation):** `POLLINATIONS_API_KEY`
+**Pollinations.ai:** `POLLINATIONS_API_KEY`
 
 **DigitalOcean Spaces (S3-compatible):** `SPACES_ENDPOINT`, `SPACES_BUCKET`, `SPACES_KEY`, `SPACES_SECRET`
 
 ### AI Output Schema
 
-The Anthropic response is strictly validated (via tool use schema) to include:
+The AI response is strictly validated (via tool use schema) to include:
 
 - `archetype_name` and `archetype_description` (metaphorical, not clinical; names should feel like tarot/folklore figures, not "[Place] [Occupation]" compounds)
 - `summary`, `reflection` (exactly 2 paragraphs, 6-8 sentences, includes disclaimer)

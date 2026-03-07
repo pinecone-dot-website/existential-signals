@@ -1,4 +1,3 @@
-import Anthropic from "@anthropic-ai/sdk";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -14,14 +13,19 @@ const promptResultsSystem = fs.readFileSync(
 const promptResultsUser = fs.readFileSync(path.join(dataDir, "prompt-results-user.txt"), "utf8");
 const promptHTMLSystem = fs.readFileSync(path.join(dataDir, "prompt-html-system.txt"), "utf8");
 const promptHTMLUser = fs.readFileSync(path.join(dataDir, "prompt-html-user.txt"), "utf8");
-const promptImage = fs.readFileSync(path.join(dataDir, "prompt-image.txt"), "utf8");
 
-// Uses ANTHROPIC_API_KEY environment variable by default
-const anthropic = new Anthropic();
-
-// Pollinations.ai for image generation
+// Pollinations.ai for all AI generation
 const POLLINATIONS_BASE = "https://gen.pollinations.ai";
 const POLLINATIONS_KEY = process.env.POLLINATIONS_API_KEY;
+const TEXT_MODEL = "claude-sonnet-4-20250514";
+
+function pollinationsHeaders() {
+    const headers = { "Content-Type": "application/json" };
+    if (POLLINATIONS_KEY) {
+        headers["Authorization"] = `Bearer ${POLLINATIONS_KEY}`;
+    }
+    return headers;
+}
 
 // Schema for structured output via tool use
 const resultProperties = {
@@ -56,43 +60,70 @@ async function generateResults(profile) {
     const qaArray = [...profile].map(([q, a]) => ({ q, a }));
     const user = promptResultsUser.replace("{{QA_PAIRS}}", JSON.stringify(qaArray, null, 2));
 
-    const resp = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 4096,
-        system: promptResultsSystem,
-        messages: [{ role: "user", content: user }],
-        tools: [
-            {
-                name: "existential_results",
-                description: "Return the structured existential analysis results",
-                input_schema: {
-                    type: "object",
-                    properties: resultProperties,
-                    required: resultRequiredKeys,
+    const resp = await fetch(`${POLLINATIONS_BASE}/v1/chat/completions`, {
+        method: "POST",
+        headers: pollinationsHeaders(),
+        body: JSON.stringify({
+            model: TEXT_MODEL,
+            max_tokens: 4096,
+            messages: [
+                { role: "system", content: promptResultsSystem },
+                { role: "user", content: user },
+            ],
+            tools: [
+                {
+                    type: "function",
+                    function: {
+                        name: "existential_results",
+                        description: "Return the structured existential analysis results",
+                        parameters: {
+                            type: "object",
+                            properties: resultProperties,
+                            required: resultRequiredKeys,
+                        },
+                    },
                 },
-            },
-        ],
-        tool_choice: { type: "tool", name: "existential_results" },
+            ],
+            tool_choice: { type: "function", function: { name: "existential_results" } },
+        }),
     });
 
-    const toolBlock = resp.content.find((block) => block.type === "tool_use");
-    if (!toolBlock) {
-        throw new Error("No structured output returned from Anthropic");
+    if (!resp.ok) {
+        const body = await resp.text();
+        throw new Error(`Pollinations text generation failed: ${resp.status} ${body}`);
     }
-    return toolBlock.input;
+
+    const data = await resp.json();
+    const toolCall = data.choices?.[0]?.message?.tool_calls?.[0];
+    if (!toolCall) {
+        throw new Error("No structured output returned from Pollinations");
+    }
+    return JSON.parse(toolCall.function.arguments);
 }
 
 async function generateHTML(results) {
     const user = promptHTMLUser.replace("{{RESULTS}}", JSON.stringify(results, null, 2));
 
-    const resp = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 8192,
-        system: promptHTMLSystem,
-        messages: [{ role: "user", content: user }],
+    const resp = await fetch(`${POLLINATIONS_BASE}/v1/chat/completions`, {
+        method: "POST",
+        headers: pollinationsHeaders(),
+        body: JSON.stringify({
+            model: TEXT_MODEL,
+            max_tokens: 8192,
+            messages: [
+                { role: "system", content: promptHTMLSystem },
+                { role: "user", content: user },
+            ],
+        }),
     });
 
-    return resp.content[0].text;
+    if (!resp.ok) {
+        const body = await resp.text();
+        throw new Error(`Pollinations text generation failed: ${resp.status} ${body}`);
+    }
+
+    const data = await resp.json();
+    return data.choices[0].message.content;
 }
 
 async function generateImage(summary) {

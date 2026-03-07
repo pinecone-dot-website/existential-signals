@@ -521,6 +521,26 @@ body {
     margin: 2rem 0;
 }
 
+/* Footer */
+.app-footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    color: #6b7a8f;
+}
+
+.app-footer a {
+    color: #6b7a8f;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(107, 122, 143, 0.3);
+    transition: all 0.2s ease;
+}
+
+.app-footer a:hover {
+    color: #a78bfa;
+    border-bottom-color: #a78bfa;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .welcome-header {

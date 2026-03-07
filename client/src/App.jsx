@@ -35,6 +35,14 @@ function App() {
             {page === "questionnaire" && <Questionnaire onComplete={handleComplete} />}
 
             {page === "results" && <Results token={token} />}
+            <footer className="app-footer">
+                <span>
+                    Powered by{" "}
+                    <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">
+                        pollinations.ai
+                    </a>
+                </span>
+            </footer>
         </div>
     );
 }
