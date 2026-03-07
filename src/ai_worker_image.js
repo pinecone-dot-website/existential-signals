@@ -39,20 +39,24 @@ async function main() {
         const rawResults =
             typeof row.raw_results === "string" ? JSON.parse(row.raw_results) : row.raw_results;
         const summary = `${rawResults.archetype_name}: ${rawResults.archetype_description}`;
-        const base64Image = await generateImage(summary);
+        const imageData = await generateImage(summary);
 
-        if (!base64Image) {
+        if (!imageData || !imageData.base64) {
             await conn.end?.();
             throw new Error("Image generation returned null for token: " + token);
         }
 
         // Convert base64 to Buffer and upload to DigitalOcean Spaces
-        const imageBuffer = Buffer.from(base64Image, "base64");
+        const imageBuffer = Buffer.from(imageData.base64, "base64");
         const key = `existential/${token}.png`;
         const imageUrl = await uploadToSpaces(key, imageBuffer, "image/png");
 
-        // Update the results table with the image URL
-        await conn.query("UPDATE results SET image = ? WHERE token = ?", [imageUrl, token]);
+        // Update the results table with the image URL and compacted prompt
+        await conn.query("UPDATE results SET image = ?, imageprompt = ? WHERE token = ?", [
+            imageUrl,
+            imageData.prompt,
+            token,
+        ]);
         await conn.end?.();
 
         console.log("ai_worker_image: uploaded image and saved URL for", token);

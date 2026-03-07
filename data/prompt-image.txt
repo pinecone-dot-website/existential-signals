@@ -1,62 +1,11 @@
-Create a mid-century folk-art illustration based on the summary provided below.
+Mid-century folk-art gouache painting inspired by: {{SUMMARY}}.
 
-STYLE LOCK — these rules are mandatory:
+Stylized human figure with elongated limbs, gestural posture, characterful simplified face.
 
-Artistic references:
-- Mid-century children's book illustration (Bernice Myers, Mary Blair, Miroslav Šašek)
-- Gouache on rough paper, screen-printing, risograph
-- Folk art with warmth and whimsy, not clinical or diagrammatic
+Surrounded by decorative botanicals, celestial bodies, starbursts, scattered motifs.
 
-Expressive figures (required):
-- Include a stylized human figure as the focal point.
-- Figures should have personality and gesture—elongated limbs, expressive posture, a sense of movement or emotion.
-- Faces can be simplified but characterful: almond eyes, simple noses, suggested expressions. Not just dots.
-- Bodies should feel fluid and gestural, not constructed from stacked geometric shapes.
-- Clothing and hair can include simple patterns or decorative details.
+Palette: ochre, rust, terracotta, mustard, burnt sienna, cream, olive, warm peach, teal accent.
 
-Narrative warmth:
-- The image should feel like a moment or a mood, not a symbol chart.
-- There should be emotional resonance—whimsy, contemplation, longing, wonder.
-- Figures can interact with their environment: reaching, gazing, holding, walking.
+Painterly texture: visible brushstrokes, ink bleed, mottled pigment, risograph quality.
 
-Decorative elements:
-- Include flourishes that add emotional texture: starbursts, celestial bodies (sun, moon, stars), botanical forms, birds, clouds.
-- Patterns can appear on clothing, in backgrounds, or as scattered motifs.
-- These elements should feel hand-painted and organic, not geometric or grid-aligned.
-
-Color palette (6–8 colors):
-- Foundation: ochre, rust, terracotta, mustard yellow, burnt sienna, cream, olive, warm peach
-- Accents: Allow one or two more saturated tones—a rich teal, a vivid coral, a bright seafoam green, or a deeper plum—to add life and contrast.
-- Colors should feel like pigment on paper: chalky, slightly uneven, absorbed into texture.
-- Avoid pure white, pure black, neon, or anything that feels digital.
-
-Painterly texture (critical):
-- The image must look handmade, like gouache or screen-print on textured paper.
-- Visible brushstrokes, scratchy marks, ink bleed at edges.
-- Color fields should have subtle variation—mottled pigment, paper grain showing through.
-- Edges can be soft or wobbly, not vector-crisp.
-- Layers may show slight misregistration, as in hand-pulled prints.
-- Reference the gritty, tactile quality of risograph or woodblock printing.
-
-Composition:
-- Favor dynamic arrangements over rigid symmetry.
-- Figures can be off-center; backgrounds can have depth through layered flat shapes.
-- Leave some breathing room, but the image can feel lush and full rather than sparse.
-- Think illustrated book page, not technical diagram.
-
-Hard prohibitions:
-- No photorealism or 3D rendering
-- No smooth gradients or airbrushing
-- No dramatic lighting or shadows
-- No text or typography
-- No stiff, geometric pictograms
-
-Overall tone:
-Warm, human, whimsical, tactile, emotionally resonant.
-The image should feel like a page from a beloved mid-century picture book—something you'd want to frame.
-
----
-
-Now create an illustration inspired by the following summary:
-
-{{SUMMARY}}
+Warm, whimsical, emotionally resonant. Textless wordless pure illustration.

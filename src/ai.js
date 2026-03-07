@@ -13,12 +13,18 @@ const promptResultsSystem = fs.readFileSync(
 const promptResultsUser = fs.readFileSync(path.join(dataDir, "prompt-results-user.txt"), "utf8");
 const promptHTMLSystem = fs.readFileSync(path.join(dataDir, "prompt-html-system.txt"), "utf8");
 const promptHTMLUser = fs.readFileSync(path.join(dataDir, "prompt-html-user.txt"), "utf8");
+const promptImage = fs.readFileSync(path.join(dataDir, "prompt-image.txt"), "utf8");
 
 // Pollinations.ai for all AI generation
 const POLLINATIONS_BASE = "https://gen.pollinations.ai";
 const POLLINATIONS_KEY = process.env.POLLINATIONS_API_KEY;
 const TEXT_MODEL = "claude";
 
+/**
+ * Build request headers for Pollinations API calls.
+ * Includes Content-Type and Bearer token authorization if API key is set.
+ * @returns {Object} Headers object for fetch requests
+ */
 function pollinationsHeaders() {
     const headers = { "Content-Type": "application/json" };
     if (POLLINATIONS_KEY) {
@@ -56,6 +62,13 @@ const resultRequiredKeys = [
     "reading_list",
 ];
 
+/**
+ * Generate structured existential analysis results from questionnaire answers.
+ * Uses Claude model with tool use to enforce JSON schema compliance.
+ * @param {Map<string, string>} profile - Map of question titles to selected answers
+ * @returns {Promise<Object>} Structured results including archetype, summary, signals, and recommendations
+ * @throws {Error} If API call fails or structured output is not returned
+ */
 async function generateResults(profile) {
     const qaArray = [...profile].map(([q, a]) => ({ q, a }));
     const user = promptResultsUser.replace("{{QA_PAIRS}}", JSON.stringify(qaArray, null, 2));
@@ -101,6 +114,13 @@ async function generateResults(profile) {
     return JSON.parse(toolCall.function.arguments);
 }
 
+/**
+ * Convert structured results to semantic HTML snippet.
+ * Generates a complete, styled-free HTML fragment ready for display.
+ * @param {Object} results - Structured results object from generateResults()
+ * @returns {Promise<string>} Valid HTML5 fragment with semantic elements
+ * @throws {Error} If API call fails
+ */
 async function generateHTML(results) {
     const user = promptHTMLUser.replace("{{RESULTS}}", JSON.stringify(results, null, 2));
 
@@ -126,15 +146,52 @@ async function generateHTML(results) {
     return data.choices[0].message.content;
 }
 
+/**
+ * Optimize image generation prompt for URL length constraints.
+ * Uses qwen-safety model to intelligently compress the prompt while preserving
+ * artistic direction and style cues.
+ * @param {string} prompt - Full image generation prompt
+ * @returns {Promise<string>} Compacted prompt (under 3000 characters) optimized for image API
+ * @throws {Error} If API call fails
+ */
+async function compactImagePrompt(prompt) {
+    const resp = await fetch(`${POLLINATIONS_BASE}/v1/chat/completions`, {
+        method: "POST",
+        headers: pollinationsHeaders(),
+        body: JSON.stringify({
+            model: "qwen-safety",
+            max_tokens: 3000,
+            messages: [
+                {
+                    role: "system",
+                    content:
+                        "You are a prompt optimizer. Compress the given image generation prompt into a concise, vivid description (under 3000 characters) that preserves all essential artistic direction and style cues. Return only the optimized prompt, nothing else.",
+                },
+                { role: "user", content: prompt },
+            ],
+        }),
+    });
+
+    if (!resp.ok) {
+        throw new Error(`Prompt compaction failed: ${resp.status}`);
+    }
+
+    const data = await resp.json();
+    return data.choices[0].message.content.trim();
+}
+
+/**
+ * Generate a folk-art illustration based on existential profile summary.
+ * Creates a mid-century style image with stylized figures, botanicals, and celestial motifs.
+ * @param {string} summary - Summary text from analysis results (injected into image prompt)
+ * @returns {Promise<Object>} Object with base64 image and compacted prompt
+ * @returns {Promise<Object#base64>} Base64-encoded JPEG image
+ * @returns {Promise<Object#prompt>} Compacted prompt sent to image generation API
+ * @throws {Error} If prompt compaction or image generation fails
+ */
 async function generateImage(summary) {
-    const prompt = [
-        `Mid-century folk-art gouache painting inspired by: ${summary}.`,
-        "Stylized human figure with elongated limbs, gestural posture, characterful simplified face.",
-        "Surrounded by decorative botanicals, celestial bodies, starbursts, scattered motifs.",
-        "Palette: ochre, rust, terracotta, mustard, burnt sienna, cream, olive, warm peach, teal accent.",
-        "Painterly texture: visible brushstrokes, ink bleed, mottled pigment, risograph quality.",
-        "Warm, whimsical, emotionally resonant. Textless wordless pure illustration.",
-    ].join(" ");
+    const fullPrompt = promptImage.replace("{{SUMMARY}}", summary);
+    const compactedPrompt = await compactImagePrompt(fullPrompt);
 
     const params = new URLSearchParams({
         model: "z-image-turbo",
@@ -147,7 +204,7 @@ async function generateImage(summary) {
         quality: "high",
     });
 
-    const url = `${POLLINATIONS_BASE}/image/${encodeURIComponent(prompt)}?${params}`;
+    const url = `${POLLINATIONS_BASE}/image/${encodeURIComponent(compactedPrompt)}?${params}`;
     const headers = {};
     if (POLLINATIONS_KEY) {
         headers["Authorization"] = `Bearer ${POLLINATIONS_KEY}`;
@@ -159,7 +216,9 @@ async function generateImage(summary) {
     }
 
     const buffer = Buffer.from(await response.arrayBuffer());
-    return buffer.toString("base64");
+    const base64 = buffer.toString("base64");
+
+    return { base64, prompt: compactedPrompt };
 }
 
 export { generateResults, generateHTML, generateImage };
