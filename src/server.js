@@ -5,7 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import { handleRawSubmission, getDbConnection, uploadToSpaces } from "./utils.js";
-import { generateImageOpenAI } from "./ai.js";
+import { generateImage } from "./ai.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -206,7 +206,7 @@ app.get("/results/:token/image", async (req, res) => {
 
     await conn.end?.();
 
-    const base64Image = await generateImageOpenAI(rows[0].html);
+    const base64Image = await generateImage(rows[0].html);
 
     if (!base64Image) {
         return res.status(500).json({ error: "Image generation failed" });

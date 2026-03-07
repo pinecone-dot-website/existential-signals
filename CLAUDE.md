@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and OpenAI (image generation). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
+A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and Pollinations.ai (image generation). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
 
 ## Commands
 
@@ -53,7 +53,7 @@ No test commands are currently configured.
 6. **Worker chain** (each spawns the next as a detached process):
     - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via Anthropic, stores in `raw_results`
     - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
-    - `ai_worker_image.js` → reads `html`, generates folk-art illustration with human figure, stores in `image`
+    - `ai_worker_image.js` → reads `raw_results`, generates folk-art illustration via Pollinations.ai, stores in `image`
 7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
 
 ### Key Files
@@ -64,7 +64,7 @@ No test commands are currently configured.
 - **src/ai.js** - AI integration with three functions:
     - `generateResults()` - Structured JSON output via Anthropic (tool use for schema enforcement)
     - `generateHTML()` - Converts JSON results to semantic HTML via Anthropic
-    - `generateImageOpenAI()` - Generates folk-art style illustration with human figure via OpenAI
+    - `generateImage()` - Generates folk-art style illustration via Pollinations.ai (z-image-turbo model)
 - **src/utils.js** - Shared utilities:
     - `handleRawSubmission(payload, token)` - Stores submission payload with token in database
     - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
@@ -89,7 +89,7 @@ No test commands are currently configured.
 - **data/prompt-results-user.txt** - User prompt template for results (includes `{{QA_PAIRS}}` placeholder)
 - **data/prompt-html-system.txt** - System prompt for HTML generation
 - **data/prompt-html-user.txt** - User prompt template for HTML (includes `{{RESULTS}}` placeholder)
-- **data/prompt-image.txt** - Image generation prompt with style rules (includes `{{SUMMARY}}` placeholder)
+- Image generation prompt is built inline in `ai.js` (style rules condensed for URL-based API)
 
 ### Questions Structure
 
@@ -151,7 +151,7 @@ The `image` column stores URLs to DigitalOcean Spaces CDN (not blobs).
 
 **Anthropic:** `ANTHROPIC_API_KEY`
 
-**OpenAI (image generation only):** `OPENAI_API_KEY`
+**Pollinations.ai (image generation):** `POLLINATIONS_API_KEY`
 
 **DigitalOcean Spaces (S3-compatible):** `SPACES_ENDPOINT`, `SPACES_BUCKET`, `SPACES_KEY`, `SPACES_SECRET`
 

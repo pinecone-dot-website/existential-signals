@@ -1,5 +1,4 @@
 import Anthropic from "@anthropic-ai/sdk";
-import OpenAI from "openai";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -20,8 +19,9 @@ const promptImage = fs.readFileSync(path.join(dataDir, "prompt-image.txt"), "utf
 // Uses ANTHROPIC_API_KEY environment variable by default
 const anthropic = new Anthropic();
 
-// Uses OPENAI_API_KEY environment variable (image generation only)
-const openai = new OpenAI();
+// Pollinations.ai for image generation
+const POLLINATIONS_BASE = "https://gen.pollinations.ai";
+const POLLINATIONS_KEY = process.env.POLLINATIONS_API_KEY;
 
 // Schema for structured output via tool use
 const resultProperties = {
@@ -95,32 +95,39 @@ async function generateHTML(results) {
     return resp.content[0].text;
 }
 
-async function generateImageOpenAI(html) {
-    const prompt = promptImage.replace("{{SUMMARY}}", html);
+async function generateImage(summary) {
+    // Pollinations has URL length limits, so we condense the style instructions
+    const prompt = [
+        `Mid-century folk-art gouache painting inspired by: ${summary}.`,
+        "Stylized human figure with elongated limbs, gestural posture, characterful simplified face.",
+        "Surrounded by decorative botanicals, celestial bodies, starbursts, scattered motifs.",
+        "Palette: ochre, rust, terracotta, mustard, burnt sienna, cream, olive, warm peach, teal accent.",
+        "Painterly texture: visible brushstrokes, ink bleed, mottled pigment, risograph quality.",
+        "Warm, whimsical, emotionally resonant. Textless wordless pure illustration.",
+    ].join(" ");
 
-    const response = await openai.responses.create({
-        model: "gpt-5",
-        input: prompt,
-        tools: [
-            {
-                type: "image_generation",
-                size: "1024x1536",
-                output_format: "webp",
-                quality: "medium",
-                background: "opaque",
-            },
-        ],
+    const params = new URLSearchParams({
+        model: "z-image-turbo",
+        width: "768",
+        height: "1152",
+        seed: String(Math.floor(Math.random() * 2147483647)),
+        negative_prompt:
+            "text, words, letters, writing, typography, labels, captions, signs, numbers, watermark",
     });
 
-    const imageData = response.output
-        .filter((output) => output.type === "image_generation_call")
-        .map((output) => output.result);
+    const url = `${POLLINATIONS_BASE}/image/${encodeURIComponent(prompt)}?${params}`;
+    const headers = {};
+    if (POLLINATIONS_KEY) {
+        headers["Authorization"] = `Bearer ${POLLINATIONS_KEY}`;
+    }
+    const response = await fetch(url, { headers, signal: AbortSignal.timeout(120000) });
 
-    if (imageData.length > 0) {
-        return imageData[0];
+    if (!response.ok) {
+        throw new Error(`Pollinations image generation failed: ${response.status}`);
     }
 
-    return null;
+    const buffer = Buffer.from(await response.arrayBuffer());
+    return buffer.toString("base64");
 }
 
-export { generateResults, generateHTML, generateImageOpenAI };
+export { generateResults, generateHTML, generateImage };

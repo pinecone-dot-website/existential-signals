@@ -1,6 +1,6 @@
 # Existential Webhook
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and OpenAI (image generation).
+A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and Pollinations.ai (image generation).
 
 ## Overview
 
@@ -17,7 +17,7 @@ Users complete a philosophical questionnaire about how they experience meaning, 
 ## How It Works
 
 ```text
-React Questionnaire → Express API → Anthropic Analysis → HTML Generation → OpenAI Image → Results Page
+React Questionnaire → Express API → Anthropic Analysis → HTML Generation → Pollinations Image → Results Page
 ```
 
 1. User completes the questionnaire at `/`
@@ -27,7 +27,7 @@ React Questionnaire → Express API → Anthropic Analysis → HTML Generation �
 5. **Worker chain** (each spawns the next as a detached process):
     - `ai_worker_results.js` → generates structured JSON analysis via Anthropic
     - `ai_worker_html.js` → generates semantic HTML via Anthropic
-    - `ai_worker_image.js` → generates folk-art illustration via OpenAI, uploads to Spaces CDN
+    - `ai_worker_image.js` → generates folk-art illustration via Pollinations.ai, uploads to Spaces CDN
 6. Results page displays the HTML and illustration once all steps complete
 
 ## Installation
@@ -44,7 +44,7 @@ Create a `.env` file:
 
 ```text
 ANTHROPIC_API_KEY=sk-ant-...     # Anthropic API key (text generation)
-OPENAI_API_KEY=sk-...            # OpenAI API key (image generation)
+POLLINATIONS_API_KEY=sk_...      # Pollinations.ai API key (image generation)
 
 MARIADB_HOST=localhost            # Database connection
 MARIADB_USER=root
@@ -89,7 +89,7 @@ yarn format   # Prettier
 existential-webhook/
 ├── src/
 │   ├── server.js              # Express server with API routes and SPA fallback
-│   ├── ai.js                  # Anthropic + OpenAI integration
+│   ├── ai.js                  # Anthropic + Pollinations.ai integration
 │   ├── ai_worker_results.js   # Step 1: Structured JSON results
 │   ├── ai_worker_html.js      # Step 2: Semantic HTML
 │   ├── ai_worker_image.js     # Step 3: Folk-art illustration
@@ -121,7 +121,7 @@ existential-webhook/
 ## Dependencies
 
 - `@anthropic-ai/sdk` - Anthropic Claude API client (text generation)
-- `openai` - OpenAI API client (image generation)
+- Pollinations.ai - Image generation via REST API (no SDK needed)
 - `express` - Web server
 - `mariadb` - Database driver
 - `@aws-sdk/client-s3` - DigitalOcean Spaces uploads

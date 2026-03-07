@@ -3,13 +3,13 @@
  *
  * This worker is spawned by ai_worker_html.js after HTML is stored.
  * It retrieves the HTML from the database, generates a mid-century folk-art
- * style illustration via OpenAI's image generation, uploads it to DigitalOcean
+ * style illustration via Pollinations.ai, uploads it to DigitalOcean
  * Spaces, and stores the public URL in the results table.
  *
  * Usage: node ai_worker_image.js <token>
  */
 
-import { generateImageOpenAI } from "./ai.js";
+import { generateImage } from "./ai.js";
 import { getDbConnection, uploadToSpaces } from "./utils.js";
 
 async function main() {
@@ -39,7 +39,7 @@ async function main() {
         const rawResults =
             typeof row.raw_results === "string" ? JSON.parse(row.raw_results) : row.raw_results;
         const summary = `${rawResults.archetype_name}: ${rawResults.archetype_description}`;
-        const base64Image = await generateImageOpenAI(summary);
+        const base64Image = await generateImage(summary);
 
         if (!base64Image) {
             await conn.end?.();
