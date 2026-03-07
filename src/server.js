@@ -191,7 +191,7 @@ app.get("/results/:token/image", async (req, res) => {
 
     let rows;
     try {
-        const sql = "SELECT html, image FROM results WHERE token = ? LIMIT 1";
+        const sql = "SELECT raw_results, image FROM results WHERE token = ? LIMIT 1";
         const res_query = await conn.query(sql, [token]);
         rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
     } finally {
@@ -206,7 +206,12 @@ app.get("/results/:token/image", async (req, res) => {
 
     await conn.end?.();
 
-    const base64Image = await generateImage(rows[0].html);
+    const rawResults =
+        typeof rows[0].raw_results === "string"
+            ? JSON.parse(rows[0].raw_results)
+            : rows[0].raw_results;
+    const summary = `${rawResults.archetype_name}: ${rawResults.archetype_description}`;
+    const base64Image = await generateImage(summary);
 
     if (!base64Image) {
         return res.status(500).json({ error: "Image generation failed" });

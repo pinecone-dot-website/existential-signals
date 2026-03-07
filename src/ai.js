@@ -127,7 +127,6 @@ async function generateHTML(results) {
 }
 
 async function generateImage(summary) {
-    // Pollinations has URL length limits, so we condense the style instructions
     const prompt = [
         `Mid-century folk-art gouache painting inspired by: ${summary}.`,
         "Stylized human figure with elongated limbs, gestural posture, characterful simplified face.",
@@ -144,6 +143,7 @@ async function generateImage(summary) {
         seed: String(Math.floor(Math.random() * 2147483647)),
         negative_prompt:
             "text, words, letters, writing, typography, labels, captions, signs, numbers, watermark",
+        nologo: "true",
     });
 
     const url = `${POLLINATIONS_BASE}/image/${encodeURIComponent(prompt)}?${params}`;
