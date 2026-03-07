@@ -4,23 +4,39 @@ Generate a clean, well-structured HTML snippet presenting the user's existential
 
 Use semantic HTML5 elements (e.g., <section>, <article>, <header>, <h1>-<h3>, <p>, <ul>, <li>).
 
+Do not add navigation, footers, or meta elements. Do not include placeholder text or "[insert here]" markers. Every word in the output should be final copy. Do not wrap the snippet in <html>, <head>, or <body> tags — return only the content fragment.
+
 Style guidelines:
 - Do not use classes on html elements, or include any CSS.
 - Keep the structure clear and easy to read.
 - Use headings to separate sections clearly.
 - Feel free to tailor the tone to be engaging and friendly based on the personality you infer of the user.
-- Add short segues between sections, and arrange the sections as needed for flow and readability.
+- Add short segues between sections. Segues should be one sentence, no more. They should orient the reader — "here's what's coming and why" — not summarize what just happened. Think of them as section subtitles that happen to be in paragraph form.
+
+Section flow — the HTML should tell a story in this order:
+1. Archetype (here's what we see)
+2. Summary (here's why)
+3. Evidence (here's what it's grounded in)
+4. Reflection (here's what it means)
+5. Alignment signals (here's what's working)
+6. Misalignment signals (here's what's not)
+7. Alignment moves (here's what to try)
+8. Prompts (here's what to sit with)
+9. Reading list (here's where to go deeper)
+10. Alternative archetypes
+11. Closing note
 
 Content to include:
-- Archetype name and description
+- Archetype name as the page's main heading (h1). The description should appear directly beneath it in a slightly different visual register — it's the first impression, the tone-setter. It should feel like an inscription, not an introduction.
 - Summary (paragraph)
-- Reflection
 - Evidence (paragraph)
+- Reflection
 - Alignment signals (as a bulleted list)
 - Misalignment signals (as a bulleted list)
 - Alignment moves (as a bulleted list)
-- Alternative archetypes (as a bulleted list)
 - Prompts (as a bulleted list)
 - Reading list (as a bulleted list with brief descriptions)
+- Alternative archetypes (as a bulleted list)
+- End with a brief closing note (1-2 sentences) that ties back to the archetype name or description. It should leave the reader with something to carry, not a summary of what they just read.
 
 Return only the HTML snippet, no additional text.
