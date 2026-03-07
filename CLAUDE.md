@@ -11,17 +11,18 @@ A Node.js webhook service with React frontend that presents an existential quest
 **Development (two terminals):**
 
 ```bash
-export $(cat .env | xargs) && nodemon src/server.js   # Terminal 1: Express API on port 3000
+export $(cat .env | xargs) && yarn start:dev         # Terminal 1: TypeScript server on port 3000 (tsx)
 yarn dev                                            # Terminal 2: Vite dev server on port 5173
 ```
 
-Open http://localhost:5173 for development.
+Open http://localhost:5173 for development. TypeScript files run directly via `tsx` with hot-reloading via nodemon.
 
 Local environment variables are stored in `.env` (not committed).
 
 **Production:**
 
 ```bash
+yarn build:server    # Compile TypeScript backend to dist-server/
 yarn build           # Build React app to dist/
 yarn start           # Start Express server (serves API + built React app)
 ```
@@ -48,30 +49,36 @@ No test commands are currently configured.
 1. User completes React questionnaire at `/`
 2. React app POSTs to `/api/submit` with `{ answers: { questionId: choiceIndex } }`
 3. Server converts to simple format `{ submitted_at, answers: { questionTitle: answerText } }`, stores with token
-4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.js` as detached process
+4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.ts` as detached process (via `npx tsx`)
 5. React app navigates to `/results/:token` and polls `/api/results/:token/status` until ready (bookmarkable)
-6. **Worker chain** (each spawns the next as a detached process):
-    - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via Pollinations, stores in `raw_results`
-    - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML via Pollinations, stores in `html`
-    - `ai_worker_image.js` → reads `raw_results`, generates folk-art illustration via Pollinations.ai, stores in `image`
+6. **Worker chain** (each spawns the next as a detached process via `npx tsx`):
+    - `ai_worker_results.ts` → retrieves submission by token, generates structured JSON via Pollinations, stores in `raw_results`
+    - `ai_worker_html.ts` → reads `raw_results`, generates semantic HTML via Pollinations, stores in `html`
+    - `ai_worker_image.ts` → reads `raw_results`, generates folk-art illustration via Pollinations.ai, stores in `image`
 7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
 
 ### Key Files
 
-**Backend (src/):**
+**Backend (src/, TypeScript):**
 
-- **src/server.js** - Express server with API routes and SPA fallback
-- **src/ai.js** - AI integration with three functions:
+- **src/server.ts** - Express server with API routes and SPA fallback
+- **src/ai.ts** - AI integration with three functions:
     - `generateResults()` - Structured JSON output via Pollinations (Claude Sonnet 4.6, tool use for schema enforcement)
     - `generateHTML()` - Converts JSON results to semantic HTML via Pollinations (Claude Sonnet 4.6)
     - `generateImage()` - Generates folk-art style illustration via Pollinations (z-image-turbo model)
-- **src/utils.js** - Shared utilities:
+- **src/utils.ts** - Shared utilities:
     - `handleRawSubmission(payload, token)` - Stores submission payload with token in database
-    - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
+    - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback (typed as `DbConnection`)
     - `uploadToSpaces()` - Uploads files to DigitalOcean Spaces CDN
-- **src/ai_worker_results.js** - Step 1: Retrieves submission by token, generates structured JSON results, spawns html worker
-- **src/ai_worker_html.js** - Step 2: Generates HTML from results, spawns image worker
-- **src/ai_worker_image.js** - Step 3: Generates folk-art illustration, uploads to Spaces CDN
+- **src/types.ts** - Shared TypeScript interfaces:
+    - `DbConnection` - Database connection type (compatible with MariaDB and MySQL drivers)
+    - `ExistentialResults` - Structured AI output schema
+    - `ImageResult` - Image generation result with base64 and prompt
+    - `SubmitBody` - API request body type
+- **src/ai_worker_results.ts** - Step 1: Retrieves submission by token, generates structured JSON results, spawns html worker
+- **src/ai_worker_html.ts** - Step 2: Generates HTML from results, spawns image worker
+- **src/ai_worker_image.ts** - Step 3: Generates folk-art illustration, uploads to Spaces CDN
+- **tsconfig.server.json** - TypeScript compiler configuration for backend (target: ES2022, strict mode enabled)
 
 **Frontend (client/):**
 
