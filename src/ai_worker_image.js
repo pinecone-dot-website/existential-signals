@@ -37,9 +37,7 @@ async function main() {
         // Generate the illustration using the summary from raw_results
         const row = rows[0];
         const rawResults =
-            typeof row.raw_results === "string"
-                ? JSON.parse(row.raw_results)
-                : row.raw_results;
+            typeof row.raw_results === "string" ? JSON.parse(row.raw_results) : row.raw_results;
         const summary = `${rawResults.archetype_name}: ${rawResults.archetype_description}`;
         const base64Image = await generateImageOpenAI(summary);
 

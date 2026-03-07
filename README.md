@@ -1,6 +1,6 @@
 # Existential Webhook
 
-A Node.js webhook service that receives Typeform responses and generates personalized existential/philosophical analysis using OpenAI's structured output API.
+A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and OpenAI (image generation).
 
 ## Overview
 
@@ -8,153 +8,126 @@ Users complete a philosophical questionnaire about how they experience meaning, 
 
 - A playful archetype (mythic/fictional/cultural metaphor)
 - Reflective summary and analysis
-- Misalignment signals and alignment moves
+- Alignment and misalignment signals
 - Reflective prompts for further exploration
 - A curated reading list
 - Alternative archetype suggestions
+- A folk-art style illustration
 
 ## How It Works
 
+```text
+React Questionnaire → Express API → Anthropic Analysis → HTML Generation → OpenAI Image → Results Page
 ```
-Typeform Survey → Webhook → Answer Extraction → OpenAI Analysis → HTML Output
-```
 
-1. User completes the Philosophy questionnaire on Typeform
-2. Typeform sends webhook POST to `/typeform` endpoint
-3. `extractAnswers()` parses the nested JSON into question-answer pairs
-4. `generateResultsOpenAI()` sends the profile to OpenAI with strict JSON schema
-5. `generateHTMLOpenAI()` converts the results into a styled HTML page
-6. HTML is saved to `./html/{token}.html`
-
-## Questionnaire Structure
-
-The survey contains 12 core questions with branching logic:
-
-| Question | Topic                                          |
-| -------- | ---------------------------------------------- |
-| Q1       | Source of meaning (what shows up first)        |
-| Q2       | Branching follow-up based on Q1 answer (Q2A-E) |
-| Q3       | Handling unresolved situations                 |
-| Q4       | Paradox tolerance (Likert scale)               |
-| Q5       | Emotional expression patterns                  |
-| Q6       | Alignment preferences                          |
-| Q7       | Sources of restlessness                        |
-| Q8x      | Branching follow-up based on Q7 answer (Q8A-E) |
-| Q9       | Temporal orientation for meaning               |
-| Q10      | Commitment triggers                            |
-| Q11      | Meaning erosion recovery                       |
-| Q12      | Relationship to rules/structure                |
-| Q13      | Responsibility triggers                        |
+1. User completes the questionnaire at `/`
+2. React app POSTs answers to `/api/submit`
+3. Server stores the submission, returns a token, and spawns a worker chain
+4. User is navigated to `/results/:token` (bookmarkable) and polls for progress
+5. **Worker chain** (each spawns the next as a detached process):
+    - `ai_worker_results.js` → generates structured JSON analysis via Anthropic
+    - `ai_worker_html.js` → generates semantic HTML via Anthropic
+    - `ai_worker_image.js` → generates folk-art illustration via OpenAI, uploads to Spaces CDN
+6. Results page displays the HTML and illustration once all steps complete
 
 ## Installation
 
 ```bash
-# Clone the repository
 git clone <repo-url>
 cd existential-webhook
-
-# Install dependencies
 yarn install
-
-# Set up environment variables (optional)
-export PORT=3000
 ```
 
 ## Configuration
 
-Create a `.env` file or set environment variables:
+Create a `.env` file:
 
-```
-PORT=3000                    # Server port (default: 3000)
-OPENAI_API_KEY=sk-...        # Your OpenAI API key
-```
+```text
+ANTHROPIC_API_KEY=sk-ant-...     # Anthropic API key (text generation)
+OPENAI_API_KEY=sk-...            # OpenAI API key (image generation)
 
-Note: Currently the API key is hardcoded in `ai.js` - move to environment variable for production.
+MARIADB_HOST=localhost            # Database connection
+MARIADB_USER=root
+MARIADB_PASSWORD=
+MARIADB_DATABASE=existential
+MARIADB_PORT=3306
+
+SPACES_ENDPOINT=                  # DigitalOcean Spaces (S3-compatible)
+SPACES_BUCKET=
+SPACES_KEY=
+SPACES_SECRET=
+```
 
 ## Usage
 
-### Start the server
+**Development (two terminals):**
 
 ```bash
-node server.js
+export $(cat .env | xargs) && nodemon src/server.js   # Terminal 1: Express API on port 3000
+yarn dev                                               # Terminal 2: Vite dev server on port 5173
 ```
 
-Server listens on `http://localhost:3000/typeform`
+Open <http://localhost:5173> for development.
 
-### Test with Mock Data
-
-Use the mock responses in `./mock_responses/` for local testing:
+**Production:**
 
 ```bash
-curl -X POST http://localhost:3000/typeform \
-  -H "Content-Type: application/json" \
-  -d @mock_responses/mock_response_6.json
+yarn build    # Build React app to dist/
+yarn start    # Start Express server (serves API + built React app)
+```
+
+**Lint & Format:**
+
+```bash
+yarn lint     # ESLint
+yarn format   # Prettier
 ```
 
 ## Project Structure
 
-```
+```text
 existential-webhook/
-├── server.js              # Express server, webhook handler, answer extraction
-├── ai.js                  # OpenAI integration, schema definitions, prompts
-├── html/                  # Generated HTML output files
-├── mock_responses/        # Sample Typeform payloads for testing
-│   ├── mock_response.json
-│   ├── mock_response_2.json
-│   ├── ...
-│   └── mock_response_8.json
-├── CLAUDE.md              # AI assistant instructions
+├── src/
+│   ├── server.js              # Express server with API routes and SPA fallback
+│   ├── ai.js                  # Anthropic + OpenAI integration
+│   ├── ai_worker_results.js   # Step 1: Structured JSON results
+│   ├── ai_worker_html.js      # Step 2: Semantic HTML
+│   ├── ai_worker_image.js     # Step 3: Folk-art illustration
+│   └── utils.js               # DB connection, file storage, Spaces upload
+├── client/src/
+│   ├── App.jsx                # Root component with page routing
+│   ├── pages/                 # Welcome, Questionnaire, Results
+│   ├── components/            # Question, ChoiceButton, ProgressBar
+│   └── hooks/                 # useQuestionnaire (data-driven state)
+├── data/
+│   ├── questions.json         # Question definitions with branching
+│   ├── prompt-*.txt           # AI prompt templates
+│   └── incoming.jsonl         # File-based storage fallback
+├── CLAUDE.md
 └── README.md
 ```
 
-## AI Output Schema
+## API Endpoints
 
-The OpenAI response is validated against a strict schema:
-
-```javascript
-{
-  archetype_name: string,        // 2-4 word evocative label
-  archetype_description: string, // 2-3 sentence metaphorical description
-  summary: string,               // Multi-paragraph analysis
-  reflection: string,            // Exactly 2 paragraphs
-  misalignment_signals: string[],// 3-5 warning signs
-  alignment_moves: string[],     // 3-5 experiments to try
-  prompts: string[],             // 3-5 reflective questions
-  alt_archetypes: string[],      // Exactly 2 alternatives
-  evidence: string,              // Narrative paragraph with Q citations
-  reading_list: string[]         // 3 books with rationale
-}
-```
-
-## Design Philosophy
-
-The AI system prompt enforces several constraints:
-
-- Archetypes are **metaphors**, not psychology or identity labels
-- Speculation must be clearly labeled ("you may notice...", "it might feel like...")
-- No trait labeling unless directly supported by answers
-- Prefers restating measured inputs over interpreting personality
-- Includes a "draft disclaimer" - keep what's useful, discard the rest
-
-## Mock Response Profiles
-
-| File                 | Q1                     | Q7                               | Profile                           |
-| -------------------- | ---------------------- | -------------------------------- | --------------------------------- |
-| mock_response.json   | C (image/metaphor)     | C (disconnected)                 | Symbolic, pattern-seeking         |
-| mock_response_2.json | B (feeling)            | E (overwhelmed)                  | Emotional, possibility-oriented   |
-| mock_response_3.json | A (idea)               | A (acting without understanding) | Conceptual, clarity-seeking       |
-| mock_response_4.json | D (urge to act)        | D (stagnant)                     | Action-oriented, momentum-driven  |
-| mock_response_5.json | E (concern for others) | B (understand but can't act)     | Relational, paralysis-prone       |
-| mock_response_6.json | C (image/metaphor)     | C (disconnected)                 | Minimal format, narrative-focused |
-| mock_response_7.json | A (idea)               | A (acting without understanding) | Deliberately contradictory        |
-| mock_response_8.json | E (concern for others) | C (disconnected)                 | Consensus Pathfinder archetype    |
-| mock_response_9.json | B (feeling)            | D (stagnant)                     | Random mixed profile              |
+| Method | Path                         | Description                                  |
+| ------ | ---------------------------- | -------------------------------------------- |
+| GET    | `/api/questions`             | Returns questions.json                       |
+| POST   | `/api/submit`                | Submit answers, returns `{ ok, token }`      |
+| GET    | `/api/results/:token`        | Get results as JSON `{ token, html, image }` |
+| GET    | `/api/results/:token/status` | Poll for result readiness `{ ready }`        |
+| GET    | `/results/:token`            | React SPA results page (bookmarkable)        |
+| GET    | `/results/:token/image`      | Regenerate result image                      |
 
 ## Dependencies
 
+- `@anthropic-ai/sdk` - Anthropic Claude API client (text generation)
+- `openai` - OpenAI API client (image generation)
 - `express` - Web server
-- `openai` - OpenAI API client
+- `mariadb` - Database driver
+- `@aws-sdk/client-s3` - DigitalOcean Spaces uploads
+- `react` / `react-dom` - Frontend UI
+- `vite` - Frontend build tool
 
 ## License
 
-MIT
+GPL-3.0 - See [LICENSE](LICENSE) for details.

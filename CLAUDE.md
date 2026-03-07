@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using OpenAI's structured output API. Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
+A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Anthropic's Claude API (text) and OpenAI (image generation). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
 
 ## Commands
 
@@ -32,10 +32,11 @@ yarn start           # Start Express server (serves API + built React app)
 yarn install
 ```
 
-**Lint:**
+**Lint & Format:**
 
 ```bash
-npx eslint .
+yarn lint              # ESLint
+yarn format            # Prettier (write)
 ```
 
 No test commands are currently configured.
@@ -48,9 +49,9 @@ No test commands are currently configured.
 2. React app POSTs to `/api/submit` with `{ answers: { questionId: choiceIndex } }`
 3. Server converts to simple format `{ submitted_at, answers: { questionTitle: answerText } }`, stores with token
 4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.js` as detached process
-5. React app polls `/api/results/:token/status` until ready
+5. React app navigates to `/results/:token` and polls `/api/results/:token/status` until ready (bookmarkable)
 6. **Worker chain** (each spawns the next as a detached process):
-    - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via OpenAI, stores in `raw_results`
+    - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via Anthropic, stores in `raw_results`
     - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
     - `ai_worker_image.js` → reads `html`, generates folk-art illustration with human figure, stores in `image`
 7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
@@ -60,26 +61,26 @@ No test commands are currently configured.
 **Backend (src/):**
 
 - **src/server.js** - Express server with API routes and SPA fallback
-- **src/ai.js** - OpenAI integration with three functions:
-  - `generateResultsOpenAI()` - Structured JSON output with strict schema
-  - `generateHTMLOpenAI()` - Converts JSON results to semantic HTML
-  - `generateImageOpenAI()` - Generates folk-art style illustration with human figure
+- **src/ai.js** - AI integration with three functions:
+    - `generateResults()` - Structured JSON output via Anthropic (tool use for schema enforcement)
+    - `generateHTML()` - Converts JSON results to semantic HTML via Anthropic
+    - `generateImageOpenAI()` - Generates folk-art style illustration with human figure via OpenAI
 - **src/utils.js** - Shared utilities:
-  - `handleRawSubmission(payload, token)` - Stores submission payload with token in database
-  - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
-  - `uploadToSpaces()` - Uploads files to DigitalOcean Spaces CDN
+    - `handleRawSubmission(payload, token)` - Stores submission payload with token in database
+    - `getDbConnection()` - Database connection with MariaDB → mysql2 → file fallback
+    - `uploadToSpaces()` - Uploads files to DigitalOcean Spaces CDN
 - **src/ai_worker_results.js** - Step 1: Retrieves submission by token, generates structured JSON results, spawns html worker
 - **src/ai_worker_html.js** - Step 2: Generates HTML from results, spawns image worker
 - **src/ai_worker_image.js** - Step 3: Generates folk-art illustration, uploads to Spaces CDN
 
 **Frontend (client/):**
 
-- **client/src/App.jsx** - Root component with page routing (Welcome → Questionnaire → Submitted → Results)
+- **client/src/App.jsx** - Root component with page routing (Welcome → Questionnaire → Results)
 - **client/src/hooks/useQuestionnaire.js** - Data-driven state management:
-  - Branching is automatic: if a question has a `variants` array, shows `variants[answerIndex]` after answering
-  - No hardcoded question IDs—adding branching only requires adding `variants` to questions.json
+    - Branching is automatic: if a question has a `variants` array, shows `variants[answerIndex]` after answering
+    - No hardcoded question IDs—adding branching only requires adding `variants` to questions.json
 - **client/src/components/** - Question, ChoiceButton, ProgressBar
-- **client/src/pages/** - Welcome, Questionnaire, Submitted, Results
+- **client/src/pages/** - Welcome, Questionnaire, Results
 
 **Data:**
 
@@ -148,13 +149,15 @@ The `image` column stores URLs to DigitalOcean Spaces CDN (not blobs).
 
 **Database:** `MARIADB_HOST`, `MARIADB_USER`, `MARIADB_PASSWORD`, `MARIADB_DATABASE`, `MARIADB_PORT` (or `MYSQL_*` equivalents)
 
-**OpenAI:** `OPENAI_API_KEY`
+**Anthropic:** `ANTHROPIC_API_KEY`
+
+**OpenAI (image generation only):** `OPENAI_API_KEY`
 
 **DigitalOcean Spaces (S3-compatible):** `SPACES_ENDPOINT`, `SPACES_BUCKET`, `SPACES_KEY`, `SPACES_SECRET`
 
 ### AI Output Schema
 
-The OpenAI response is strictly validated to include:
+The Anthropic response is strictly validated (via tool use schema) to include:
 
 - `archetype_name` and `archetype_description` (metaphorical, not clinical; names should feel like tarot/folklore figures, not "[Place] [Occupation]" compounds)
 - `summary`, `reflection` (exactly 2 paragraphs, 6-8 sentences, includes disclaimer)

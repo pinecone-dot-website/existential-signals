@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Welcome from "./pages/Welcome.jsx";
 import Questionnaire from "./pages/Questionnaire.jsx";
-import Submitted from "./pages/Submitted.jsx";
+
 import Results from "./pages/Results.jsx";
 import "./App.css";
 
@@ -25,14 +25,15 @@ function App() {
 
     const handleComplete = (resultToken) => {
         setToken(resultToken);
-        setPage("submitted");
+        window.history.pushState({}, "", `/results/${resultToken}`);
+        setPage("results");
     };
 
     return (
         <div className="app">
             {page === "welcome" && <Welcome onStart={handleStart} />}
             {page === "questionnaire" && <Questionnaire onComplete={handleComplete} />}
-            {page === "submitted" && <Submitted token={token} />}
+
             {page === "results" && <Results token={token} />}
         </div>
     );
