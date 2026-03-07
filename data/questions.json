@@ -7,9 +7,9 @@
             "choices": [
                 "An idea or insight",
                 "A feeling or emotional shift",
-                "A sense of something larger than myself",
+                "A sense of something larger than yourself",
                 "An urge to act or do something",
-                "A pull toward others or my community"
+                "A pull toward others or your community"
             ],
             "variants": [
                 {
@@ -41,7 +41,7 @@
                         "Patterns over time",
                         "Symbols or metaphors",
                         "Narratives or stories",
-                        "What moves me or feels beautiful",
+                        "What moves you or feels beautiful",
                         "Opposites that eventually fit together"
                     ]
                 },
@@ -53,7 +53,7 @@
                         "Reduce uncertainty",
                         "Feel calmer and steadier",
                         "Test ideas in the real world",
-                        "Feel like myself"
+                        "Feel like yourself"
                     ]
                 },
                 {
@@ -82,7 +82,7 @@
         },
         {
             "id": "xXmCUTpSva2x",
-            "title": "Q4. Two conflicting ideas can both feel true to me.",
+            "title": "Q4. Two conflicting ideas can both feel true to you.",
             "choices": [
                 "Strongly agree",
                 "Somewhat agree",
@@ -92,52 +92,68 @@
             ]
         },
         {
-            "id": "npQOhJjeqpGY",
-            "title": "Q5. If I don't express an emotion outwardly, it usually means…",
+            "id": "Tk4mNr8wQv3F",
+            "title": "Q5. When you reach the limit of what you understand, you usually feel…",
+            "choices": ["Frustrated", "Curious", "Calm", "Energized", "Anxious"]
+        },
+        {
+            "id": "Wn6pJs2xUy5H",
+            "title": "Q6. Understanding usually deepens for you through…",
             "choices": [
-                "I'm not feeling it",
-                "I'm working through it on my own",
-                "I'm waiting for clarity",
-                "I don't trust it yet",
+                "Solitary reflection",
+                "Dialogue or exchange with other minds",
+                "Taking action and seeing what happens",
+                "Creating or building something",
+                "Reading, absorbing, and synthesizing"
+            ]
+        },
+        {
+            "id": "npQOhJjeqpGY",
+            "title": "Q7. If you don't express an emotion outwardly, it usually means…",
+            "choices": [
+                "You're not feeling it",
+                "You're working through it on your own",
+                "You're waiting for clarity",
+                "You don't trust it yet",
                 "It doesn't feel relevant"
             ]
         },
         {
             "id": "zMMfIymHL9Ef",
-            "title": "Q6. I feel most like myself when I am…",
+            "title": "Q8. You feel most like yourself when you are…",
             "choices": [
                 "Understanding something deeply",
                 "Creating or building something",
-                "Contributing to others or my community",
+                "Contributing to others or your community",
                 "Achieving or excelling at something",
-                "Honoring what I value or believe"
+                "Honoring what you value or believe"
             ]
         },
         {
             "id": "ht7n0Ajq7PUj",
-            "title": "Q7. When you feel 'off' or restless, it's most often because…",
+            "title": "Q9. When you feel 'off' or restless, it's most often because…",
             "choices": [
-                "I'm acting without understanding",
-                "I understand, but can't act",
-                "I'm disconnected from people",
+                "You're acting without understanding",
+                "You understand, but can't act",
+                "You're disconnected from people",
                 "Things feel stuck or closed off",
-                "I'm overwhelmed by too many possibilities"
+                "You're overwhelmed by too many possibilities"
             ],
             "variants": [
                 {
                     "id": "rRNcemwRGuLh",
-                    "title": "Q8A. What feels most unclear in those moments?",
+                    "title": "Q10A. What feels most unclear in those moments?",
                     "choices": [
                         "What's actually happening",
                         "Why it matters",
-                        "What I'm supposed to do",
+                        "What you're supposed to do",
                         "What others expect",
-                        "What I want"
+                        "What you want"
                     ]
                 },
                 {
                     "id": "1jrXqjjXomFt",
-                    "title": "Q8B. What most often blocks action for you?",
+                    "title": "Q10B. What most often blocks action for you?",
                     "choices": [
                         "External constraints",
                         "Fear of choosing wrong",
@@ -148,7 +164,7 @@
                 },
                 {
                     "id": "P81yRw7xP3Rh",
-                    "title": "Q8C. That disconnection usually feels like…",
+                    "title": "Q10C. That disconnection usually feels like…",
                     "choices": [
                         "Not being understood",
                         "Not being needed",
@@ -159,7 +175,7 @@
                 },
                 {
                     "id": "9jgrinGqq3Z2",
-                    "title": "Q8D. Feeling stuck tends to show up as…",
+                    "title": "Q10D. Feeling stuck tends to show up as…",
                     "choices": [
                         "Repetition without progress",
                         "Lack of challenge",
@@ -170,7 +186,7 @@
                 },
                 {
                     "id": "99ESQucrc0vQ",
-                    "title": "Q8E. That overwhelm feels most like…",
+                    "title": "Q10E. That overwhelm feels most like…",
                     "choices": [
                         "Too many good options",
                         "Fear of missing out",
@@ -183,7 +199,7 @@
         },
         {
             "id": "nbfyyzLkcbLN",
-            "title": "Q9. Meaning becomes clearest for you when you look…",
+            "title": "Q11. Meaning becomes clearest for you when you look…",
             "choices": [
                 "In the moment",
                 "Backward, at patterns over time",
@@ -193,8 +209,19 @@
             ]
         },
         {
+            "id": "Xr3kLv9nBt7D",
+            "title": "Q12. Meaning feels more like…",
+            "choices": [
+                "Something you discover",
+                "Something you're always in the middle of",
+                "Something you construct",
+                "Something that finds you",
+                "Something that only shows up in hindsight"
+            ]
+        },
+        {
             "id": "Jy0nb7vu8E62",
-            "title": "Q10. You tend to commit once…",
+            "title": "Q13. You tend to commit once…",
             "choices": [
                 "Things feel emotionally right",
                 "The logic makes sense",
@@ -204,30 +231,19 @@
             ]
         },
         {
-            "id": "oNnpyqSKvSkF",
-            "title": "Q11. Rules and structures mostly feel like…",
-            "choices": [
-                "Helpful guides",
-                "Inherited wisdom worth respecting",
-                "Neutral tools",
-                "Obstacles to work around",
-                "Something to question or redesign"
-            ]
-        },
-        {
             "id": "7OEKnEVm15yz",
-            "title": "Q12. You feel most responsible when…",
+            "title": "Q14. Responsibility feels most like…",
             "choices": [
-                "Someone depends on you",
-                "You see a problem clearly",
-                "You've made a commitment",
-                "You have freedom to choose",
-                "No one else is stepping in"
+                "A weight you carry willingly",
+                "Something that clarifies what matters",
+                "A contract you've chosen",
+                "An instinct, not a decision",
+                "The cost of caring"
             ]
         },
         {
             "id": "Kx9mRt4wLp2Q",
-            "title": "Q13. If your inner life were a landscape, it would most resemble…",
+            "title": "Q15. If your inner life were a landscape, it would most resemble…",
             "choices": [
                 "A coastline (edges, tides, constant change)",
                 "A forest (layered, hidden paths, organic growth)",
@@ -238,29 +254,29 @@
             "variants": [
                 {
                     "id": "Mw9dCa1xGl0W",
-                    "title": "Q14A. Living at the edges usually means…",
+                    "title": "Q16A. Living at the edges usually means…",
                     "choices": [
-                        "I'm comfortable with uncertainty",
-                        "I feel most alive in transition",
-                        "I'm often between states",
-                        "Change finds me whether I seek it or not",
-                        "I see what others at the center miss"
+                        "You're comfortable with uncertainty",
+                        "You feel most alive in transition",
+                        "You're often between states",
+                        "Change finds you whether you seek it or not",
+                        "You see what others at the center miss"
                     ]
                 },
                 {
                     "id": "Nx1eDb3yHm2X",
-                    "title": "Q14B. What stays hidden tends to be…",
+                    "title": "Q16B. What stays hidden tends to be…",
                     "choices": [
-                        "My truest motivations",
-                        "Parts of myself I'm still discovering",
-                        "Old wounds that still shape me",
+                        "Your truest motivations",
+                        "Parts of yourself you're still discovering",
+                        "Old wounds that still shape you",
                         "Ideas that aren't ready yet",
-                        "Feelings I don't have words for"
+                        "Feelings you don't have words for"
                     ]
                 },
                 {
                     "id": "Oy3fEc5zIn4Y",
-                    "title": "Q14C. Managing all that inner activity, you mostly…",
+                    "title": "Q16C. Managing all that inner activity, you mostly…",
                     "choices": [
                         "Compartmentalize and organize",
                         "Let things run in parallel",
@@ -271,7 +287,7 @@
                 },
                 {
                     "id": "Pz5gFd7aJo6Z",
-                    "title": "Q14D. That inner clarity comes from…",
+                    "title": "Q16D. That inner clarity comes from…",
                     "choices": [
                         "Stripping away what doesn't matter",
                         "Having space to think",
@@ -282,7 +298,7 @@
                 },
                 {
                     "id": "Qa7hGe9bKp8A",
-                    "title": "Q14E. The long view helps you…",
+                    "title": "Q16E. The long view helps you…",
                     "choices": [
                         "Put daily struggles in perspective",
                         "See where you've come from",
@@ -295,18 +311,18 @@
         },
         {
             "id": "Yw3nHj8vBc5F",
-            "title": "Q15. When you imagine your future self looking back, what matters most?",
+            "title": "Q17. When you imagine your future self looking back, what matters most?",
             "choices": [
-                "That I understood something deeply",
-                "That I served others or my community",
-                "That I made something that outlasts me",
-                "That I lived according to my values",
-                "That I achieved something meaningful"
+                "That you understood something deeply",
+                "That you served others or your community",
+                "That you made something that outlasts you",
+                "That you lived according to your values",
+                "That you achieved something meaningful"
             ]
         },
         {
             "id": "Vt6rWe1yMa4G",
-            "title": "Q16. You're most drawn to art or stories that…",
+            "title": "Q18. You're most drawn to art or stories that…",
             "choices": [
                 "Reveal hidden patterns",
                 "Evoke emotions you can't name",
@@ -317,7 +333,7 @@
         },
         {
             "id": "Uf5sXd0zLb3H",
-            "title": "Q17. The version of yourself you hide from others is usually…",
+            "title": "Q19. The version of yourself you hide from others is usually…",
             "choices": [
                 "More uncertain than you appear",
                 "More ambitious than you let on",
@@ -328,7 +344,7 @@
         },
         {
             "id": "Jn4qYc9wKe2I",
-            "title": "Q18. Knowing that time is limited makes you want to…",
+            "title": "Q20. Knowing that time is limited makes you want to…",
             "choices": [
                 "Focus on fewer things more deeply",
                 "Try more things while you can",
@@ -339,7 +355,7 @@
         },
         {
             "id": "Rh8tVb7uPf1J",
-            "title": "Q19. Your body usually knows something is wrong before your mind does.",
+            "title": "Q21. Your body usually knows something is wrong before your mind does.",
             "choices": [
                 "Strongly agree",
                 "Somewhat agree",
@@ -349,30 +365,30 @@
             ]
         },
         {
+            "id": "Yq8sKt4vHm2E",
+            "title": "Q22. When something matters to you, where do you feel it first?",
+            "choices": [
+                "A tightness or opening in your chest",
+                "A shift in your breathing or pulse",
+                "A gut feeling or stomach sensation",
+                "A restlessness in your limbs — you need to move",
+                "You notice it mentally before you feel it physically"
+            ]
+        },
+        {
             "id": "Og2wAm6nSd0K",
-            "title": "Q20. Play and spontaneity feel most like…",
+            "title": "Q23. Play and spontaneity feel most like…",
             "choices": [
                 "A necessary escape",
                 "Just fun—no deeper meaning needed",
-                "Something I struggle to access",
-                "My natural state when unguarded",
+                "Something you struggle to access",
+                "Your natural state when unguarded",
                 "A way to connect with others"
             ]
         },
         {
-            "id": "Cm3xPq8nWv1L",
-            "title": "Q21. After spending time helping others, I usually feel…",
-            "choices": [
-                "Energized",
-                "Quietly satisfied",
-                "Drained but glad",
-                "Obligated to do more",
-                "Neutral"
-            ]
-        },
-        {
             "id": "Bk7yRt2mXc4N",
-            "title": "Q22. Extended time alone tends to make me…",
+            "title": "Q24. Extended time alone tends to make you…",
             "choices": [
                 "Clearer and more grounded",
                 "Restless and disconnected",
@@ -383,18 +399,18 @@
             "variants": [
                 {
                     "id": "Hr9yXv5sBg0R",
-                    "title": "Q23A. What solitude clarifies most is…",
+                    "title": "Q25A. What solitude clarifies most is…",
                     "choices": [
-                        "What I actually want",
-                        "What I've been avoiding",
-                        "What matters to me",
-                        "How I really feel",
-                        "What I need to do next"
+                        "What you actually want",
+                        "What you've been avoiding",
+                        "What matters to you",
+                        "How you really feel",
+                        "What you need to do next"
                     ]
                 },
                 {
                     "id": "Is1zYw7tCh2S",
-                    "title": "Q23B. When the restlessness hits, I usually…",
+                    "title": "Q25B. When the restlessness hits, you usually…",
                     "choices": [
                         "Reach for distraction",
                         "Push through it",
@@ -405,91 +421,75 @@
                 },
                 {
                     "id": "Jt3aZx9uDi4T",
-                    "title": "Q23C. The loneliness is usually pointing to…",
+                    "title": "Q25C. The loneliness is usually pointing to…",
                     "choices": [
                         "A need for deeper connection",
-                        "Something I'm not facing",
-                        "The cost of how I live",
-                        "A part of me I've neglected",
+                        "Something you're not facing",
+                        "The cost of how you live",
+                        "A part of yourself you've neglected",
                         "Nothing specific—it just is"
                     ]
                 },
                 {
                     "id": "Ku5bAy1vEj6U",
-                    "title": "Q23D. What I'm most relieved to be away from is…",
+                    "title": "Q25D. What you're most relieved to be away from is…",
                     "choices": [
                         "Others' expectations",
                         "Social performance",
                         "Noise and stimulation",
                         "Responsibility for others",
-                        "Having to explain myself"
+                        "Having to explain yourself"
                     ]
                 },
                 {
                     "id": "Lv7cBz3wFk8V",
-                    "title": "Q23E. What makes the difference is usually…",
+                    "title": "Q25E. What makes the difference is usually…",
                     "choices": [
-                        "Whether I chose the solitude",
+                        "Whether you chose the solitude",
                         "How long it lasts",
                         "What else is going on in life",
-                        "Whether I have something to work on",
-                        "My overall emotional state"
+                        "Whether you have something to work on",
+                        "Your overall emotional state"
                     ]
                 }
             ]
         },
         {
-            "id": "Dn9zSu5pYd6O",
-            "title": "Q24. When I imagine being more involved in my community, the first thing I feel is…",
-            "choices": ["Curiosity", "Obligation", "Skepticism", "Warmth", "Overwhelm"]
-        },
-        {
             "id": "Fp2wTv8qZe7P",
-            "title": "Q25. The last time I felt genuinely part of something larger, it was through…",
+            "title": "Q26. The last time you felt genuinely part of something larger, it was through…",
             "choices": [
                 "A cause or movement",
                 "A creative or work project",
                 "A spiritual or religious community",
                 "Friendships or family",
-                "I can't recall one clearly"
+                "You can't recall one clearly"
             ]
         },
         {
             "id": "Gq4xUw1rAf8Q",
-            "title": "Q26. I suspect I'd feel more alive if I spent more time…",
+            "title": "Q27. You suspect you'd feel more alive if you spent more time…",
             "choices": [
                 "In nature",
-                "Making things with my hands",
+                "Making things with your hands",
                 "In meaningful conversation",
-                "Moving my body",
+                "Moving your body",
                 "In stillness or reflection"
             ]
         },
         {
-            "id": "Hr6yVx3sBg9R",
-            "title": "Q27. A lifestyle change I keep circling back to but haven't committed to is…",
-            "choices": [
-                "Simplifying",
-                "Creating more",
-                "Connecting more",
-                "Slowing down",
-                "Taking more risks"
-            ]
-        },
-        {
             "id": "Is8zWy5tCh0S",
-            "title": "Q28. When I picture a \"good ordinary day,\" it includes…",
+            "title": "Q28. When you picture a \"good ordinary day,\" it includes…",
             "choices": [
                 "Solitude and quiet focus",
                 "Variety and stimulation",
-                "Time with people I care about",
+                "Time with people you care about",
                 "Physical activity or being outdoors",
                 "Making progress on something meaningful"
             ]
         },
         {
             "id": "Jt1aXz7uDi2T",
-            "title": "Q29. Something I value but don't consistently act on is…",
+            "title": "Q29. Something you value but don't consistently act on is…",
             "choices": [
                 "Generosity",
                 "Honesty or directness",
@@ -500,12 +500,12 @@
             "variants": [
                 {
                     "id": "Cm9tQs5nWb0M",
-                    "title": "Q30A. What holds me back from giving more is usually…",
+                    "title": "Q30A. What holds you back from giving more is usually…",
                     "choices": [
                         "Fear of being taken advantage of",
-                        "Feeling like I don't have enough",
+                        "Feeling like you don't have enough",
                         "Not knowing if it will help",
-                        "Protecting my own needs first",
+                        "Protecting your own needs first",
                         "Being tired or depleted"
                     ]
                 },
@@ -514,21 +514,21 @@
                     "title": "Q30B. Being honest or direct feels hardest when…",
                     "choices": [
                         "It might hurt someone",
-                        "I'm not sure what's true myself",
+                        "You're not sure what's true yourself",
                         "There's something at stake",
-                        "I'd have to admit something uncomfortable",
+                        "You'd have to admit something uncomfortable",
                         "The other person doesn't want to hear it"
                     ]
                 },
                 {
                     "id": "Eo3vSu9pYd4O",
-                    "title": "Q30C. I lose patience or calm when…",
+                    "title": "Q30C. You lose patience or calm when…",
                     "choices": [
                         "Things move too slowly",
-                        "I encounter incompetence or carelessness",
-                        "I feel stuck or blocked",
+                        "You encounter incompetence or carelessness",
+                        "You feel stuck or blocked",
                         "People don't understand",
-                        "I'm tired or depleted"
+                        "You're tired or depleted"
                     ]
                 },
                 {
@@ -538,13 +538,13 @@
                         "Speaking up when it's risky",
                         "Making a major change",
                         "Opening up to others",
-                        "Standing alone in my beliefs",
-                        "Facing something I've been avoiding"
+                        "Standing alone in your beliefs",
+                        "Facing something you've been avoiding"
                     ]
                 },
                 {
                     "id": "Gq7xUw3rAf8Q",
-                    "title": "Q30E. What pulls me away from the present moment is usually…",
+                    "title": "Q30E. What pulls you away from the present moment is usually…",
                     "choices": [
                         "Thinking about what's next",
                         "Worrying about what's past",
@@ -556,19 +556,8 @@
             ]
         },
         {
-            "id": "Mw7dAc4xGl8W",
-            "title": "Q31. If I acted fully on my values for a week, the biggest change would be…",
-            "choices": [
-                "How I spend my time",
-                "How I treat people close to me",
-                "What I say yes and no to",
-                "How I take care of myself",
-                "What I create or contribute"
-            ]
-        },
-        {
             "id": "Nx9eBd6yHm0X",
-            "title": "Q32. When something falls apart unexpectedly, my first instinct is to…",
+            "title": "Q31. When something falls apart unexpectedly, your first instinct is to…",
             "choices": [
                 "Understand what happened",
                 "Take immediate action",
@@ -579,29 +568,29 @@
             "variants": [
                 {
                     "id": "Xh9oLn5iRw0H",
-                    "title": "Q33A. The understanding I seek first is usually…",
+                    "title": "Q32A. The understanding you seek first is usually…",
                     "choices": [
                         "What actually happened",
                         "Why it happened",
-                        "Whether I could have prevented it",
+                        "Whether you could have prevented it",
                         "What it means for what's next",
                         "How others see the situation"
                     ]
                 },
                 {
                     "id": "Yi1pMo7jSx2I",
-                    "title": "Q33B. Taking action in those moments helps me…",
+                    "title": "Q32B. Taking action in those moments helps you…",
                     "choices": [
                         "Feel less helpless",
                         "Regain a sense of control",
-                        "Stop spiraling in my head",
+                        "Stop spiraling in your head",
                         "Test what's actually possible",
                         "Channel difficult emotions"
                     ]
                 },
                 {
                     "id": "Zj3qNp9kTy4J",
-                    "title": "Q33C. I reach out because I need…",
+                    "title": "Q32C. You reach out because you need…",
                     "choices": [
                         "Someone to listen",
                         "Another perspective",
@@ -612,67 +601,56 @@
                 },
                 {
                     "id": "Ak5rOq1lUz6K",
-                    "title": "Q33D. I'm usually waiting for…",
+                    "title": "Q32D. You're usually waiting for…",
                     "choices": [
                         "More information",
                         "The dust to settle",
-                        "My emotions to calm",
+                        "Your emotions to calm",
                         "A clearer sense of what to do",
                         "The right moment to act"
                     ]
                 },
                 {
                     "id": "Bl7sPr3mVa8L",
-                    "title": "Q33E. Feeling it fully usually looks like…",
+                    "title": "Q32E. Feeling it fully usually looks like…",
                     "choices": [
-                        "Letting myself cry or grieve",
+                        "Letting yourself cry or grieve",
                         "Sitting in stillness",
                         "Writing or expressing it somehow",
-                        "Talking to someone I trust",
+                        "Talking to someone you trust",
                         "Just not pushing it away"
                     ]
                 }
             ]
         },
         {
-            "id": "Oy1fCe8zIn2Y",
-            "title": "Q34. After a significant setback, what usually helps most is…",
-            "choices": [
-                "Time alone to process",
-                "Talking it through",
-                "Doing something—anything",
-                "Reframing the situation",
-                "Being around people, even without talking about it"
-            ]
-        },
-        {
             "id": "Pz3gDf0aJo4Z",
-            "title": "Q35. I tend to interpret major setbacks as…",
+            "title": "Q33. You tend to interpret major setbacks as…",
             "choices": [
                 "Signals to change direction",
                 "Random events with no deeper meaning",
                 "Tests of character",
-                "Opportunities I didn't choose",
-                "Evidence of my own limitations"
+                "Opportunities you didn't choose",
+                "Evidence of your own limitations"
             ],
             "variants": [
                 {
                     "id": "Sc9jGi5dMr0C",
-                    "title": "Q36A. When I read setbacks as signals, I'm listening for…",
+                    "title": "Q34A. When you read setbacks as signals, you're listening for…",
                     "choices": [
-                        "Whether I'm on the wrong path",
-                        "What I've been ignoring",
+                        "Whether you're on the wrong path",
+                        "What you've been ignoring",
                         "What needs to change",
-                        "Patterns I keep repeating",
-                        "What life might be teaching me"
+                        "Patterns you keep repeating",
+                        "What life might be teaching you"
                     ]
                 },
                 {
                     "id": "Td1kHj7eNs2D",
-                    "title": "Q36B. When there's no meaning to find, I cope by…",
+                    "title": "Q34B. When there's no meaning to find, you cope by…",
                     "choices": [
                         "Accepting what is",
-                        "Focusing on what I can control",
+                        "Focusing on what you can control",
                         "Just moving forward",
                         "Not wasting energy on 'why'",
                         "Finding meaning elsewhere"
@@ -680,59 +658,37 @@
                 },
                 {
                     "id": "Ue3lIk9fOt4E",
-                    "title": "Q36C. What feels like it's being tested is usually…",
+                    "title": "Q34C. What feels like it's being tested is usually…",
                     "choices": [
-                        "My resilience",
-                        "My commitment to what matters",
-                        "My patience",
-                        "My character",
-                        "My faith or trust"
+                        "Your resilience",
+                        "Your commitment to what matters",
+                        "Your patience",
+                        "Your character",
+                        "Your faith or trust"
                     ]
                 },
                 {
                     "id": "Vf5mJl1gPu6F",
-                    "title": "Q36D. With opportunities I didn't choose, I tend to…",
+                    "title": "Q34D. With opportunities you didn't choose, you tend to…",
                     "choices": [
                         "Look for the hidden gift",
                         "Feel resentful at first, then adapt",
                         "Try to make the best of it",
-                        "Resist until I can't anymore",
+                        "Resist until you can't anymore",
                         "See what becomes possible"
                     ]
                 },
                 {
                     "id": "Wg7nKm3hQv8G",
-                    "title": "Q36E. Facing my limitations, I usually…",
+                    "title": "Q34E. Facing your limitations, you usually…",
                     "choices": [
                         "Try to work around them",
                         "Feel frustrated or defeated",
-                        "Accept them as part of who I am",
+                        "Accept them as part of who you are",
                         "Wonder if they're really fixed",
                         "Ask for help"
                     ]
                 }
-            ]
-        },
-        {
-            "id": "Qa5hEg2bKp6A",
-            "title": "Q37. When life doesn't go as planned, I'm more likely to…",
-            "choices": [
-                "Adjust my expectations",
-                "Double down on the original plan",
-                "Question whether the plan was right",
-                "Look for who or what to blame",
-                "Accept it and move on quickly"
-            ]
-        },
-        {
-            "id": "Rb7iFh4cLq8B",
-            "title": "Q38. The hardest part of setbacks for me is usually…",
-            "choices": [
-                "The loss of control",
-                "Not knowing what comes next",
-                "The emotional weight",
-                "Feeling like I failed",
-                "Watching it affect others"
             ]
         }
     ]
