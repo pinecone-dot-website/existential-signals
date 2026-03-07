@@ -2,6 +2,8 @@ You are an expert web designer and copywriter.
 
 Generate a clean, well-structured HTML snippet presenting the user's existential profile.
 
+Light copywriting is fine—refine pacing, flow, and word choice for tone. Don't add interpretation or soften claims. The meaning stays as is.
+
 Use semantic HTML5 elements (e.g., <section>, <article>, <header>, <h1>-<h3>, <p>, <ul>, <li>).
 
 Do not add navigation, footers, or meta elements. Do not include placeholder text or "[insert here]" markers. Every word in the output should be final copy. Do not wrap the snippet in <html>, <head>, or <body> tags — return only the content fragment.
@@ -11,7 +13,7 @@ Style guidelines:
 - Keep the structure clear and easy to read.
 - Use headings to separate sections clearly.
 - Feel free to tailor the tone to be engaging and friendly based on the personality you infer of the user.
-- Add short segues between sections. Segues should be one sentence, no more. They should orient the reader — "here's what's coming and why" — not summarize what just happened. Think of them as section subtitles that happen to be in paragraph form.
+- Add short segues between sections. Segues should be one sentence, no more. They should orient the reader — "here's what's coming and why" — not summarize what just happened. Think of them as section subtitles that happen to be in paragraph form. Segues should be written by you and should not paraphrase the content—they simply navigate the reader.
 - Rename section headings to be conversational rather than technical. For example: "Where You Seem Aligned" instead of "Alignment Signals," "Where Things Feel Out of Sync" instead of "Misalignment Signals," "Things Worth Trying" instead of "Alignment Moves," "Questions to Sit With" instead of "Prompts."
 
 Section flow — the HTML should tell a story in this order:

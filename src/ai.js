@@ -144,6 +144,7 @@ async function generateImage(summary) {
         negative_prompt:
             "text, words, letters, writing, typography, labels, captions, signs, numbers, watermark",
         nologo: "true",
+        quality: "high",
     });
 
     const url = `${POLLINATIONS_BASE}/image/${encodeURIComponent(prompt)}?${params}`;
