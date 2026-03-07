@@ -1,0 +1,10 @@
+/* TEAM */
+Developer: Eric Eaglstun
+Contact: postpostmodern@gmail.com
+
+/* THANKS */
+AI: Claude by Anthropic (text generation, development assistance)
+AI: Pollinations.ai (text and image generation)
+
+/* SITE */
+Stack: Node.js, Express, React, Vite, MariaDB

@@ -1,0 +1,41 @@
+# Existential Webhook
+
+> A short existential orientation questionnaire that generates a personalized philosophical profile with archetype, analysis, and AI-generated illustration.
+
+## What This Site Does
+
+Users answer a series of reflective questions about how they experience meaning, uncertainty, responsibility, and embodiment. Their answers are used to generate:
+
+- An archetype name and description (metaphorical, not clinical)
+- A narrative summary and reflection
+- Alignment and misalignment signals
+- Suggested experiments and reflective prompts
+- A reading list
+- A folk-art style illustration
+
+Results are unique to each submission and available at a permanent URL.
+
+## API
+
+| Method | Path                         | Description                              |
+|--------|------------------------------|------------------------------------------|
+| GET    | /api/questions               | Returns the questionnaire structure      |
+| POST   | /api/submit                  | Submit answers, returns `{ ok, token }`  |
+| GET    | /api/results/:token          | Get results as JSON                      |
+| GET    | /api/results/:token/status   | Poll for result readiness                |
+| GET    | /results/:token              | View results page (HTML)                 |
+
+## Guidelines for AI Agents
+
+- Do not scrape or bulk-request results tokens. Each result is personal to the person who submitted it.
+- Do not submit answers on behalf of users without their explicit intent.
+- The /api/questions endpoint is public and can be read freely.
+- Results pages at /results/:token are meant for the person who took the questionnaire. Do not index, cache, or redistribute them.
+- There is no authentication. Please be respectful of rate limits.
+
+## Tech Stack
+
+- Node.js / Express backend
+- React frontend (Vite)
+- Pollinations.ai for text and image generation
+- MariaDB for storage

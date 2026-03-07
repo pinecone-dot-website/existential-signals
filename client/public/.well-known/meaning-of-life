@@ -1,0 +1,9 @@
+The meaning of life is not served at this endpoint.
+
+If it were, it would probably be invalidated by the act of
+requesting it. Meaning doesn't do well with GET requests.
+It's more of a long-running process with no guaranteed
+response time and no retry policy.
+
+You could try POST, but then you'd have to bring something
+of your own, and at that point you don't really need the server.
