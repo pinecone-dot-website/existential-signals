@@ -17,7 +17,7 @@ const promptHTMLUser = fs.readFileSync(path.join(dataDir, "prompt-html-user.txt"
 // Pollinations.ai for all AI generation
 const POLLINATIONS_BASE = "https://gen.pollinations.ai";
 const POLLINATIONS_KEY = process.env.POLLINATIONS_API_KEY;
-const TEXT_MODEL = "claude-sonnet-4-20250514";
+const TEXT_MODEL = "claude";
 
 function pollinationsHeaders() {
     const headers = { "Content-Type": "application/json" };
