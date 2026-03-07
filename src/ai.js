@@ -155,17 +155,19 @@ async function generateHTML(results) {
  * @throws {Error} If API call fails
  */
 async function compactImagePrompt(prompt) {
+    console.log("compactImagePrompt: input prompt length:", prompt.length);
+
     const resp = await fetch(`${POLLINATIONS_BASE}/v1/chat/completions`, {
         method: "POST",
         headers: pollinationsHeaders(),
         body: JSON.stringify({
-            model: "qwen-safety",
-            max_tokens: 3000,
+            model: TEXT_MODEL,
+            max_tokens: 500,
             messages: [
                 {
                     role: "system",
                     content:
-                        "You are a prompt optimizer. Compress the given image generation prompt into a concise, vivid description (under 3000 characters) that preserves all essential artistic direction and style cues. Return only the optimized prompt, nothing else.",
+                        "You are a prompt optimizer for image generation. Compress the given visual art prompt into a concise, vivid description (under 800 characters) that preserves all essential artistic direction, style cues, color palette, and mood. Return only the optimized prompt, no explanations.",
                 },
                 { role: "user", content: prompt },
             ],
@@ -173,11 +175,15 @@ async function compactImagePrompt(prompt) {
     });
 
     if (!resp.ok) {
-        throw new Error(`Prompt compaction failed: ${resp.status}`);
+        const errorBody = await resp.text();
+        console.error("compactImagePrompt: API error response:", errorBody);
+        throw new Error(`Prompt compaction failed: ${resp.status} ${errorBody}`);
     }
 
     const data = await resp.json();
-    return data.choices[0].message.content.trim();
+    const compacted = data.choices[0].message.content.trim();
+    console.log("compactImagePrompt: output prompt length:", compacted.length);
+    return compacted;
 }
 
 /**
@@ -191,7 +197,11 @@ async function compactImagePrompt(prompt) {
  */
 async function generateImage(summary) {
     const fullPrompt = promptImage.replace("{{SUMMARY}}", summary);
+    console.log("generateImage: full prompt length:", fullPrompt.length);
+
     const compactedPrompt = await compactImagePrompt(fullPrompt);
+    console.log("generateImage: compacted prompt length:", compactedPrompt.length);
+    console.log("generateImage: compacted prompt:", compactedPrompt);
 
     const params = new URLSearchParams({
         model: "z-image-turbo",
@@ -200,19 +210,34 @@ async function generateImage(summary) {
         seed: String(Math.floor(Math.random() * 2147483647)),
         negative_prompt:
             "text, words, letters, writing, typography, labels, captions, signs, numbers, watermark",
-        nologo: "true",
         quality: "high",
     });
 
     const url = `${POLLINATIONS_BASE}/image/${encodeURIComponent(compactedPrompt)}?${params}`;
+    console.log("generateImage: URL length:", url.length);
+    console.log("generateImage: requesting image from", url.substring(0, 100) + "...");
+
     const headers = {};
     if (POLLINATIONS_KEY) {
         headers["Authorization"] = `Bearer ${POLLINATIONS_KEY}`;
     }
-    const response = await fetch(url, { headers, signal: AbortSignal.timeout(120000) });
+    let response = await fetch(url, { headers, signal: AbortSignal.timeout(120000) });
+
+    // Fallback to flux if zimage is unavailable
+    if (!response.ok) {
+        const errorBody = await response.text();
+        if (errorBody.includes("No active zimage servers available")) {
+            console.log("generateImage: zimage unavailable, falling back to flux");
+            params.set("model", "flux");
+            const fallbackUrl = `${POLLINATIONS_BASE}/image/${encodeURIComponent(compactedPrompt)}?${params}`;
+            response = await fetch(fallbackUrl, { headers, signal: AbortSignal.timeout(120000) });
+        }
+    }
 
     if (!response.ok) {
-        throw new Error(`Pollinations image generation failed: ${response.status}`);
+        const errorBody = await response.text();
+        console.error("generateImage: API error response:", errorBody);
+        throw new Error(`Pollinations image generation failed: ${response.status} ${errorBody}`);
     }
 
     const buffer = Buffer.from(await response.arrayBuffer());

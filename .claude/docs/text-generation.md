@@ -34,14 +34,15 @@ OpenAI-compatible endpoint for chat-based text generation.
 ```
 
 **Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `model` | string | "openai" | Model identifier |
-| `messages` | array | — | Required. Array of message objects with `role` and `content` |
-| `temperature` | float | — | 0.0–2.0. Controls randomness; higher = more creative |
-| `seed` | integer | — | Reproducible outputs; -1 generates random results |
-| `stream` | boolean | false | Server-Sent Events streaming support |
-| `response_format` | object | — | `{type: "json_object"}` enforces JSON-structured responses |
+
+| Parameter         | Type    | Default  | Description                                                  |
+| ----------------- | ------- | -------- | ------------------------------------------------------------ |
+| `model`           | string  | "openai" | Model identifier                                             |
+| `messages`        | array   | —        | Required. Array of message objects with `role` and `content` |
+| `temperature`     | float   | —        | 0.0–2.0. Controls randomness; higher = more creative         |
+| `seed`            | integer | —        | Reproducible outputs; -1 generates random results            |
+| `stream`          | boolean | false    | Server-Sent Events streaming support                         |
+| `response_format` | object  | —        | `{type: "json_object"}` enforces JSON-structured responses   |
 
 **Response (non-streaming):**
 
@@ -130,14 +131,15 @@ Simple text generation returning plain text output.
 **URL:** `https://gen.pollinations.ai/text/{prompt}`
 
 **Query Parameters:**
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `model` | string | Model selection |
-| `seed` | integer | Reproducibility control |
-| `system` | string | System prompt |
-| `json` | boolean | JSON output format |
-| `temperature` | float | 0.0–2.0 |
-| `stream` | boolean | Streaming support |
+
+| Parameter     | Type    | Description             |
+| ------------- | ------- | ----------------------- |
+| `model`       | string  | Model selection         |
+| `seed`        | integer | Reproducibility control |
+| `system`      | string  | System prompt           |
+| `json`        | boolean | JSON output format      |
+| `temperature` | float   | 0.0–2.0                 |
+| `stream`      | boolean | Streaming support       |
 
 **Example:**
 

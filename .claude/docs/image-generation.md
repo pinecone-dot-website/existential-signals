@@ -20,21 +20,22 @@ https://gen.pollinations.ai/image/{prompt}?model={model}&width={width}&height={h
 ```
 
 **Query Parameters:**
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `model` | string | "zimage" | Model selection: `flux`, `zimage`, `flux-pro`, `zimage-turbo`, etc. |
-| `width` | integer | 1024 | Image width in pixels |
-| `height` | integer | 1024 | Image height in pixels |
-| `seed` | integer | — | Reproducibility control; -1 for random |
-| `enhance` | boolean | false | AI prompt optimization/enhancement |
-| `negative_prompt` | string | — | Terms to exclude from generation (supported by flux, zimage models) |
-| `safe` | boolean | true | Safety filtering toggle |
-| `quality` | string | — | `low`, `medium`, `high`, or `hd` |
-| `image` | string | — | Reference image URL(s); pipe or comma-separated for multiple |
-| `transparent` | boolean | false | Transparency support in output |
-| `duration` | integer | — | Video length in seconds (1-10) |
-| `aspectRatio` | string | — | Video format: `16:9` or `9:16` |
-| `audio` | boolean | false | Include audio in video generation |
+
+| Parameter         | Type    | Default  | Description                                                         |
+| ----------------- | ------- | -------- | ------------------------------------------------------------------- |
+| `model`           | string  | "zimage" | Model selection: `flux`, `zimage`, `flux-pro`, `zimage-turbo`, etc. |
+| `width`           | integer | 1024     | Image width in pixels                                               |
+| `height`          | integer | 1024     | Image height in pixels                                              |
+| `seed`            | integer | —        | Reproducibility control; -1 for random                              |
+| `enhance`         | boolean | false    | AI prompt optimization/enhancement                                  |
+| `negative_prompt` | string  | —        | Terms to exclude from generation (supported by flux, zimage models) |
+| `safe`            | boolean | true     | Safety filtering toggle                                             |
+| `quality`         | string  | —        | `low`, `medium`, `high`, or `hd`                                    |
+| `image`           | string  | —        | Reference image URL(s); pipe or comma-separated for multiple        |
+| `transparent`     | boolean | false    | Transparency support in output                                      |
+| `duration`        | integer | —        | Video length in seconds (1-10)                                      |
+| `aspectRatio`     | string  | —        | Video format: `16:9` or `9:16`                                      |
+| `audio`           | boolean | false    | Include audio in video generation                                   |
 
 **Response:**
 
