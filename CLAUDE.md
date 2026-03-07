@@ -9,26 +9,31 @@ A Node.js webhook service with React frontend that presents an existential quest
 ## Commands
 
 **Development (two terminals):**
+
 ```bash
 export $(cat .env | xargs) && nodemon src/server.js   # Terminal 1: Express API on port 3000
 yarn dev                                            # Terminal 2: Vite dev server on port 5173
 ```
+
 Open http://localhost:5173 for development.
 
 Local environment variables are stored in `.env` (not committed).
 
 **Production:**
+
 ```bash
 yarn build           # Build React app to dist/
 yarn start           # Start Express server (serves API + built React app)
 ```
 
 **Install dependencies:**
+
 ```bash
 yarn install
 ```
 
 **Lint:**
+
 ```bash
 npx eslint .
 ```
@@ -38,20 +43,22 @@ No test commands are currently configured.
 ## Architecture
 
 ### Request Flow
+
 1. User completes React questionnaire at `/`
 2. React app POSTs to `/api/submit` with `{ answers: { questionId: choiceIndex } }`
 3. Server converts to simple format `{ submitted_at, answers: { questionTitle: answerText } }`, stores with token
 4. Server responds with `{ ok: true, token }`, spawns `ai_worker_results.js` as detached process
 5. React app polls `/api/results/:token/status` until ready
 6. **Worker chain** (each spawns the next as a detached process):
-   - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via OpenAI, stores in `raw_results`
-   - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
-   - `ai_worker_image.js` → reads `html`, generates folk-art illustration with human figure, stores in `image`
+    - `ai_worker_results.js` → retrieves submission by token, generates structured JSON via OpenAI, stores in `raw_results`
+    - `ai_worker_html.js` → reads `raw_results`, generates semantic HTML, stores in `html`
+    - `ai_worker_image.js` → reads `html`, generates folk-art illustration with human figure, stores in `image`
 7. React Results page fetches `/api/results/:token` and renders at `/results/:token`
 
 ### Key Files
 
 **Backend (src/):**
+
 - **src/server.js** - Express server with API routes and SPA fallback
 - **src/ai.js** - OpenAI integration with three functions:
   - `generateResultsOpenAI()` - Structured JSON output with strict schema
@@ -66,6 +73,7 @@ No test commands are currently configured.
 - **src/ai_worker_image.js** - Step 3: Generates folk-art illustration, uploads to Spaces CDN
 
 **Frontend (client/):**
+
 - **client/src/App.jsx** - Root component with page routing (Welcome → Questionnaire → Submitted → Results)
 - **client/src/hooks/useQuestionnaire.js** - Data-driven state management:
   - Branching is automatic: if a question has a `variants` array, shows `variants[answerIndex]` after answering
@@ -74,6 +82,7 @@ No test commands are currently configured.
 - **client/src/pages/** - Welcome, Questionnaire, Submitted, Results
 
 **Data:**
+
 - **data/questions.json** - Question definitions with IDs, titles, choices, and optional `variants` array for branching
 - **data/prompt-results-system.txt** - System prompt for structured results generation
 - **data/prompt-results-user.txt** - User prompt template for results (includes `{{QA_PAIRS}}` placeholder)
@@ -102,24 +111,26 @@ When a question has a `variants` array, the user sees `variants[answerIndex]` as
 
 ### API Endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/questions` | Returns questions.json |
-| POST | `/api/submit` | Submit answers, returns `{ ok, token }` |
-| GET | `/api/results/:token` | Get results as JSON `{ token, html, image }` |
-| GET | `/api/results/:token/status` | Poll for result readiness `{ ready }` |
-| GET | `/results/:token` | React SPA results page |
-| GET | `/results/:token/image` | Regenerate result image |
+| Method | Path                         | Description                                  |
+| ------ | ---------------------------- | -------------------------------------------- |
+| GET    | `/api/questions`             | Returns questions.json                       |
+| POST   | `/api/submit`                | Submit answers, returns `{ ok, token }`      |
+| GET    | `/api/results/:token`        | Get results as JSON `{ token, html, image }` |
+| GET    | `/api/results/:token/status` | Poll for result readiness `{ ready }`        |
+| GET    | `/results/:token`            | React SPA results page                       |
+| GET    | `/results/:token/image`      | Regenerate result image                      |
 
 ### Database
 
 Uses MariaDB/MySQL with fallback to file-based storage (`data/incoming.jsonl`).
 
 Tables:
+
 - `incoming` - Submissions (`token`, `result_raw`, `received_at`)
 - `results` - Processed results (`token`, `raw_results`, `html`, `image`)
 
 The `result_raw` column stores a simple JSON format:
+
 ```json
 {
   "submitted_at": "2024-01-18T...",
@@ -144,6 +155,7 @@ The `image` column stores URLs to DigitalOcean Spaces CDN (not blobs).
 ### AI Output Schema
 
 The OpenAI response is strictly validated to include:
+
 - `archetype_name` and `archetype_description` (metaphorical, not clinical; names should feel like tarot/folklore figures, not "[Place] [Occupation]" compounds)
 - `summary`, `reflection` (exactly 2 paragraphs, 6-8 sentences, includes disclaimer)
 - `alignment_signals` (3-5 signs of existing alignment)
@@ -157,6 +169,7 @@ The OpenAI response is strictly validated to include:
 ### Design Constraints
 
 The AI system prompt explicitly prohibits:
+
 - Psychological inferences beyond Q&A data
 - Inferring trauma, diagnosis, or attachment style
 - Using absolute language
@@ -167,6 +180,7 @@ Archetypes are framed as exploratory lenses, not identity labels. Speculation mu
 ### Image Generation Style
 
 The image prompt enforces a specific aesthetic:
+
 - Mid-century children's book illustration style (Bernice Myers, Mary Blair, Miroslav Šašek)
 - Expressive, characterful human figures with personality, gesture, and emotion—not geometric pictograms
 - Elongated limbs, fluid bodies, simplified but expressive faces (almond eyes, suggested expressions)
@@ -179,6 +193,7 @@ The image prompt enforces a specific aesthetic:
 ### UI Color Scheme
 
 The questionnaire UI uses a dark blue palette:
+
 - **Background:** `#1a1f2e` (deep navy)
 - **Primary accent:** `#5b8def` (bright blue) - buttons, focus states, blockquotes
 - **Secondary accent:** `#a78bfa` (soft violet) - progress bar, spinners, links

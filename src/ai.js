@@ -1,3 +1,4 @@
+import Anthropic from "@anthropic-ai/sdk";
 import OpenAI from "openai";
 import fs from "fs";
 import path from "path";
@@ -7,79 +8,91 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(__dirname, "..", "data");
 
 // Load prompts from files
-const promptResultsSystem = fs.readFileSync(path.join(dataDir, "prompt-results-system.txt"), "utf8");
+const promptResultsSystem = fs.readFileSync(
+    path.join(dataDir, "prompt-results-system.txt"),
+    "utf8",
+);
 const promptResultsUser = fs.readFileSync(path.join(dataDir, "prompt-results-user.txt"), "utf8");
 const promptHTMLSystem = fs.readFileSync(path.join(dataDir, "prompt-html-system.txt"), "utf8");
 const promptHTMLUser = fs.readFileSync(path.join(dataDir, "prompt-html-user.txt"), "utf8");
 const promptImage = fs.readFileSync(path.join(dataDir, "prompt-image.txt"), "utf8");
 
-// Uses OPENAI_API_KEY environment variable by default
+// Uses ANTHROPIC_API_KEY environment variable by default
+const anthropic = new Anthropic();
+
+// Uses OPENAI_API_KEY environment variable (image generation only)
 const openai = new OpenAI();
 
-// Schema for structured output
-const resultSchema = {
-    name: "existential_results",
-    schema: {
-        type: "object",
-        additionalProperties: false,
-        properties: {
-            alignment_moves: { type: "array", items: { type: "string" } },
-            alignment_signals: { type: "array", items: { type: "string" } },
-            alt_archetypes: { type: "array", items: { type: "string" } },
-            archetype_description: { type: "string" },
-            archetype_name: { type: "string" },
-            evidence: { type: "string" },
-            misalignment_signals: { type: "array", items: { type: "string" } },
-            prompts: { type: "array", items: { type: "string" } },
-            reading_list: { type: "array", items: { type: "string" } },
-            reflection: { type: "string" },
-            summary: { type: "string" },
-        },
-        required: [
-            "archetype_name",
-            "archetype_description",
-            "summary", "reflection",
-            "alignment_signals", "misalignment_signals", "alignment_moves", "prompts",
-            "alt_archetypes", "evidence", "reading_list"
-        ]
-    }
+// Schema for structured output via tool use
+const resultProperties = {
+    alignment_moves: { type: "array", items: { type: "string" } },
+    alignment_signals: { type: "array", items: { type: "string" } },
+    alt_archetypes: { type: "array", items: { type: "string" } },
+    archetype_description: { type: "string" },
+    archetype_name: { type: "string" },
+    evidence: { type: "string" },
+    misalignment_signals: { type: "array", items: { type: "string" } },
+    prompts: { type: "array", items: { type: "string" } },
+    reading_list: { type: "array", items: { type: "string" } },
+    reflection: { type: "string" },
+    summary: { type: "string" },
 };
 
-async function generateResultsOpenAI(profile) {
+const resultRequiredKeys = [
+    "archetype_name",
+    "archetype_description",
+    "summary",
+    "reflection",
+    "alignment_signals",
+    "misalignment_signals",
+    "alignment_moves",
+    "prompts",
+    "alt_archetypes",
+    "evidence",
+    "reading_list",
+];
+
+async function generateResults(profile) {
     const qaArray = [...profile].map(([q, a]) => ({ q, a }));
     const user = promptResultsUser.replace("{{QA_PAIRS}}", JSON.stringify(qaArray, null, 2));
 
-    const resp = await openai.responses.create({
-        model: "gpt-4.1",
-        input: [
-            { role: "system", content: promptResultsSystem },
-            { role: "user", content: user }
-        ],
-        text: {
-            format: {
-                type: "json_schema",
-                json_schema: resultSchema,
+    const resp = await anthropic.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 4096,
+        system: promptResultsSystem,
+        messages: [{ role: "user", content: user }],
+        tools: [
+            {
                 name: "existential_results",
-                schema: resultSchema.schema
-            }
-        }
+                description: "Return the structured existential analysis results",
+                input_schema: {
+                    type: "object",
+                    properties: resultProperties,
+                    required: resultRequiredKeys,
+                },
+            },
+        ],
+        tool_choice: { type: "tool", name: "existential_results" },
     });
 
-    return JSON.parse(resp.output_text);
+    const toolBlock = resp.content.find((block) => block.type === "tool_use");
+    if (!toolBlock) {
+        throw new Error("No structured output returned from Anthropic");
+    }
+    return toolBlock.input;
 }
 
-async function generateHTMLOpenAI(results) {
+async function generateHTML(results) {
     const user = promptHTMLUser.replace("{{RESULTS}}", JSON.stringify(results, null, 2));
 
-    const resp = await openai.responses.create({
-        model: "gpt-5.2",
-        input: [
-            { role: "system", content: promptHTMLSystem },
-            { role: "user", content: user }
-        ]
+    const resp = await anthropic.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 8192,
+        system: promptHTMLSystem,
+        messages: [{ role: "user", content: user }],
     });
 
-    return resp.output_text;
+    return resp.content[0].text;
 }
 
 async function generateImageOpenAI(html) {
@@ -88,13 +101,15 @@ async function generateImageOpenAI(html) {
     const response = await openai.responses.create({
         model: "gpt-5",
         input: prompt,
-        tools: [{
-            type: "image_generation",
-            size: "1024x1536",
-            output_format: "webp",
-            quality: "medium",
-            background: "opaque"
-        }],
+        tools: [
+            {
+                type: "image_generation",
+                size: "1024x1536",
+                output_format: "webp",
+                quality: "medium",
+                background: "opaque",
+            },
+        ],
     });
 
     const imageData = response.output
@@ -108,4 +123,4 @@ async function generateImageOpenAI(html) {
     return null;
 }
 
-export { generateResultsOpenAI, generateHTMLOpenAI, generateImageOpenAI };
+export { generateResults, generateHTML, generateImageOpenAI };

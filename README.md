@@ -30,21 +30,21 @@ Typeform Survey → Webhook → Answer Extraction → OpenAI Analysis → HTML O
 
 The survey contains 12 core questions with branching logic:
 
-| Question | Topic |
-|----------|-------|
-| Q1 | Source of meaning (what shows up first) |
-| Q2 | Branching follow-up based on Q1 answer (Q2A-E) |
-| Q3 | Handling unresolved situations |
-| Q4 | Paradox tolerance (Likert scale) |
-| Q5 | Emotional expression patterns |
-| Q6 | Alignment preferences |
-| Q7 | Sources of restlessness |
-| Q8x | Branching follow-up based on Q7 answer (Q8A-E) |
-| Q9 | Temporal orientation for meaning |
-| Q10 | Commitment triggers |
-| Q11 | Meaning erosion recovery |
-| Q12 | Relationship to rules/structure |
-| Q13 | Responsibility triggers |
+| Question | Topic                                          |
+| -------- | ---------------------------------------------- |
+| Q1       | Source of meaning (what shows up first)        |
+| Q2       | Branching follow-up based on Q1 answer (Q2A-E) |
+| Q3       | Handling unresolved situations                 |
+| Q4       | Paradox tolerance (Likert scale)               |
+| Q5       | Emotional expression patterns                  |
+| Q6       | Alignment preferences                          |
+| Q7       | Sources of restlessness                        |
+| Q8x      | Branching follow-up based on Q7 answer (Q8A-E) |
+| Q9       | Temporal orientation for meaning               |
+| Q10      | Commitment triggers                            |
+| Q11      | Meaning erosion recovery                       |
+| Q12      | Relationship to rules/structure                |
+| Q13      | Responsibility triggers                        |
 
 ## Installation
 
@@ -138,17 +138,17 @@ The AI system prompt enforces several constraints:
 
 ## Mock Response Profiles
 
-| File | Q1 | Q7 | Profile |
-|------|----|----|---------|
-| mock_response.json | C (image/metaphor) | C (disconnected) | Symbolic, pattern-seeking |
-| mock_response_2.json | B (feeling) | E (overwhelmed) | Emotional, possibility-oriented |
-| mock_response_3.json | A (idea) | A (acting without understanding) | Conceptual, clarity-seeking |
-| mock_response_4.json | D (urge to act) | D (stagnant) | Action-oriented, momentum-driven |
-| mock_response_5.json | E (concern for others) | B (understand but can't act) | Relational, paralysis-prone |
-| mock_response_6.json | C (image/metaphor) | C (disconnected) | Minimal format, narrative-focused |
-| mock_response_7.json | A (idea) | A (acting without understanding) | Deliberately contradictory |
-| mock_response_8.json | E (concern for others) | C (disconnected) | Consensus Pathfinder archetype |
-| mock_response_9.json | B (feeling) | D (stagnant) | Random mixed profile |
+| File                 | Q1                     | Q7                               | Profile                           |
+| -------------------- | ---------------------- | -------------------------------- | --------------------------------- |
+| mock_response.json   | C (image/metaphor)     | C (disconnected)                 | Symbolic, pattern-seeking         |
+| mock_response_2.json | B (feeling)            | E (overwhelmed)                  | Emotional, possibility-oriented   |
+| mock_response_3.json | A (idea)               | A (acting without understanding) | Conceptual, clarity-seeking       |
+| mock_response_4.json | D (urge to act)        | D (stagnant)                     | Action-oriented, momentum-driven  |
+| mock_response_5.json | E (concern for others) | B (understand but can't act)     | Relational, paralysis-prone       |
+| mock_response_6.json | C (image/metaphor)     | C (disconnected)                 | Minimal format, narrative-focused |
+| mock_response_7.json | A (idea)               | A (acting without understanding) | Deliberately contradictory        |
+| mock_response_8.json | E (concern for others) | C (disconnected)                 | Consensus Pathfinder archetype    |
+| mock_response_9.json | B (feeling)            | D (stagnant)                     | Random mixed profile              |
 
 ## Dependencies
 

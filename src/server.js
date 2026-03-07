@@ -109,9 +109,12 @@ app.get("/api/results/:token", async (req, res) => {
         try {
             const sql = "SELECT html, image FROM results WHERE token = ? LIMIT 1";
             const res_query = await conn.query(sql, [token]);
-            rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
+            rows =
+                Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
         } finally {
-            try { await conn.end?.(); } catch (_) { }
+            try {
+                await conn.end?.();
+            } catch (_) {}
         }
 
         if (!rows || rows.length === 0) {
@@ -145,13 +148,21 @@ app.get("/api/results/:token/status", async (req, res) => {
         try {
             const sql = "SELECT raw_results, html, image FROM results WHERE token = ? LIMIT 1";
             const res_query = await conn.query(sql, [token]);
-            rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
+            rows =
+                Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
         } finally {
-            try { await conn.end?.(); } catch (_) { }
+            try {
+                await conn.end?.();
+            } catch (_) {}
         }
 
         if (!rows || rows.length === 0) {
-            return res.json({ ready: false, token, steps: { analysis: false, html: false, image: false }, completed: 0 });
+            return res.json({
+                ready: false,
+                token,
+                steps: { analysis: false, html: false, image: false },
+                completed: 0,
+            });
         }
 
         const row = rows[0];
@@ -184,7 +195,9 @@ app.get("/results/:token/image", async (req, res) => {
         const res_query = await conn.query(sql, [token]);
         rows = Array.isArray(res_query) && Array.isArray(res_query[0]) ? res_query[0] : res_query;
     } finally {
-        try { await conn.end?.(); } catch (_) { }
+        try {
+            await conn.end?.();
+        } catch (_) {}
     }
 
     if (!rows || rows.length === 0) {
@@ -205,10 +218,7 @@ app.get("/results/:token/image", async (req, res) => {
     const imageUrl = await uploadToSpaces(key, imageBuffer, "image/png");
 
     const newConn = await getDbConnection();
-    await newConn.query(
-        "UPDATE results SET image = ? WHERE token = ?",
-        [imageUrl, token]
-    );
+    await newConn.query("UPDATE results SET image = ? WHERE token = ?", [imageUrl, token]);
 
     await newConn.end?.();
     console.log("image regen complete:", token);
@@ -240,5 +250,7 @@ app.get("/{*splat}", async (req, res) => {
 });
 
 const port = process.env.PORT || 3000;
-const server = app.listen(port, '127.0.0.1', () => console.log(`Listening on http://localhost:${port}`));
-server.setTimeout(300000);  // 5 minutes
+const server = app.listen(port, "127.0.0.1", () =>
+    console.log(`Listening on http://localhost:${port}`),
+);
+server.setTimeout(300000); // 5 minutes

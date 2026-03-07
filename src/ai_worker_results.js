@@ -3,12 +3,12 @@
  *
  * This worker is spawned as a detached child process after a user submits the questionnaire.
  * It retrieves the raw submission from the database, generates structured JSON results
- * via OpenAI, stores them, and then spawns the next worker in the chain (ai_worker_html.js).
+ * via Anthropic, stores them, and then spawns the next worker in the chain (ai_worker_html.js).
  *
  * Usage: node ai_worker_results.js <token>
  */
 
-import { generateResultsOpenAI } from "./ai.js";
+import { generateResults } from "./ai.js";
 import { getDbConnection } from "./utils.js";
 import { spawn } from "child_process";
 
@@ -25,7 +25,8 @@ async function main() {
         const conn = await getDbConnection();
 
         // Fetch the raw submission payload from the incoming table by token
-        const sql = "SELECT result_raw FROM incoming WHERE token = ? ORDER BY received_at DESC LIMIT 1";
+        const sql =
+            "SELECT result_raw FROM incoming WHERE token = ? ORDER BY received_at DESC LIMIT 1";
         const res = await conn.query(sql, [token]);
         const rows = Array.isArray(res) && Array.isArray(res[0]) ? res[0] : res;
 
@@ -36,25 +37,25 @@ async function main() {
 
         // Parse the raw payload - handle both string and object formats
         const row = rows[0];
-        const raw = typeof row.result_raw === "string" ? row.result_raw : JSON.stringify(row.result_raw);
+        const raw =
+            typeof row.result_raw === "string" ? row.result_raw : JSON.stringify(row.result_raw);
         const payload = JSON.parse(raw);
 
         // Convert answers object to Map and generate structured results via OpenAI
         const qaPairs = new Map(Object.entries(payload.answers));
-        const raw_results = await generateResultsOpenAI(qaPairs);
+        const raw_results = await generateResults(qaPairs);
 
         // Store the raw results in the results table for the next worker
-        await conn.query(
-            "INSERT INTO results (token, raw_results) VALUES (?, ?)",
-            [token, JSON.stringify(raw_results)]
-        );
+        await conn.query("INSERT INTO results (token, raw_results) VALUES (?, ?)", [
+            token,
+            JSON.stringify(raw_results),
+        ]);
         await conn.end?.();
 
         console.log("ai_worker_results: wrote results to DB for", token);
 
         // Spawn the next worker in the chain to generate HTML
         spawnNextWorker(token);
-
     } catch (err) {
         console.error("ai_worker_results error:", err);
         process.exit(1);

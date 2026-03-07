@@ -13,8 +13,8 @@ function createS3Client() {
         region: "us-east-1", // Required by AWS SDK, but DO ignores it
         credentials: {
             accessKeyId: process.env.SPACES_KEY,
-            secretAccessKey: process.env.SPACES_SECRET
-        }
+            secretAccessKey: process.env.SPACES_SECRET,
+        },
     });
 }
 
@@ -34,7 +34,7 @@ async function uploadToSpaces(key, body, contentType) {
         Key: key,
         Body: body,
         ContentType: contentType,
-        ACL: "public-read"
+        ACL: "public-read",
     });
 
     try {
@@ -103,7 +103,7 @@ async function handleRawSubmission(request_body, token = null) {
     const connection = await getDbConnection();
     await connection.query(
         "INSERT INTO incoming (token, result_raw, received_at) VALUES (?, ?, NOW())",
-        [token, JSON.stringify(request_body)]
+        [token, JSON.stringify(request_body)],
     );
     await connection.end();
 
@@ -116,14 +116,25 @@ async function getDbConnection() {
         const mariadb = await import("mariadb");
         const conn = await mariadb.createConnection({
             host: process.env.MARIADB_HOST || process.env.MYSQL_HOST || undefined,
-            user: process.env.MARIADB_USER || process.env.MYSQL_USER || process.env.MARIADB_USER || undefined,
+            user:
+                process.env.MARIADB_USER ||
+                process.env.MYSQL_USER ||
+                process.env.MARIADB_USER ||
+                undefined,
             password: process.env.MARIADB_PASSWORD || process.env.MYSQL_PASSWORD || undefined,
             database: process.env.MARIADB_DATABASE || process.env.MYSQL_DATABASE || undefined,
-            port: process.env.MARIADB_PORT ? Number(process.env.MARIADB_PORT) : process.env.MYSQL_PORT ? Number(process.env.MYSQL_PORT) : undefined,
+            port: process.env.MARIADB_PORT
+                ? Number(process.env.MARIADB_PORT)
+                : process.env.MYSQL_PORT
+                  ? Number(process.env.MYSQL_PORT)
+                  : undefined,
         });
         return conn;
     } catch (err) {
-        console.warn("getDbConnection: 'mariadb' driver not available or connection failed, trying mysql2 -", err?.message);
+        console.warn(
+            "getDbConnection: 'mariadb' driver not available or connection failed, trying mysql2 -",
+            err?.message,
+        );
         try {
             const mysql = await import("mysql2/promise");
             const conn = await mysql.createConnection({
@@ -131,11 +142,18 @@ async function getDbConnection() {
                 user: process.env.MYSQL_USER || process.env.MARIADB_USER || undefined,
                 password: process.env.MYSQL_PASSWORD || process.env.MARIADB_PASSWORD || undefined,
                 database: process.env.MYSQL_DATABASE || process.env.MARIADB_DATABASE || undefined,
-                port: process.env.MYSQL_PORT ? Number(process.env.MYSQL_PORT) : process.env.MARIADB_PORT ? Number(process.env.MARIADB_PORT) : undefined,
+                port: process.env.MYSQL_PORT
+                    ? Number(process.env.MYSQL_PORT)
+                    : process.env.MARIADB_PORT
+                      ? Number(process.env.MARIADB_PORT)
+                      : undefined,
             });
             return conn;
         } catch (err2) {
-            console.warn("getDbConnection: mysql2 not available or connection failed, falling back to file storage -", err2?.message);
+            console.warn(
+                "getDbConnection: mysql2 not available or connection failed, falling back to file storage -",
+                err2?.message,
+            );
         }
     }
 

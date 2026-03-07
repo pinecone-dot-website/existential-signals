@@ -203,7 +203,7 @@
                 "You've ruled out better options"
             ]
         },
-                {
+        {
             "id": "oNnpyqSKvSkF",
             "title": "Q11. Rules and structures mostly feel like…",
             "choices": [
@@ -304,7 +304,7 @@
                 "That I achieved something meaningful"
             ]
         },
-                {
+        {
             "id": "Vt6rWe1yMa4G",
             "title": "Q16. You're most drawn to art or stories that…",
             "choices": [
@@ -441,13 +441,7 @@
         {
             "id": "Dn9zSu5pYd6O",
             "title": "Q24. When I imagine being more involved in my community, the first thing I feel is…",
-            "choices": [
-                "Curiosity",
-                "Obligation",
-                "Skepticism",
-                "Warmth",
-                "Overwhelm"
-            ]
+            "choices": ["Curiosity", "Obligation", "Skepticism", "Warmth", "Overwhelm"]
         },
         {
             "id": "Fp2wTv8qZe7P",
@@ -561,7 +555,7 @@
                 }
             ]
         },
-                        {
+        {
             "id": "Mw7dAc4xGl8W",
             "title": "Q31. If I acted fully on my values for a week, the biggest change would be…",
             "choices": [

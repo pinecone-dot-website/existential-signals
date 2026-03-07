@@ -17,13 +17,15 @@ async function generateHeaderImage() {
     const response = await openai.responses.create({
         model: "gpt-5",
         input: promptHeader,
-        tools: [{
-            type: "image_generation",
-            size: "1536x1024",  // landscape
-            output_format: "webp",
-            quality: "medium",
-            background: "opaque"
-        }],
+        tools: [
+            {
+                type: "image_generation",
+                size: "1536x1024", // landscape
+                output_format: "webp",
+                quality: "medium",
+                background: "opaque",
+            },
+        ],
     });
 
     const imageData = response.output

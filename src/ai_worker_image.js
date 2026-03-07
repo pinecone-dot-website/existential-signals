@@ -36,7 +36,10 @@ async function main() {
 
         // Generate the illustration using the summary from raw_results
         const row = rows[0];
-        const rawResults = JSON.parse(row.raw_results);
+        const rawResults =
+            typeof row.raw_results === "string"
+                ? JSON.parse(row.raw_results)
+                : row.raw_results;
         const summary = `${rawResults.archetype_name}: ${rawResults.archetype_description}`;
         const base64Image = await generateImageOpenAI(summary);
 
@@ -51,14 +54,10 @@ async function main() {
         const imageUrl = await uploadToSpaces(key, imageBuffer, "image/png");
 
         // Update the results table with the image URL
-        await conn.query(
-            "UPDATE results SET image = ? WHERE token = ?",
-            [imageUrl, token]
-        );
+        await conn.query("UPDATE results SET image = ? WHERE token = ?", [imageUrl, token]);
         await conn.end?.();
 
         console.log("ai_worker_image: uploaded image and saved URL for", token);
-
     } catch (err) {
         console.error("ai_worker_image error:", err);
         process.exit(1);

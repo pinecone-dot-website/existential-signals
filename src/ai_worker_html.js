@@ -3,12 +3,12 @@
  *
  * This worker is spawned by ai_worker_results.js after structured results are stored.
  * It retrieves the raw_results JSON from the database, generates semantic HTML
- * via OpenAI, stores it, and then spawns the next worker in the chain (ai_worker_image.js).
+ * via Anthropic, stores it, and then spawns the next worker in the chain (ai_worker_image.js).
  *
  * Usage: node ai_worker_html.js <token>
  */
 
-import { generateHTMLOpenAI } from "./ai.js";
+import { generateHTML } from "./ai.js";
 import { getDbConnection } from "./utils.js";
 import { spawn } from "child_process";
 
@@ -36,20 +36,16 @@ async function main() {
 
         // Generate HTML from the structured results via OpenAI
         const row = rows[0];
-        const html = await generateHTMLOpenAI(row.raw_results);
+        const html = await generateHTML(row.raw_results);
 
         // Update the results table with the generated HTML
-        await conn.query(
-            "UPDATE results SET html = ? WHERE token = ? LIMIT 1",
-            [html, token]
-        );
+        await conn.query("UPDATE results SET html = ? WHERE token = ? LIMIT 1", [html, token]);
         await conn.end?.();
 
         console.log("ai_worker_html: wrote HTML to DB for", token);
 
         // Spawn the next worker in the chain to generate the image
         spawnNextWorker(token);
-
     } catch (err) {
         console.error("ai_worker_html error:", err);
         process.exit(1);
