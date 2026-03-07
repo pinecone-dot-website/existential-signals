@@ -125,17 +125,20 @@ existential-webhook/
 ## Dependencies
 
 **Backend (TypeScript):**
+
 - `typescript` - TypeScript compiler
 - `tsx` - Run TypeScript directly (dev & worker spawning)
 - `@types/express` - Express type definitions
 
 **Runtime:**
+
 - `express` - Web server
 - `mariadb` - Database driver
 - `@aws-sdk/client-s3` - DigitalOcean Spaces uploads
 - Pollinations.ai - All AI generation via REST API (text + images, no SDK needed)
 
 **Frontend:**
+
 - `react` / `react-dom` - Frontend UI
 - `vite` - Frontend build tool
 

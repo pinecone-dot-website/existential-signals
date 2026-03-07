@@ -6,19 +6,19 @@
  * Database connection interface compatible with both MariaDB and MySQL drivers.
  */
 export interface DbConnection {
-  query(sql: string, params?: unknown[]): Promise<unknown>;
-  end?(): Promise<void>;
+    query(_sql: string, _params?: unknown[]): Promise<unknown>;
+    end?(): Promise<void>;
 }
 
 /**
  * Raw result row from the database (results table).
  */
 export interface ResultRow {
-  token: string;
-  raw_results: string | Record<string, unknown>;
-  html: string | null;
-  image: string | null;
-  imageprompt?: string | null;
+    token: string;
+    raw_results: string | Record<string, unknown>;
+    html: string | null;
+    image: string | null;
+    imageprompt?: string | null;
 }
 
 /**
@@ -26,38 +26,38 @@ export interface ResultRow {
  * All fields are strictly validated via tool use schema in generateResults().
  */
 export interface ExistentialResults {
-  archetype_name: string;
-  archetype_description: string;
-  summary: string;
-  reflection: string;
-  alignment_signals: string[];
-  misalignment_signals: string[];
-  alignment_moves: string[];
-  prompts: string[];
-  alt_archetypes: string[];
-  evidence: string;
-  reading_list: string[];
+    archetype_name: string;
+    archetype_description: string;
+    summary: string;
+    reflection: string;
+    alignment_signals: string[];
+    misalignment_signals: string[];
+    alignment_moves: string[];
+    prompts: string[];
+    alt_archetypes: string[];
+    evidence: string;
+    reading_list: string[];
 }
 
 /**
  * Image generation result including base64 and compacted prompt.
  */
 export interface ImageResult {
-  base64: string;
-  prompt: string;
+    base64: string;
+    prompt: string;
 }
 
 /**
  * Shape of the incoming submission payload stored in the database.
  */
 export interface SubmissionPayload {
-  submitted_at: string;
-  answers: Record<string, string>;
+    submitted_at: string;
+    answers: Record<string, string>;
 }
 
 /**
  * API request body for /api/submit endpoint.
  */
 export interface SubmitBody {
-  answers: Record<string, number>;
+    answers: Record<string, number>;
 }

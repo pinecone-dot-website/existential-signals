@@ -114,7 +114,7 @@ app.get("/api/results/:token", async (req, res) => {
         } finally {
             try {
                 await conn.end?.();
-            } catch (_) {}
+            } catch (_err) {}
         }
 
         if (!rows || rows.length === 0) {
@@ -153,7 +153,7 @@ app.get("/api/results/:token/status", async (req, res) => {
         } finally {
             try {
                 await conn.end?.();
-            } catch (_) {}
+            } catch (_err) {}
         }
 
         if (!rows || rows.length === 0) {
@@ -197,7 +197,7 @@ app.get("/results/:token/image", async (req, res) => {
     } finally {
         try {
             await conn.end?.();
-        } catch (_) {}
+        } catch (_err) {}
     }
 
     if (!rows || rows.length === 0) {
