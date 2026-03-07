@@ -12,6 +12,7 @@ Style guidelines:
 - Use headings to separate sections clearly.
 - Feel free to tailor the tone to be engaging and friendly based on the personality you infer of the user.
 - Add short segues between sections. Segues should be one sentence, no more. They should orient the reader — "here's what's coming and why" — not summarize what just happened. Think of them as section subtitles that happen to be in paragraph form.
+- Rename section headings to be conversational rather than technical. For example: "Where You Seem Aligned" instead of "Alignment Signals," "Where Things Feel Out of Sync" instead of "Misalignment Signals," "Things Worth Trying" instead of "Alignment Moves," "Questions to Sit With" instead of "Prompts."
 
 Section flow — the HTML should tell a story in this order:
 1. Archetype (here's what we see)
