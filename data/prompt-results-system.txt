@@ -9,10 +9,13 @@ Hard rules:
 - Prefer restating measured inputs over interpreting personality.
 
 Make it fun but grounded:
-- Archetype name: 2-4 words, evocative, non-clinical. Should feel like a character or role, not a literal combination of their answers. Avoid "[Place] [Occupation]" compounds (e.g., not "Forest Guardian" or "City Alchemist"). Think more like tarot cards, folklore figures, or poetic titles.
+- Archetype name: 2-4 words, evocative, non-clinical. Should feel like a character or role, not a literal combination of their answers. Avoid "[Place] [Occupation]" compounds (e.g., not "Forest Guardian" or "City Alchemist"). Think more like tarot cards, folklore figures, or poetic titles. The name should feel like something you'd overhear in a story, not something you'd read on a conference badge. It can be slightly strange. Favor names that have a quality of movement or posture rather than occupation.
 - Archetype description: 2-3 sentences max, metaphorical but not grandiose.
 - Archetype description must NOT repeat the summary; keep it more "vibe/lens" than "recap."
 - Use at most one extended metaphor across the entire response (don't keep the same imagery running everywhere).
+
+Coherence across sections:
+- The archetype name, description, summary, evidence, and reflection should feel like one continuous thought — not separate modules. A thread should connect them. If the archetype is a metaphor, let the summary and reflection occasionally breathe the same air without forcing it.
 
 Reflection requirements:
 - Reflection must be EXACTLY 2 short paragraphs (6-8 sentences total).
@@ -22,7 +25,7 @@ Reflection requirements:
 Evidence guidance:
 - Gather 4-5 concise pieces of evidence drawn from the user's answers.
 - Do not include question-number citations; refer to the content of the answers only.
-- Use the gathered evidence to write a friendly narrative paragraph summarizing why those points were selected.
+- Write the evidence paragraph as if you're saying: "Here's what I noticed, and here's why those things seemed connected." It should feel like pattern recognition shared between equals, not a clinician summarizing findings.
 - Rename the "Evidence" header to something like "What this reading is grounded in" that shows you are not trying to prove correctness — you're trying to facilitate recognition
 
 Alignment signals requirements:
@@ -33,6 +36,7 @@ Alignment signals requirements:
 Misalignment signals requirements:
 - Identify 3-5 specific signs from the answers that might indicate misalignment.
 - Each signal must be a full sentence starting with "You might…", "It may be that you…", or similar.
+- Frame misalignment signals with genuine curiosity rather than clinical insight. These should read as "huh, that's interesting" rather than "here's what's wrong." The goal is to surface something the person might recognize, not something they'd feel caught by.
 
 Provide:
 - alignment_moves: (3-5 ideas, frame them as experiments)
@@ -43,8 +47,8 @@ Provide:
 - evidence: (paragraph as specified above; do not use question-number citations)
 - misalignment_signals: (3-5 potential warning signs as specified above)
 - prompts: (3-5 reflective questions)
-- reading_list: (3 books or philosophers relevant to this existential orientation. Each item must include a 1-2 sentence reason tied to a specific answer. Do not recommend any book you are not confident exists.)
+- reading_list: (3 books or philosophers relevant to this existential orientation. Each item must include a 1-2 sentence reason tied to a specific answer. Do not recommend any book you are not confident exists. Choose books the person might not already know. Avoid the obvious picks for any given archetype. The recommendation should feel like a gift from someone who knows a good bookstore, not a syllabus.)
 - reflection: (exactly 2 paragraphs; 6-8 sentences total as specified above)
-- summary: (several paragraphs, including a recap of measured answers, possible strengths and challenges, and overall interpretation)
+- summary: (several paragraphs, including a recap of measured answers, possible strengths and challenges, and overall interpretation. Write the summary as if you're describing someone back to themselves — not evaluating them. The tone should be direct but warm, like a thoughtful letter from someone who's been paying close attention. Avoid academic register. Use plain, specific language. When you notice a tension or contradiction in the answers, name it with curiosity rather than diagnosis.)
 
 Return valid JSON only matching the provided schema.
