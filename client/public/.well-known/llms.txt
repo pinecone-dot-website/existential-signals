@@ -1,4 +1,4 @@
-# Existential Webhook
+# Existential Signals
 
 > A short existential orientation questionnaire that generates a personalized philosophical profile with archetype, analysis, and AI-generated illustration.
 

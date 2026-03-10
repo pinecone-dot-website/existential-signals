@@ -1,6 +1,8 @@
-# Existential Webhook
+# Existential Signals
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images).
+> Live at **[signals.pinecone.website](https://signals.pinecone.website)**
+
+A Node.js service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images).
 
 ## Overview
 
@@ -24,17 +26,17 @@ React Questionnaire → Express API → Pollinations (Claude) Analysis → Polli
 2. React app POSTs answers to `/api/submit`
 3. Server stores the submission, returns a token, and spawns a worker chain
 4. User is navigated to `/results/:token` (bookmarkable) and polls for progress
-5. **Worker chain** (each spawns the next as a detached process):
-    - `ai_worker_results.js` → generates structured JSON analysis via Pollinations (Claude Sonnet 4.6)
-    - `ai_worker_html.js` → generates semantic HTML via Pollinations (Claude Sonnet 4.6)
-    - `ai_worker_image.js` → generates folk-art illustration via Pollinations.ai, uploads to Spaces CDN
+5. **Worker chain** (each spawns the next as a detached process via `npx tsx`):
+    - `ai_worker_results.ts` → generates structured JSON analysis via Pollinations (Claude Sonnet 4.6)
+    - `ai_worker_html.ts` → generates semantic HTML via Pollinations (Claude Sonnet 4.6)
+    - `ai_worker_image.ts` → generates folk-art illustration via Pollinations.ai, uploads to Spaces CDN
 6. Results page displays the HTML and illustration once all steps complete
 
 ## Installation
 
 ```bash
 git clone <repo-url>
-cd existential-webhook
+cd existential-signals
 yarn install
 ```
 
@@ -62,17 +64,18 @@ SPACES_SECRET=
 **Development (two terminals):**
 
 ```bash
-export $(cat .env | xargs) && nodemon src/server.js   # Terminal 1: Express API on port 3000
+export $(cat .env | xargs) && yarn start:dev         # Terminal 1: TypeScript Express API on port 3000
 yarn dev                                               # Terminal 2: Vite dev server on port 5173
 ```
 
-Open <http://localhost:5173> for development.
+Open <http://localhost:5173> for development. Backend TypeScript compiles and runs directly via `tsx`.
 
 **Production:**
 
 ```bash
-yarn build    # Build React app to dist/
-yarn start    # Start Express server (serves API + built React app)
+yarn build:server    # Compile TypeScript backend to dist-server/
+yarn build           # Build React app to dist/
+yarn start           # Start Express server from compiled JavaScript (dist-server/)
 ```
 
 **Lint & Format:**
@@ -85,15 +88,18 @@ yarn format   # Prettier
 ## Project Structure
 
 ```text
-existential-webhook/
-├── src/
-│   ├── server.js              # Express server with API routes and SPA fallback
-│   ├── ai.js                  # Pollinations.ai integration (text + images)
-│   ├── ai_worker_results.js   # Step 1: Structured JSON results
-│   ├── ai_worker_html.js      # Step 2: Semantic HTML
-│   ├── ai_worker_image.js     # Step 3: Folk-art illustration
-│   └── utils.js               # DB connection, file storage, Spaces upload
-├── client/src/
+existential-signals/
+├── src/                         # TypeScript backend
+│   ├── server.ts              # Express server with API routes and SPA fallback
+│   ├── ai.ts                  # Pollinations.ai integration (text + images)
+│   ├── ai_worker_results.ts   # Step 1: Structured JSON results
+│   ├── ai_worker_html.ts      # Step 2: Semantic HTML
+│   ├── ai_worker_image.ts     # Step 3: Folk-art illustration
+│   ├── utils.ts               # DB connection, file storage, Spaces upload
+│   ├── types.ts               # Shared TypeScript interfaces
+│   └── *.js                   # Utility scripts (not compiled)
+├── dist-server/                 # Compiled TypeScript output (production)
+├── client/src/                  # React frontend
 │   ├── App.jsx                # Root component with page routing
 │   ├── pages/                 # Welcome, Questionnaire, Results
 │   ├── components/            # Question, ChoiceButton, ProgressBar
@@ -102,6 +108,7 @@ existential-webhook/
 │   ├── questions.json         # Question definitions with branching
 │   ├── prompt-*.txt           # AI prompt templates
 │   └── incoming.jsonl         # File-based storage fallback
+├── tsconfig.server.json         # TypeScript backend configuration
 ├── CLAUDE.md
 └── README.md
 ```
@@ -119,10 +126,21 @@ existential-webhook/
 
 ## Dependencies
 
-- Pollinations.ai - All AI generation via REST API (text + images, no SDK needed)
+**Backend (TypeScript):**
+
+- `typescript` - TypeScript compiler
+- `tsx` - Run TypeScript directly (dev & worker spawning)
+- `@types/express` - Express type definitions
+
+**Runtime:**
+
 - `express` - Web server
 - `mariadb` - Database driver
 - `@aws-sdk/client-s3` - DigitalOcean Spaces uploads
+- Pollinations.ai - All AI generation via REST API (text + images, no SDK needed)
+
+**Frontend:**
+
 - `react` / `react-dom` - Frontend UI
 - `vite` - Frontend build tool
 
