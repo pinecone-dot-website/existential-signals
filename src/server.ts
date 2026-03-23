@@ -14,6 +14,10 @@ const app = express();
 // JSON body parsing
 app.use(express.json({ limit: "2mb" }));
 
+// Serve .well-known directory (llms.txt, etc.)
+const wellKnownPath = path.join(__dirname, "..", ".well-known");
+app.use("/.well-known", express.static(wellKnownPath, { dotfiles: "allow" }));
+
 // In production, serve the built React app from dist
 const distPath = path.join(__dirname, "..", "dist");
 app.use(express.static(distPath));
@@ -103,8 +107,11 @@ app.post("/api/submit", async (req: Request<{}, {}, SubmitBody>, res: Response) 
 
         // Spawn AI worker in detached process
         try {
+            const isProd = process.env.NODE_ENV === "production";
             const wpth = workerPath("./ai_worker_results.ts");
-            const child = spawn("npx", ["tsx", wpth, token], {
+            const cmd = isProd ? process.execPath : "npx";
+            const args = isProd ? [wpth, token] : ["tsx", wpth, token];
+            const child = spawn(cmd, args, {
                 detached: true,
                 stdio: "inherit",
             });

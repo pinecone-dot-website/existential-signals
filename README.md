@@ -34,7 +34,7 @@ React Questionnaire → Express API → Pollinations (Claude) Analysis → Polli
 
 ```bash
 git clone <repo-url>
-cd existential-webhook
+cd existential-signals
 yarn install
 ```
 

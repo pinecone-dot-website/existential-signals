@@ -1,0 +1,196 @@
+# Existential Signals — AI Integration Guide
+
+> Complete guide for AI agents to administer the existential questionnaire and retrieve results.
+
+## Overview
+
+Existential Signals is a philosophical questionnaire that produces a personalized archetype-based analysis. An AI agent can fetch the questions, walk a user through them conversationally, submit the answers, and present the results — all via a simple REST API.
+
+## Step 1: Fetch Questions
+
+```
+GET /api/questions
+```
+
+Returns a JSON object with a `fields` array. Each field has:
+
+- `id` — unique question identifier
+- `title` — the question text to present
+- `choices` — array of 5 answer options (indexed 0–4)
+- `variants` (optional) — array of 5 follow-up questions, one per choice
+
+### Branching logic
+
+When a question has a `variants` array, after the user picks choice index N, present `variants[N]` as a follow-up before moving to the next main question. Questions without `variants` proceed linearly.
+
+### Example response (abbreviated)
+
+```json
+{
+  "form_id": "EWLk35k0",
+  "fields": [
+    {
+      "id": "P64u05X9jhYR",
+      "title": "Q1. When something feels important or meaningful to you, what tends to show up first?",
+      "choices": [
+        "An idea or insight",
+        "A feeling or emotional shift",
+        "A sense of something larger than yourself",
+        "An urge to act or do something",
+        "A pull toward others or your community"
+      ],
+      "variants": [
+        {
+          "id": "aAu6Fu6IgauY",
+          "title": "Q2A. Understanding what's happening usually helps you feel…",
+          "choices": ["More steady", "More motivated to act", "Calmer", "More curious but not resolved", "More aware of complexity"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Step 2: Collect Answers
+
+Present each question conversationally. Record the user's choice as the **zero-based index** into the `choices` array, keyed by the question's `id`.
+
+For branching: if a question has `variants` and the user picks index 2, also present `variants[2]` and record that answer under the variant's `id`.
+
+Every user answers the same number of questions. Fetch `/api/questions` to determine the current count.
+
+### Building the answers object
+
+```json
+{
+  "P64u05X9jhYR": 0,
+  "aAu6Fu6IgauY": 3,
+  "sKnd5cIsBCm9": 1
+}
+```
+
+Keys are question `id` strings. Values are integer choice indices (0–4).
+
+## Step 3: Submit Answers
+
+```
+POST /api/submit
+Content-Type: application/json
+
+{
+  "answers": {
+    "P64u05X9jhYR": 0,
+    "aAu6Fu6IgauY": 3,
+    "sKnd5cIsBCm9": 1,
+    ...
+  }
+}
+```
+
+### Response
+
+```json
+{
+  "ok": true,
+  "token": "react_1710000000000_abc1234"
+}
+```
+
+Save the `token` — you need it for everything that follows.
+
+## Step 4: Poll for Results
+
+Results are generated asynchronously in three stages: analysis, HTML rendering, and image generation. Poll until all three are complete.
+
+```
+GET /api/results/{token}/status
+```
+
+### Response
+
+```json
+{
+  "ready": false,
+  "token": "react_1710000000000_abc1234",
+  "steps": {
+    "analysis": true,
+    "html": false,
+    "image": false
+  },
+  "completed": 1
+}
+```
+
+- `ready` — `true` when all 3 steps are complete
+- `steps.analysis` — structured JSON results generated
+- `steps.html` — HTML rendering complete
+- `steps.image` — illustration generated and uploaded
+- `completed` — count of finished steps (0–3)
+
+Poll every 3–5 seconds. Results typically complete in 30–60 seconds.
+
+## Step 5: Retrieve Results
+
+Once `ready` is `true`:
+
+```
+GET /api/results/{token}
+```
+
+### Response
+
+```json
+{
+  "token": "react_1710000000000_abc1234",
+  "html": "<div class=\"existential-results\">...</div>",
+  "image": "https://cdn.example.com/existential/react_1710000000000_abc1234.png"
+}
+```
+
+- `html` — a self-contained HTML fragment with the full philosophical analysis, styled and ready to render
+- `image` — URL to a custom folk-art illustration inspired by the user's archetype
+
+### What the analysis includes
+
+The HTML contains a structured philosophical reading:
+
+- **Archetype** — a metaphorical name and description (e.g., folklore/tarot-inspired, not clinical)
+- **Summary** — concise overview of the user's existential orientation
+- **Reflection** — two paragraphs exploring patterns in their answers
+- **Alignment signals** — 3–5 signs of existing alignment with their values
+- **Misalignment signals** — 3–5 potential friction points
+- **Alignment moves** — 3–5 experimental suggestions
+- **Reflective prompts** — 3–5 questions for further contemplation
+- **Alternative archetypes** — 2 other lenses that might resonate
+- **Evidence** — narrative grounded in their specific answers
+- **Reading list** — 3 books/philosophers tied to their answers
+
+## Presenting Results to Users
+
+You can:
+
+1. **Render the HTML** directly if you have a web context
+2. **Summarize the analysis** conversationally — the HTML is semantic and parseable
+3. **Show the image** — the illustration URL is a permanent CDN link
+4. **Share the results page** — `https://signals.pinecone.website/results/{token}` is a permanent, bookmarkable URL that renders the full experience
+
+## Important Constraints
+
+- **Not a personality test.** Results are philosophical explorations, not diagnoses.
+- **No inference beyond the data.** The system does not infer trauma, attachment style, or clinical conditions.
+- **Archetypes are lenses, not labels.** Present them as invitations to reflect, not definitive identities.
+- **Speculation is labeled.** Phrases like "you may notice…" or "it might feel like…" indicate hypothesis, not assertion.
+
+## Error Handling
+
+| Status | Meaning |
+|--------|---------|
+| 400 | Invalid answers format (missing or wrong type) |
+| 404 | Token not found (bad token or results not yet created) |
+| 500 | Server error |
+
+A 404 on `/api/results/{token}` before the status endpoint shows `analysis: true` is normal — the results row hasn't been created yet. Use the status endpoint to know when to fetch.
+
+## Rate Limiting
+
+There is no enforced rate limit, but please be respectful. Each submission triggers multiple AI generation steps that take 30–60 seconds. Do not submit more than a few requests per minute.

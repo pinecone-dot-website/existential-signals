@@ -1,0 +1,25 @@
+# Existential Signals
+
+> An existential questionnaire that generates personalized philosophical analysis. Answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with a custom illustration.
+
+This tool can be used by AI agents to explore a user's relationship with meaning, uncertainty, and identity. The questionnaire is designed around existential philosophy — not personality typing or clinical assessment.
+
+## How it works
+
+1. Fetch the questionnaire from the API
+2. Present questions to the user (or answer on their behalf if instructed)
+3. Submit answers and receive a token
+4. Poll until results are ready
+5. Retrieve a personalized philosophical analysis with HTML rendering and illustration
+
+## API
+
+- [Full integration guide](/.well-known/llms-full.txt): Complete API reference with request/response examples
+- [Questions endpoint](/api/questions): GET — returns the full questionnaire as JSON
+
+## Important notes
+
+- Results are exploratory lenses, not diagnoses or personality labels
+- The analysis avoids psychological inference beyond what the answers directly support
+- Each result includes an archetype, reflection, alignment signals, reading list, and custom illustration
+- Results are generated asynchronously and take 30-60 seconds to complete

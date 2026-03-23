@@ -73,8 +73,12 @@ async function main() {
  */
 function spawnNextWorker(token: string) {
     try {
-        const wpth = path.join(__dirname, "ai_worker_html.ts");
-        const child = spawn("npx", ["tsx", wpth, token], {
+        const isProd = process.env.NODE_ENV === "production";
+        const ext = isProd ? ".js" : ".ts";
+        const wpth = path.join(__dirname, `ai_worker_html${ext}`);
+        const cmd = isProd ? process.execPath : "npx";
+        const args = isProd ? [wpth, token] : ["tsx", wpth, token];
+        const child = spawn(cmd, args, {
             detached: true,
             stdio: "inherit",
         });
