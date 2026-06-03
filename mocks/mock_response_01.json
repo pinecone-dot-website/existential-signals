@@ -1,0 +1,825 @@
+{
+    "event_id": "01KEB1EN8NRASADTVY8MQZXP44",
+    "event_type": "form_response",
+    "form_response": {
+        "form_id": "EWLk35k0",
+        "token": "1_symbolic_pattern_seeker",
+        "response_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=1_symbolic_pattern_seeker#responses",
+        "landed_at": "2026-01-07T01:32:39Z",
+        "submitted_at": "2026-01-07T01:34:30Z",
+        "definition": {
+            "id": "EWLk35k0",
+            "title": "Philosophy",
+            "fields": [
+                {
+                    "id": "P64u05X9jhYR",
+                    "ref": "0ec0c0c8-601b-419b-8038-4e2471eaa7d9",
+                    "type": "multiple_choice",
+                    "title": "Q1. When something feels important or meaningful to you, what tends to show up first?",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "O9CDDyMYUvus",
+                            "ref": "c21159c2-1b31-4692-b33d-d04088834dd8",
+                            "label": "An idea or insight"
+                        },
+                        {
+                            "id": "aqXLKk3j4d3j",
+                            "ref": "115eef7c-3716-46a1-83ff-f4695720b0f9",
+                            "label": "A feeling or emotional shift"
+                        },
+                        {
+                            "id": "Os0MQkxgfqk2",
+                            "ref": "7f9fd0d9-2e4a-4fc1-9f6d-4a7073175fa0",
+                            "label": "An image, metaphor, or story"
+                        },
+                        {
+                            "id": "cjyAR1RyeeBG",
+                            "ref": "96d6dcfb-9d87-41af-88da-9517f9404206",
+                            "label": "An urge to act or do something"
+                        },
+                        {
+                            "id": "fJXQoWltRXLS",
+                            "ref": "2c8e84ba-6f92-41ba-a672-09408fd7edd2",
+                            "label": "A concern for another person"
+                        }
+                    ]
+                },
+                {
+                    "id": "p58cZgTPTE04",
+                    "ref": "7ce83baa-ae7a-4203-93d7-5133c8e28ad7",
+                    "type": "multiple_choice",
+                    "title": "Q2C. Meaning tends to take shape for you through…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "rAjOh9ADdRB6",
+                            "ref": "ffd277c5-6b62-41e7-a4a3-ec346933fd16",
+                            "label": "Patterns over time"
+                        },
+                        {
+                            "id": "AKJ2DyN5d4nH",
+                            "ref": "e946c37c-c11b-4b13-99c4-130f542f0155",
+                            "label": "Symbols or metaphors"
+                        },
+                        {
+                            "id": "9wKWDxcUy25Z",
+                            "ref": "4016ffc9-dd3d-4ce7-b263-6856b7179bbd",
+                            "label": "Narratives or stories"
+                        },
+                        {
+                            "id": "1XwGx4qEJIyj",
+                            "ref": "11393d32-49a4-43b0-936c-aecafbf7ffd1",
+                            "label": "Aesthetic or emotional resonance"
+                        },
+                        {
+                            "id": "f7rhl9gIYHWz",
+                            "ref": "a5e29bfb-b925-47c0-a048-9dd709bbad26",
+                            "label": "Contradictions that slowly cohere"
+                        }
+                    ]
+                },
+                {
+                    "id": "sKnd5cIsBCm9",
+                    "ref": "af003dde-d4d0-44b3-8d4f-ff294d3f401b",
+                    "type": "multiple_choice",
+                    "title": "Q3. When something in life doesn’t resolve cleanly, you tend to…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "QQLZvws5JWS0",
+                            "ref": "dd661342-c5e0-4c2a-927f-09637c1d6ec2",
+                            "label": "Push toward clarity"
+                        },
+                        {
+                            "id": "7rg8x6SbsbS6",
+                            "ref": "9844edb3-bff4-422e-8451-db3576b15afd",
+                            "label": "Sit with it and see what emerges"
+                        },
+                        {
+                            "id": "SkKVMmQiI3j3",
+                            "ref": "ee1d76ac-0a7d-44ac-81d7-aca49d48e764",
+                            "label": "Reframe it conceptually"
+                        },
+                        {
+                            "id": "0g2CaVc8mhz0",
+                            "ref": "1d2d44af-efbf-41f8-a63a-90e9aee2de66",
+                            "label": "Act and adjust later"
+                        },
+                        {
+                            "id": "ogjypFpvnk3t",
+                            "ref": "c66c8539-fa4f-4edc-9ee5-cd7bf4d956af",
+                            "label": "Focus on how it affects people"
+                        }
+                    ]
+                },
+                {
+                    "id": "xXmCUTpSva2x",
+                    "ref": "e3c0bf9e-9b23-4d36-b68a-8e4d461d88ba",
+                    "type": "multiple_choice",
+                    "title": "Q4. Two conflicting ideas can both feel true to me.",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "ZSUl9NPoMvoV",
+                            "ref": "58cbde70-4e02-4702-8889-cc9d6f195f74",
+                            "label": "Strongly agree"
+                        },
+                        {
+                            "id": "rK1PilFqsE40",
+                            "ref": "e0147662-0187-4bf1-ac8e-e63f4ca7dd34",
+                            "label": "Somewhat agree"
+                        },
+                        {
+                            "id": "CE3nzC4JM7jm",
+                            "ref": "403b2596-1b29-43b6-974f-0913763dcf95",
+                            "label": "Neutral"
+                        },
+                        {
+                            "id": "PTCqDXtGj904",
+                            "ref": "d4a719fb-f6d9-48a1-b40e-d614252635db",
+                            "label": "Somewhat disagree"
+                        },
+                        {
+                            "id": "olGqQ64iSff6",
+                            "ref": "b5091eb6-d829-4bd0-8a8a-06639d1e4b95",
+                            "label": "Strongly disagree"
+                        }
+                    ]
+                },
+                {
+                    "id": "npQOhJjeqpGY",
+                    "ref": "cc66d7cb-536d-40b2-a673-b66cf0883df8",
+                    "type": "multiple_choice",
+                    "title": "Q5. If I don’t express an emotion outwardly, it usually means…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "JyurDBrzfCvV",
+                            "ref": "a43a094d-8340-4c4a-b05b-deb8a43b0687",
+                            "label": "I’m not feeling it"
+                        },
+                        {
+                            "id": "oONXx2U1Cktt",
+                            "ref": "b0f2cb0b-cf1d-4680-8bc5-5797ea230c56",
+                            "label": "I’m processing it internally"
+                        },
+                        {
+                            "id": "TRfwYhLpf2dV",
+                            "ref": "f64f5e63-aef7-4d08-b7ba-5b74948a3bc3",
+                            "label": "I’m waiting for clarity"
+                        },
+                        {
+                            "id": "TdxoRejIdZMM",
+                            "ref": "adf02c04-819b-423f-97ab-808df470c644",
+                            "label": "I don’t trust it yet"
+                        },
+                        {
+                            "id": "rCvtZru7BdMn",
+                            "ref": "3a3164b5-63ad-41c9-97fb-6defd0974e84",
+                            "label": "It doesn’t feel relevant"
+                        }
+                    ]
+                },
+                {
+                    "id": "zMMfIymHL9Ef",
+                    "ref": "7bd068ac-e9dd-43c9-9736-49b403fba4ae",
+                    "type": "multiple_choice",
+                    "title": "Q6. I feel most aligned when I am…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "U68B5JbNxz5M",
+                            "ref": "1698c0ef-26c4-4fa3-9fe3-f91f69f4e8ef",
+                            "label": "Understanding something deeply"
+                        },
+                        {
+                            "id": "VHpTMLf2I0Ve",
+                            "ref": "2b0bb03d-1e1d-4d9d-ba0b-28a062895097",
+                            "label": "Creating or building something"
+                        },
+                        {
+                            "id": "yfUYzeecVkFa",
+                            "ref": "c004bb93-eb0f-402c-a9fa-74066903b086",
+                            "label": "Supporting or caring for others"
+                        },
+                        {
+                            "id": "SF1dMs4I3mV4",
+                            "ref": "b1ffa98a-650b-4c8c-9905-1dac924b8538",
+                            "label": "Exploring possibilities"
+                        },
+                        {
+                            "id": "LXBwgLibSlXH",
+                            "ref": "6fa18b63-a9a9-4d36-986e-c6f4f1bd24a6",
+                            "label": "Maintaining stability"
+                        }
+                    ]
+                },
+                {
+                    "id": "ht7n0Ajq7PUj",
+                    "ref": "08bb3c76-5f8b-41d1-afc8-66f9560d8395",
+                    "type": "multiple_choice",
+                    "title": "Q7. When you feel “off” or restless, it’s most often because…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "pU0c0w5mIh6c",
+                            "ref": "3ee9763a-e42d-407f-a31d-388a15d1f68f",
+                            "label": "I’m acting without understanding"
+                        },
+                        {
+                            "id": "myy4JQcBy8Yl",
+                            "ref": "3a0b56c6-f286-4b69-942e-603240de0320",
+                            "label": "I understand, but can’t act"
+                        },
+                        {
+                            "id": "OMlD1InoC4zx",
+                            "ref": "e89ff541-2a27-43d5-95eb-37c9442909ed",
+                            "label": "I’m disconnected from people"
+                        },
+                        {
+                            "id": "8yRQ3fthhIZc",
+                            "ref": "c9c5a8ef-2441-451d-8f90-52536210da9e",
+                            "label": "Things feel stagnant or closed"
+                        },
+                        {
+                            "id": "ExQBbbheq0GX",
+                            "ref": "a8914acd-c66a-4424-9ff5-94d3cf7c6994",
+                            "label": "I’m overwhelmed by too many possibilities"
+                        }
+                    ]
+                },
+                {
+                    "id": "P81yRw7xP3Rh",
+                    "ref": "ee6f90d4-0597-4d9c-b5ec-a29a07b5c30c",
+                    "type": "multiple_choice",
+                    "title": "Q7C. That disconnection usually feels like…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "q0Qu469BhIUr",
+                            "ref": "8c80ecec-825f-49b7-bfef-e00b411a07c5",
+                            "label": "Not being understood"
+                        },
+                        {
+                            "id": "kqC52bHmV6r9",
+                            "ref": "03099fe9-5744-4b35-9fb8-220d2424bee8",
+                            "label": "Not being needed"
+                        },
+                        {
+                            "id": "txoRBZWVlSMy",
+                            "ref": "8285559f-ee3e-409b-a6cd-e8081f3bb183",
+                            "label": "Not wanting to engage"
+                        },
+                        {
+                            "id": "c3X7v7t6RArc",
+                            "ref": "a070b445-9d64-46e4-b368-e2711b8a008d",
+                            "label": "Being out of sync"
+                        },
+                        {
+                            "id": "q8oDYrNKGObQ",
+                            "ref": "3416c4df-a753-432e-9399-1c4492c018cc",
+                            "label": "Wanting solitude instead"
+                        }
+                    ]
+                },
+                {
+                    "id": "nbfyyzLkcbLN",
+                    "ref": "9dfa3a01-6d59-44c6-834e-02246d4ffaf0",
+                    "type": "multiple_choice",
+                    "title": "Q8. Meaning becomes clearest for you when you look…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "kN2PE6081QO0",
+                            "ref": "a464e77a-7f30-41db-b716-205b411c2373",
+                            "label": "In the moment"
+                        },
+                        {
+                            "id": "dC1UhwF5DIT4",
+                            "ref": "d4642d80-4c8f-4e3b-9af1-1b5ca53e72f8",
+                            "label": "Backward, at patterns over time"
+                        },
+                        {
+                            "id": "LLnbL9CCtpI9",
+                            "ref": "fb5876c2-1cd1-4964-98fe-811dc14f0396",
+                            "label": "Forward, at what’s possible"
+                        },
+                        {
+                            "id": "leWtDPGkyS38",
+                            "ref": "213a635c-3f2f-41cd-9b09-2cfbb9f15b2c",
+                            "label": "Sideways, at relationships"
+                        },
+                        {
+                            "id": "WxlctchonngM",
+                            "ref": "ef10f3a2-ad26-4554-b852-ebab69aed757",
+                            "label": "After action, once something has played out"
+                        }
+                    ]
+                },
+                {
+                    "id": "Jy0nb7vu8E62",
+                    "ref": "79aa1a51-6d3b-4bce-a0f0-a5edef1164cd",
+                    "type": "multiple_choice",
+                    "title": "Q9. You tend to commit once…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "p0IFvBhckMaA",
+                            "ref": "61cff248-8eec-42b4-a007-b2a82210e892",
+                            "label": "Things feel emotionally right"
+                        },
+                        {
+                            "id": "lVF9gUagjLYZ",
+                            "ref": "82039ee7-c9b9-4632-a5e7-11aacd3a3604",
+                            "label": "The logic makes sense"
+                        },
+                        {
+                            "id": "rV9VQGYUlVaA",
+                            "ref": "caf454c4-238a-4f71-acb4-662182875428",
+                            "label": "You’ve tested a few versions"
+                        },
+                        {
+                            "id": "jxhXlpL2Jozd",
+                            "ref": "046252a8-f773-4853-969b-fec0732b6853",
+                            "label": "Others are on board"
+                        },
+                        {
+                            "id": "Rlw0bBULg6mF",
+                            "ref": "78caeedc-5897-4508-8db6-97c5fc39e002",
+                            "label": "You’ve ruled out better options"
+                        }
+                    ]
+                },
+                {
+                    "id": "TbUMhFUVNcFx",
+                    "ref": "751d495c-1ec8-4072-9ccb-8f3ac2c23ebc",
+                    "type": "multiple_choice",
+                    "title": "Q10. When meaning starts to erode, what helps you most?",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "tQiFdMhVcTqe",
+                            "ref": "fa3786ce-5b03-4398-b62c-c2ee736f0d91",
+                            "label": "Understanding what went wrong"
+                        },
+                        {
+                            "id": "kQsK3T9U4ioC",
+                            "ref": "7097eb60-2e5d-4cad-bc39-1456a3020a5c",
+                            "label": "Talking it through with someone"
+                        },
+                        {
+                            "id": "sz9IWFwTmt88",
+                            "ref": "6c22688a-ea85-4680-a428-f845e28d8e3a",
+                            "label": "Taking concrete action"
+                        },
+                        {
+                            "id": "HgV1KR01Q3KP",
+                            "ref": "8f47648f-11fa-467b-b994-c47da2d3d567",
+                            "label": "Creating or reframing a story"
+                        },
+                        {
+                            "id": "d8oWVxdsLKGh",
+                            "ref": "57c8ccb6-4fe1-4f9e-81fd-06ded74e41c0",
+                            "label": "Letting things settle on their own"
+                        }
+                    ]
+                },
+                {
+                    "id": "oNnpyqSKvSkF",
+                    "ref": "bbf23563-72f2-4636-88ed-d0cdf58efb52",
+                    "type": "multiple_choice",
+                    "title": "Q11. Rules and structures mostly feel like…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "8p22Am1pURt7",
+                            "ref": "beb50767-ec77-4c0b-8f9a-f78f3d4a6045",
+                            "label": "Helpful guides"
+                        },
+                        {
+                            "id": "Y1bQ2OMK6I14",
+                            "ref": "74f3ef94-34f1-459b-bafd-0e0a0f7a461e",
+                            "label": "Necessary constraints"
+                        },
+                        {
+                            "id": "8m1JaB4IGBMq",
+                            "ref": "277321a8-2fcf-4ec4-bd86-e3cf3579ff56",
+                            "label": "Neutral tools"
+                        },
+                        {
+                            "id": "nehlRD2rIh6c",
+                            "ref": "8a3a1afb-eac1-4531-91b9-6dd50a8c8edc",
+                            "label": "Obstacles to work around"
+                        },
+                        {
+                            "id": "FpSiCWBvCk7c",
+                            "ref": "cdca3800-f5a4-4aaa-82e3-0892fe0cc0ab",
+                            "label": "Something to question or redesign"
+                        }
+                    ]
+                },
+                {
+                    "id": "7OEKnEVm15yz",
+                    "ref": "d2de30ab-de73-4e24-9979-bee9ce3a9fb3",
+                    "type": "multiple_choice",
+                    "title": "Q12. You feel most responsible when…",
+                    "properties": {},
+                    "choices": [
+                        {
+                            "id": "tO0AP42bofOQ",
+                            "ref": "46dbf008-f4d4-429e-9ea2-ba8e9910c80c",
+                            "label": "Someone depends on you"
+                        },
+                        {
+                            "id": "8WojTVa2bUqE",
+                            "ref": "b5278d95-34a4-4f67-962e-1b4849e81be1",
+                            "label": "You see a problem clearly"
+                        },
+                        {
+                            "id": "Ow6hpYjorepn",
+                            "ref": "064fdd20-4110-4f24-a3c9-43e78a86e691",
+                            "label": "You’ve made a commitment"
+                        },
+                        {
+                            "id": "7xuS2NLSs9pi",
+                            "ref": "1fbb21e8-8ec0-44b1-b26e-6133d4016a53",
+                            "label": "You have freedom to choose"
+                        },
+                        {
+                            "id": "eUKsJ1CnFJVb",
+                            "ref": "00701c4d-14b7-46d6-acbb-db4a29efdbad",
+                            "label": "No one else is stepping in"
+                        }
+                    ]
+                },
+                {
+                    "id": "Kx9mRt4wLp2Q",
+                    "title": "Q13. If your inner life were a landscape, it would most resemble…",
+                    "choices": [
+                        "A coastline (edges, tides, constant change)",
+                        "A forest (layered, hidden paths, organic growth)",
+                        "A city (structured, interconnected, alive with activity)",
+                        "A desert (vast, sparse, clarity through emptiness)",
+                        "A mountain range (peaks and valleys, long views)"
+                    ]
+                },
+                {
+                    "id": "Yw3nHj8vBc5F",
+                    "title": "Q14. When you imagine your future self looking back, what matters most?",
+                    "choices": [
+                        "That I understood something deeply",
+                        "That I helped someone who needed it",
+                        "That I made something that outlasts me",
+                        "That I stayed true to myself",
+                        "That I took risks I was afraid of"
+                    ]
+                },
+                {
+                    "id": "Qm7pZk2xNs9D",
+                    "title": "Q15. When facing a decision with no clear right answer, you tend to…",
+                    "choices": [
+                        "Wait for more information",
+                        "Trust your gut and move",
+                        "Consult someone you respect",
+                        "Reframe the question entirely",
+                        "Accept that you might be wrong"
+                    ]
+                },
+                {
+                    "id": "Vt6rWe1yMa4G",
+                    "title": "Q16. You're most drawn to art or stories that…",
+                    "choices": [
+                        "Reveal hidden patterns",
+                        "Evoke emotions you can't name",
+                        "Challenge what you thought was true",
+                        "Feel deeply human and relatable",
+                        "Leave something unresolved"
+                    ]
+                },
+                {
+                    "id": "Uf5sXd0zLb3H",
+                    "title": "Q17. The version of yourself you hide from others is usually…",
+                    "choices": [
+                        "More uncertain than you appear",
+                        "More ambitious than you let on",
+                        "More playful or strange",
+                        "More tender or vulnerable",
+                        "More critical or skeptical"
+                    ]
+                },
+                {
+                    "id": "Jn4qYc9wKe2I",
+                    "title": "Q18. Knowing that time is limited makes you want to…",
+                    "choices": [
+                        "Focus on fewer things more deeply",
+                        "Try more things while you can",
+                        "Strengthen your closest relationships",
+                        "Leave something behind",
+                        "Be more present in ordinary moments"
+                    ]
+                },
+                {
+                    "id": "Rh8tVb7uPf1J",
+                    "title": "Q19. Your body usually knows something is wrong before your mind does.",
+                    "choices": [
+                        "Strongly agree",
+                        "Somewhat agree",
+                        "Neutral",
+                        "Somewhat disagree",
+                        "Strongly disagree"
+                    ]
+                },
+                {
+                    "id": "Og2wAm6nSd0K",
+                    "title": "Q20. Play and spontaneity feel most like…",
+                    "choices": [
+                        "A necessary escape",
+                        "A source of insight",
+                        "Something I struggle to access",
+                        "My natural state when unguarded",
+                        "A risk I take carefully"
+                    ]
+                }
+            ],
+            "endings": [
+                {
+                    "id": "nUvbELhi8YIE",
+                    "ref": "184a6a24-d8d3-447b-9bea-5b71ac765068",
+                    "title": "Thanks for taking the time.",
+                    "type": "thankyou_screen",
+                    "properties": {
+                        "description": "This tool is an experiment in understanding how people experience meaning and uncertainty.\nThere are many valid orientations — alignment matters more than category.",
+                        "button_text": "again",
+                        "show_button": false,
+                        "share_icons": false,
+                        "button_mode": "default_redirect"
+                    }
+                }
+            ],
+            "settings": {
+                "partial_responses_to_all_integrations": true
+            }
+        },
+        "answers": [
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=P64u05X9jhYR#responses",
+                "choice": {
+                    "id": "Os0MQkxgfqk2",
+                    "label": "An image, metaphor, or story",
+                    "ref": "7f9fd0d9-2e4a-4fc1-9f6d-4a7073175fa0"
+                },
+                "field": {
+                    "id": "P64u05X9jhYR",
+                    "type": "multiple_choice",
+                    "ref": "0ec0c0c8-601b-419b-8038-4e2471eaa7d9"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=p58cZgTPTE04#responses",
+                "choice": {
+                    "id": "1XwGx4qEJIyj",
+                    "label": "Aesthetic or emotional resonance",
+                    "ref": "11393d32-49a4-43b0-936c-aecafbf7ffd1"
+                },
+                "field": {
+                    "id": "p58cZgTPTE04",
+                    "type": "multiple_choice",
+                    "ref": "7ce83baa-ae7a-4203-93d7-5133c8e28ad7"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=sKnd5cIsBCm9#responses",
+                "choice": {
+                    "id": "7rg8x6SbsbS6",
+                    "label": "Sit with it and see what emerges",
+                    "ref": "9844edb3-bff4-422e-8451-db3576b15afd"
+                },
+                "field": {
+                    "id": "sKnd5cIsBCm9",
+                    "type": "multiple_choice",
+                    "ref": "af003dde-d4d0-44b3-8d4f-ff294d3f401b"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=xXmCUTpSva2x#responses",
+                "choice": {
+                    "id": "ZSUl9NPoMvoV",
+                    "label": "Strongly agree",
+                    "ref": "58cbde70-4e02-4702-8889-cc9d6f195f74"
+                },
+                "field": {
+                    "id": "xXmCUTpSva2x",
+                    "type": "multiple_choice",
+                    "ref": "e3c0bf9e-9b23-4d36-b68a-8e4d461d88ba"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=npQOhJjeqpGY#responses",
+                "choice": {
+                    "id": "oONXx2U1Cktt",
+                    "label": "I’m processing it internally",
+                    "ref": "b0f2cb0b-cf1d-4680-8bc5-5797ea230c56"
+                },
+                "field": {
+                    "id": "npQOhJjeqpGY",
+                    "type": "multiple_choice",
+                    "ref": "cc66d7cb-536d-40b2-a673-b66cf0883df8"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=zMMfIymHL9Ef#responses",
+                "choice": {
+                    "id": "VHpTMLf2I0Ve",
+                    "label": "Creating or building something",
+                    "ref": "2b0bb03d-1e1d-4d9d-ba0b-28a062895097"
+                },
+                "field": {
+                    "id": "zMMfIymHL9Ef",
+                    "type": "multiple_choice",
+                    "ref": "7bd068ac-e9dd-43c9-9736-49b403fba4ae"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=ht7n0Ajq7PUj#responses",
+                "choice": {
+                    "id": "OMlD1InoC4zx",
+                    "label": "I’m disconnected from people",
+                    "ref": "e89ff541-2a27-43d5-95eb-37c9442909ed"
+                },
+                "field": {
+                    "id": "ht7n0Ajq7PUj",
+                    "type": "multiple_choice",
+                    "ref": "08bb3c76-5f8b-41d1-afc8-66f9560d8395"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=P81yRw7xP3Rh#responses",
+                "choice": {
+                    "id": "c3X7v7t6RArc",
+                    "label": "Being out of sync",
+                    "ref": "a070b445-9d64-46e4-b368-e2711b8a008d"
+                },
+                "field": {
+                    "id": "P81yRw7xP3Rh",
+                    "type": "multiple_choice",
+                    "ref": "ee6f90d4-0597-4d9c-b5ec-a29a07b5c30c"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=nbfyyzLkcbLN#responses",
+                "choice": {
+                    "id": "dC1UhwF5DIT4",
+                    "label": "Backward, at patterns over time",
+                    "ref": "d4642d80-4c8f-4e3b-9af1-1b5ca53e72f8"
+                },
+                "field": {
+                    "id": "nbfyyzLkcbLN",
+                    "type": "multiple_choice",
+                    "ref": "9dfa3a01-6d59-44c6-834e-02246d4ffaf0"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=Jy0nb7vu8E62#responses",
+                "choice": {
+                    "id": "rV9VQGYUlVaA",
+                    "label": "You’ve tested a few versions",
+                    "ref": "caf454c4-238a-4f71-acb4-662182875428"
+                },
+                "field": {
+                    "id": "Jy0nb7vu8E62",
+                    "type": "multiple_choice",
+                    "ref": "79aa1a51-6d3b-4bce-a0f0-a5edef1164cd"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=TbUMhFUVNcFx#responses",
+                "choice": {
+                    "id": "d8oWVxdsLKGh",
+                    "label": "Letting things settle on their own",
+                    "ref": "57c8ccb6-4fe1-4f9e-81fd-06ded74e41c0"
+                },
+                "field": {
+                    "id": "TbUMhFUVNcFx",
+                    "type": "multiple_choice",
+                    "ref": "751d495c-1ec8-4072-9ccb-8f3ac2c23ebc"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=oNnpyqSKvSkF#responses",
+                "choice": {
+                    "id": "8p22Am1pURt7",
+                    "label": "Helpful guides",
+                    "ref": "beb50767-ec77-4c0b-8f9a-f78f3d4a6045"
+                },
+                "field": {
+                    "id": "oNnpyqSKvSkF",
+                    "type": "multiple_choice",
+                    "ref": "bbf23563-72f2-4636-88ed-d0cdf58efb52"
+                }
+            },
+            {
+                "type": "choice",
+                "answer_url": "https://admin.typeform.com/form/EWLk35k0/results?responseId=0tdm9k8b6ndz3w9bybng0tdm9k8w8e5j&fieldId=7OEKnEVm15yz#responses",
+                "choice": {
+                    "id": "8WojTVa2bUqE",
+                    "label": "You see a problem clearly",
+                    "ref": "b5278d95-34a4-4f67-962e-1b4849e81be1"
+                },
+                "field": {
+                    "id": "7OEKnEVm15yz",
+                    "type": "multiple_choice",
+                    "ref": "d2de30ab-de73-4e24-9979-bee9ce3a9fb3"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Kx9mRt4wLp2Q"
+                },
+                "choice": {
+                    "label": "A forest (layered, hidden paths, organic growth)"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Yw3nHj8vBc5F"
+                },
+                "choice": {
+                    "label": "That I understood something deeply"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Qm7pZk2xNs9D"
+                },
+                "choice": {
+                    "label": "Reframe the question entirely"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Vt6rWe1yMa4G"
+                },
+                "choice": {
+                    "label": "Reveal hidden patterns"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Uf5sXd0zLb3H"
+                },
+                "choice": {
+                    "label": "More playful or strange"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Jn4qYc9wKe2I"
+                },
+                "choice": {
+                    "label": "Focus on fewer things more deeply"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Rh8tVb7uPf1J"
+                },
+                "choice": {
+                    "label": "Somewhat agree"
+                }
+            },
+            {
+                "type": "choice",
+                "field": {
+                    "id": "Og2wAm6nSd0K"
+                },
+                "choice": {
+                    "label": "A source of insight"
+                }
+            }
+        ],
+        "ending": {
+            "id": "nUvbELhi8YIE",
+            "ref": "184a6a24-d8d3-447b-9bea-5b71ac765068"
+        }
+    }
+}
