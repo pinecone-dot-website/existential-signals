@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery.
+A Node.js service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images). Users answer questions about meaning, paradox tolerance, and emotional expression, then receive an archetype-based analysis with generated imagery. Live at https://signals.pinecone.website
 
 ## Commands
 

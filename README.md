@@ -1,6 +1,8 @@
-# Existential Webhook
+# Existential Signals
 
-A Node.js webhook service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images).
+> Live at **[signals.pinecone.website](https://signals.pinecone.website)**
+
+A Node.js service with React frontend that presents an existential questionnaire and generates personalized philosophical analysis using Pollinations.ai for all AI generation (Claude Sonnet 4.6 for text, z-image-turbo for images).
 
 ## Overview
 
@@ -86,7 +88,7 @@ yarn format   # Prettier
 ## Project Structure
 
 ```text
-existential-webhook/
+existential-signals/
 ├── src/                         # TypeScript backend
 │   ├── server.ts              # Express server with API routes and SPA fallback
 │   ├── ai.ts                  # Pollinations.ai integration (text + images)
